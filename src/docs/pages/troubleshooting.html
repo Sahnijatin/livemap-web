@@ -56,7 +56,8 @@ description: Fixes for common problems with signing in, connecting GitHub, maps,
 <h2>Cloud agents</h2>
 <ul>
   <li><strong>"Unknown token".</strong> The hook token is wrong or was replaced. Make a new one in the <span class="ui">Cloud agents</span> box and update the environment variable.</li>
-  <li><strong>Sessions do not show up live.</strong> Live sessions work for Claude Code on the web. They show in the repository map's <span class="ui">Activity</span> and <span class="ui">Sessions</span> tabs, not on Live now. Check the setup pull request is merged, the token is in the environment's variables, and <code>app.livemap.in</code> is allowed in its network access.</li>
+  <li><strong>Sessions do not show up live.</strong> Live sessions show in the repository map's <span class="ui">Activity</span> and <span class="ui">Sessions</span> tabs, not on Live now. Check the setup pull request is merged. With the LiveMap connector, check it is turned on for the session and that the agent checked in (ask it to call <code>checkin</code> with its branch). With the session hook, check the token is in the environment's variables or network secrets, that <code>app.livemap.in</code> is allowed in its network access, and that you started a new session after changing either.</li>
+  <li><strong>The <code>livemap-cloud</code> server says it is not signed in.</strong> The committed <code>.mcp.json</code> server needs the hook token. If you use the LiveMap connector instead, you can ignore it: the connector has the same tools.</li>
 </ul>
 
 <h2>On your computer</h2>

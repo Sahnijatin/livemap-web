@@ -1,39 +1,52 @@
 <!--
 title: Cloud agents
-description: See branches from Claude Code on the web, Copilot, Codex and Jules on the map, show Claude Code on the web sessions live with guardrails, and give cloud agents LiveMap's tools and project brief.
+description: See branches from Claude Code on the web, Copilot, Codex and Jules on the map, show Claude Code on the web sessions live with the LiveMap connector or the session hook, and give cloud agents LiveMap's tools and project brief.
 -->
 <span class="eyebrow">Connect your AI tools</span>
 <h1>Cloud agents</h1>
-<p class="lead">Agents that run in the cloud, not on your computer, can show up in LiveMap too. Their branches appear with no setup. A one time setup per repository shows Claude Code on the web sessions live, makes them follow your guardrails, and gives cloud agents LiveMap's tools and project brief.</p>
+<p class="lead">Agents that run in the cloud, not on your computer, can show up in LiveMap too. Their branches appear with no setup. A one time setup per repository gives cloud agents LiveMap's tools and project brief, and shows Claude Code on the web sessions live, either through the LiveMap connector alone or through the session hook, which also enforces your guardrails.</p>
 
 <h2>What shows up with no setup</h2>
 <p>Branches and pull requests from Claude Code on the web, GitHub Copilot, Codex and Jules show as lanes in each map's <span class="ui">Sessions</span> tab, with the files and functions they change and where they overlap. This works as soon as the repository is connected.</p>
 
-<h2>What the setup adds</h2>
+<h2>Two ways to show sessions live</h2>
+<p>A cloud session shows live once it reaches LiveMap. There are two ways, and you can use both.</p>
 <div class="tbl"><table>
-  <thead><tr><th>Agent</th><th>Live sessions, guardrails and claims</th><th>LiveMap's tools and the project brief</th></tr></thead>
+  <thead><tr><th></th><th>The LiveMap connector</th><th>The session hook</th></tr></thead>
   <tbody>
-    <tr><td>Claude Code on the web</td><td>Yes</td><td>Yes</td></tr>
-    <tr><td>Codex</td><td>No, its branches still show as lanes</td><td>Yes</td></tr>
+    <tr><td>Setup</td><td>Add LiveMap as a connector once, per person</td><td>A token and a network setting, per cloud environment</td></tr>
+    <tr><td>Shows the session live</td><td>Yes, from the agent's check-ins and LiveMap calls</td><td>Yes, from every tool the agent uses</td></tr>
+    <tr><td>Files the session touches</td><td>The files the agent checks in with</td><td>Every file, as it is edited</td></tr>
+    <tr><td>Stops edits to claimed files, guardrails, spend limits</td><td>No</td><td>Yes</td></tr>
+    <tr><td>LiveMap's tools and the project brief</td><td>Yes</td><td>Yes, through <code>.mcp.json</code> with the same token</td></tr>
+    <tr><td>Works for</td><td>Claude Code on the web, and any app that takes LiveMap as a connector</td><td>Claude Code on the web (Codex gets the tools, not the live hook)</td></tr>
   </tbody>
 </table></div>
-<p>A live Claude Code on the web session:</p>
-<ul>
-  <li>shows in the repository map's <span class="ui">Activity</span> and <span class="ui">Sessions</span> tabs while it works, with the files it touches, before anything is committed,</li>
-  <li>stops before editing a file another branch has claimed,</li>
-  <li>follows the guardrails you set for the repository,</li>
-  <li>can read LiveMap's project brief instead of exploring the repository from scratch.</li>
-</ul>
-<p>The team owner or an admin sets this up once for each repository. Other members see only the note that says so.</p>
+<p>A live session shows in the repository map's <span class="ui">Activity</span> and <span class="ui">Sessions</span> tabs while it works, before anything is committed. The team owner or an admin opens the setup pull request once for each repository. Other members see only the note that says so.</p>
 
-<h2>Set it up</h2>
+<h2>Step 1: merge the setup pull request</h2>
 <figure class="shot"><img class="l" src="/assets/docs/cloud-agents-light.webp" width="1600" height="601" alt="The Cloud agents box on the Code page with the setup section open" loading="lazy" decoding="async"><img class="d" src="/assets/docs/cloud-agents-dark.webp" width="1600" height="601" alt="The Cloud agents box on the Code page with the setup section open" loading="lazy" decoding="async"><figcaption>The Cloud agents box on the Code page, with the setup section open.</figcaption></figure>
 <ol class="steps">
   <li><p>On app.livemap.in, open <span class="ui">Code</span> and find the <span class="ui">Cloud agents</span> box. Open the section that starts <span class="ui">Show Claude Code on the web sessions live</span>, then pick the repository.</p></li>
-  <li><p>Click <span class="ui">Open the setup pull request</span>. The LiveMap for GitHub app opens a pull request that adds the session hook (<code>.claude/hooks/livemap-cloud.mjs</code> and <code>.claude/settings.json</code>), LiveMap's tools in <code>.mcp.json</code> (Claude Code) and <code>.codex/config.toml</code> (Codex), and the project brief in <code>AGENTS.md</code> (with an import line in <code>CLAUDE.md</code>). Review and merge it like any other change. Merging is safe on its own: without the token, the hook does nothing.</p></li>
-  <li><p>Click <span class="ui">Make a hook token</span>. The token is shown once, so copy it now. If you lose it, click <span class="ui">Make a new token</span>. A new token stops the old one for that repository.</p></li>
-  <li><p>In Claude Code on the web, open the settings of the environment this repository uses. Add the <code>LIVEMAP_HOOK_TOKEN=...</code> line to its environment variables, and allow <code>app.livemap.in</code> in its network access. A pull request cannot set these for you. For Codex, do the same in its environment.</p></li>
-  <li><p>Start a session. It shows in the map's <span class="ui">Activity</span> tab within seconds.</p></li>
+  <li><p>Click <span class="ui">Open the setup pull request</span>. The LiveMap for GitHub app opens a pull request that adds the project brief in <code>AGENTS.md</code> (with an import line in <code>CLAUDE.md</code>), the session hook (<code>.claude/hooks/livemap-cloud.mjs</code> and <code>.claude/settings.json</code>), and LiveMap's tools in <code>.mcp.json</code> (Claude Code) and <code>.codex/config.toml</code> (Codex). The brief asks the agent to check in with LiveMap when it starts, after each commit and when it is done. Review and merge it like any other change. Merging is safe on its own: without the token, the hook stays out of the way.</p></li>
+</ol>
+<p>Then pick one or both of the ways below.</p>
+
+<h2>Step 2a: the LiveMap connector</h2>
+<p>This is the quickest way. There is no token and no network change, because connector calls go through the app's servers, not the session's network.</p>
+<ol class="steps">
+  <li><p>Add LiveMap as a custom connector with the address <code>https://app.livemap.in/api/mcp</code> and sign in. In claude.ai this is <span class="ui">Customize</span>, then <span class="ui">Connectors</span>, then <span class="ui">Add custom connector</span>. See <a href="/docs/connect">Connect your AI app</a> for every app. Each person does this once.</p></li>
+  <li><p>Start a Claude Code on the web session in the repository. The agent checks in with its branch, a short title and the files it is changing, and shows in the map's <span class="ui">Activity</span> tab.</p></li>
+</ol>
+<p>Every LiveMap call the agent makes with its branch keeps the session live for 30 minutes, and a check-in with status done ends it. If the repository also has the committed <code>.mcp.json</code> server but no token, that server reports that it is not signed in. The connector has the same tools, so you can leave it, or leave LiveMap's tools out of the setup pull request.</p>
+
+<h2>Step 2b: the session hook</h2>
+<p>Use this for exact file-by-file updates as the agent edits, and to enforce claimed files, guardrails and spend limits inside the session.</p>
+<ol class="steps">
+  <li><p>In the <span class="ui">Cloud agents</span> box, click <span class="ui">Make a hook token</span>. The token is shown once, so copy it now. If you lose it, click <span class="ui">Make a new token</span>. A new token stops the old one for that repository.</p></li>
+  <li><p>In Claude Code on the web, open the settings of the environment this repository uses. Add the <code>LIVEMAP_HOOK_TOKEN=...</code> line to its environment variables. You can instead add the token as a network secret for <code>app.livemap.in</code> (Bearer), which keeps it out of the session.</p></li>
+  <li><p>Set the environment's network access to <span class="ui">Full</span>, or keep <span class="ui">Limited</span> and add <code>app.livemap.in</code> as an allowed host. A network secret for <code>app.livemap.in</code> also allows it. A pull request cannot set any of this for you. For Codex, do the same in its environment.</p></li>
+  <li><p>Start a new session. A session that was already running keeps the settings it started with. The new one shows in the map's <span class="ui">Activity</span> tab within seconds. If it cannot reach LiveMap, the session says why once: no token, an unknown token, the host not allowed, or no answer.</p></li>
 </ol>
 <div class="callout warn"><span class="t">Keep the token secret</span><p>The hook token lets a session report to your team. Put it only in the environment settings, never in a file in the repository.</p></div>
 <div class="callout"><span class="t">GitHub write access</span><p>LiveMap opens the pull request for you only if GitHub says you can write to the repository. If it says you cannot, ask someone with write access to open it, or commit the files by hand.</p></div>
