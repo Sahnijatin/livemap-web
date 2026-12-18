@@ -39,7 +39,7 @@ description: How Breach Check finds security holes in your repository, tests the
 </ul>
 <p><span class="ui">Fix all</span> puts every available fix into one pull request. Nothing changes in your repository until you review and merge a pull request.</p>
 <p>Fix pull requests can be turned off for a repository in its Breach Check settings. While they are off, only the team owner or an admin can open one, and doing so turns them back on. Others see a note asking them to. <span class="ui">Write a fix</span> uses the team's AI, so it needs the AI on and allowance left this month.</p>
-<div class="callout"><span class="t">GitHub permission</span><p>Fix pull requests need the LiveMap GitHub App to have <em>Contents: read and write</em> on the repository. If GitHub asks you to approve new permissions, accept them in GitHub, or ask your organization's owner to.</p></div>
+<div class="callout"><span class="t">GitHub permission</span><p>Fix pull requests need the LiveMap for GitHub app to have <em>Contents: read and write</em> on the repository. If GitHub asks you to approve new permissions, accept them in GitHub, or ask your organization's owner to.</p></div>
 
 <h2>Break it: the safe attack test</h2>
 <p>Break it tries what an attacker would try. It signs in as each kind of user in your app, and as nobody at all, and attempts to read and change data it should not reach, through your database rules and your API.</p>
@@ -54,7 +54,7 @@ description: How Breach Check finds security holes in your repository, tests the
   <li><strong>Scan every push.</strong> Scans again after each push.</li>
   <li><strong>Fix pull requests.</strong> Lets LiveMap open fix pull requests for this repository.</li>
 </ul>
-<p>With scans on, every pull request gets a status check named <strong>LiveMap Breach Check</strong>. It fails when the pull request adds a confirmed critical or high finding, so you can require it to pass before merging in GitHub's branch protection settings. For this the LiveMap GitHub App needs <em>Commit statuses: read and write</em>.</p>
+<p>With scans on, every pull request gets a status check named <strong>LiveMap Breach Check</strong>. It fails when the pull request adds a confirmed critical or high finding, so you can require it to pass before merging in GitHub's branch protection settings. For this the LiveMap for GitHub app needs <em>Commit statuses: read and write</em>.</p>
 
 <h2>AI and cost</h2>
 <p>Breach Check uses AI to review code and write fixes. Pick one in <span class="ui">AI and Breach Check</span>:</p>
