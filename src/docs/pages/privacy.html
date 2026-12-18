@@ -1,0 +1,51 @@
+<!--
+title: Privacy and security
+description: What LiveMap reads, stores and sends, in the web app and on your computer, and how to remove its access and delete your data.
+-->
+<span class="eyebrow">Account and help</span>
+<h1>Privacy and security</h1>
+<p class="lead">LiveMap is built to show you the shape of your code, not to keep it. This page explains what it reads, what it keeps and what it sends, so you can decide what to connect.</p>
+
+<h2>In the web app</h2>
+<ul>
+  <li><strong>You choose what it reads,</strong> per repository: <em>Map and code</em>, <em>Map, no code</em> or <em>Sessions only</em>. You can change it any time on the Code page.</li>
+  <li><strong>Source code is never stored.</strong> The map keeps names and how things connect: folders, files, functions, routes, tables and links between them. At <em>Map and code</em>, a file's code is fetched from GitHub when someone opens it and is not saved.</li>
+  <li><strong>GitHub decides who sees what.</strong> Each person signs in with their own GitHub account, and sees a repository only if GitHub lets that account read it.</li>
+  <li><strong>Questions in Ask are not stored.</strong></li>
+  <li><strong>Read-only links</strong> show the map only, never code, sessions, notes or Breach Check results, and they expire after 1, 7 or 30 days.</li>
+</ul>
+
+<h2>Breach Check and AI</h2>
+<ul>
+  <li>To scan, Breach Check downloads the repository's code for the length of the scan. Attacks run against a test copy, never your real app or data.</li>
+  <li>The AI review sends code to an AI provider: LiveMap's model, or your team's own Anthropic or OpenAI key. Choose <em>Off</em> in the settings and no code is sent to an AI provider.</li>
+  <li>Keys you save for Breach Check belong to the team. Keys you paste in Arena stay in your browser.</li>
+</ul>
+
+<h2>Connectors and cloud agents</h2>
+<ul>
+  <li>A connected AI app can read the map, brief, notes and branches in flight of repositories you can read: names and links, never file contents.</li>
+  <li>The hook for cloud agents sends the session, the tool used, the file path and the branch. Never code, prompts or the text of commands.</li>
+  <li>To stop an AI app's access, remove the connector in that app. See <a href="/docs/connect#remove-it">Remove it</a>.</li>
+</ul>
+
+<h2>On your computer</h2>
+<ul>
+  <li>LiveMap runs only on your computer and listens only to your own machine. It has no telemetry.</li>
+  <li>Nothing leaves your computer unless you turn it on: AI summaries send code to the provider you choose, sharing with your team sends sessions and file paths (never code), and <code>--pull</code> contacts your git remote.</li>
+  <li>History is kept in <code>~/.livemap</code>, readable only by you, up to 200 MB per project.</li>
+  <li>From <code>.env</code> files LiveMap keeps the key names only, never the values.</li>
+</ul>
+
+<h2>Open source</h2>
+<p>The core of LiveMap is open source under the MIT license, so you can read exactly what runs on your computer on <a href="https://github.com/Sahnijatin/livemap">GitHub</a>. The web app and team features are not open source.</p>
+
+<h2>Remove access and delete data</h2>
+<ul>
+  <li><strong>GitHub:</strong> uninstall the LiveMap GitHub App, or remove repositories from it, in your GitHub settings under Applications.</li>
+  <li><strong>AI apps:</strong> remove the LiveMap connector in each app.</li>
+  <li><strong>Your computer:</strong> run <code>npx livemap init --remove</code> in each project, then delete <code>~/.livemap</code>. See <a href="/docs/command-line#remove-everything">Remove everything</a>.</li>
+</ul>
+
+<h2>Report a security problem</h2>
+<p>If you find a security problem in LiveMap itself, please do not post the details in public. Open an <a href="https://github.com/Sahnijatin/livemap/issues">issue on GitHub</a> that only asks for a private way to send them.</p>

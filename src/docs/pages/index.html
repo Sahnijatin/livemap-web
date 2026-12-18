@@ -1,0 +1,62 @@
+<!--
+title: LiveMap docs
+description: How to use LiveMap: connect GitHub, read your map, connect Claude and other AI apps, run Breach Check, and manage your team and plan.
+-->
+<span class="eyebrow">Docs</span>
+<h1>Everything you need to use LiveMap</h1>
+<p class="lead">LiveMap shows what your AI coding agents are building, live. It draws a map of your code, shows every branch and session your team has open, and warns you before two agents change the same thing. These docs explain each part in plain words, step by step.</p>
+
+<h2>Start here</h2>
+<div class="cards">
+  <a class="card" href="/docs/getting-started"><i>5 minutes</i><b>Getting started</b><span>Sign in with GitHub, connect a repository and open your first map.</span></a>
+  <a class="card" href="/docs/connect"><i>Most asked</i><b>Connect Claude and other AI apps</b><span>Add LiveMap to claude.ai, Claude Code, Cursor, Codex and more, so your AI knows your project.</span></a>
+  <a class="card" href="/docs/map"><i>Tour</i><b>The map of a repository</b><span>What each tab and panel shows, and what you can do there.</span></a>
+  <a class="card" href="/docs/breach-check"><i>Security</i><b>Breach Check</b><span>Find security holes, test them safely and open fix pull requests.</span></a>
+</div>
+
+<h2>What LiveMap is</h2>
+<p>When AI agents write code, a lot happens at once and most of it is out of sight. LiveMap puts it in one place:</p>
+<ul>
+  <li><strong>A map of your code.</strong> Every folder, file and function, how they connect, your database tables, your API routes and the tools your project uses.</li>
+  <li><strong>What is being built right now.</strong> Each branch, pull request and agent session, with the files it is changing.</li>
+  <li><strong>Warnings before collisions.</strong> When two branches change the same code, LiveMap shows the overlap and suggests the order to merge them.</li>
+  <li><strong>Shared context for your agents.</strong> Your AI tools can read the same map, notes and work in flight, so they spend less time exploring and repeat fewer mistakes.</li>
+  <li><strong>Breach Check.</strong> A security scan that tests what it finds on a safe copy and writes the fixes.</li>
+</ul>
+
+<h2>Two ways to use it</h2>
+<div class="tbl"><table>
+  <thead><tr><th></th><th>In your browser</th><th>On your computer</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Where</strong></td><td><a href="https://app.livemap.in">app.livemap.in</a></td><td>A command you run in your project: <code>npx livemap</code></td></tr>
+    <tr><td><strong>Install</strong></td><td>Nothing. Sign in with GitHub.</td><td>Node.js 20 or later</td></tr>
+    <tr><td><strong>Best for</strong></td><td>Teams, cloud agents, sharing, and anyone who does not use a terminal</td><td>Watching one agent work on your machine, step by step, and steering it</td></tr>
+    <tr><td><strong>Read more</strong></td><td><a href="/docs/getting-started">Getting started</a></td><td><a href="/docs/command-line">LiveMap on your computer</a></td></tr>
+  </tbody>
+</table></div>
+<p>You can use both. The web app is where most people start, so most of these docs are about it.</p>
+
+<h2>Words you will see</h2>
+<div class="tbl"><table>
+  <thead><tr><th>Word</th><th>What it means in LiveMap</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Repository</strong></td><td>A project on GitHub. LiveMap maps each one you connect.</td></tr>
+    <tr><td><strong>Map</strong></td><td>The picture of your code: folders, files and functions, and the lines between them.</td></tr>
+    <tr><td><strong>Lane</strong></td><td>One line of work: a branch, pull request or worktree, with the files it changed.</td></tr>
+    <tr><td><strong>Session</strong></td><td>One run of an AI agent, from its first instruction to when it stops.</td></tr>
+    <tr><td><strong>Overlap</strong></td><td>Two lanes that changed the same function or file. This is where merge conflicts come from.</td></tr>
+    <tr><td><strong>Claim</strong></td><td>A note that says "this lane is working on these files". Agents in other lanes are stopped before they edit them.</td></tr>
+    <tr><td><strong>Project brief</strong></td><td>A short summary of your project for AI agents: stack, layout, key files, routes, tables and your team's notes.</td></tr>
+    <tr><td><strong>Connector</strong></td><td>The link that lets an AI app such as claude.ai read your LiveMap project. Also called an MCP server.</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Try it without signing in</h2>
+<p>Two ways to look around first:</p>
+<ul>
+  <li><a href="https://app.livemap.in/?demo">The web app with sample data</a>. Click around the real app with a made-up team. Nothing you do there is saved.</li>
+  <li><a href="/demo">The live demo</a>. A replay of a real agent session, so you can watch a map being built.</li>
+</ul>
+
+<h2>Get help</h2>
+<p>Look in <a href="/docs/troubleshooting">Troubleshooting and FAQ</a> first. If your question is not there, <a href="https://github.com/Sahnijatin/livemap/issues/new">open an issue on GitHub</a> and say what you tried and what you saw.</p>

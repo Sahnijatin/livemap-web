@@ -1,0 +1,45 @@
+<!--
+title: Plans and billing
+description: LiveMap's Free, Pro and Team plans, what each includes, how to upgrade, change seats or cancel, and how seats are counted.
+-->
+<span class="eyebrow">Account and help</span>
+<h1>Plans and billing</h1>
+<p class="lead">LiveMap is free to start. Pro adds everything LiveMap can do on your computer, and Team adds the shared view for your whole team. Prices are in US dollars.</p>
+
+<h2>The plans</h2>
+<div class="tbl"><table>
+  <thead><tr><th>Plan</th><th>Price</th><th>What you get</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Free</strong></td><td>$0</td><td>LiveMap on your computer: live activity, the map and timeline, Schema, API and Stack views, steering, guardrails and export, and a taste of Breach Check.</td></tr>
+    <tr><td><strong>Pro</strong></td><td>$9 per month</td><td>Everything LiveMap does on your computer: Breach Check with fixes handed to your agent, Agent Arena, the safety checks, cost tracking and parallel sessions.</td></tr>
+    <tr><td><strong>Team</strong></td><td>$15 per developer per month</td><td>Pro for everyone on the team, plus teammates' live sessions and overlaps, shared claims, the team dashboard at app.livemap.in and Breach Check checks on pull requests.</td></tr>
+  </tbody>
+</table></div>
+<p>The live prices are always on the <a href="/#pricing">pricing section of the home page</a> and on the billing page in the app.</p>
+
+<h2>How Team seats work</h2>
+<ul>
+  <li>Each owner, admin and member takes one seat.</li>
+  <li>Viewers are free and take no seat.</li>
+  <li>The team owner buys Team for everyone. Members do not pay separately.</li>
+</ul>
+<p>To see who has which role, see <a href="/docs/teams">Teams and roles</a>.</p>
+
+<h2>Upgrade</h2>
+<ol class="steps">
+  <li><p>On app.livemap.in, click the plan label in the top bar, or go to <code>app.livemap.in/billing</code> (on a phone the label is hidden). It opens <span class="ui">Plan and billing</span>.</p></li>
+  <li><p>For yourself, click <span class="ui">Upgrade to Pro</span>. For your team, the owner picks the team and the number of seats (1 to 500, 5 to start) and clicks <span class="ui">Buy Team</span>. Only a team's owner can buy Team for it, so if you are not the owner, ask them.</p></li>
+  <li><p>Pay at checkout. The new plan shows in the app once payment goes through.</p></li>
+</ol>
+<p>LiveMap on your computer picks up a new plan by itself within a day. To pick it up at once, run <code>npx livemap team login</code>.</p>
+<div class="callout"><span class="t">If the page says payments open soon</span><p>Checkout is not open yet. Plans are set up by hand until then, and the page tells you how to ask.</p></div>
+
+<figure class="shot"><img class="l" src="/assets/docs/billing-light.webp" width="1600" height="597" alt="The Plan and billing page with the Pro and Team plans and an active subscription" loading="lazy" decoding="async"><img class="d" src="/assets/docs/billing-dark.webp" width="1600" height="597" alt="The Plan and billing page with the Pro and Team plans and an active subscription" loading="lazy" decoding="async"><figcaption>Plan and billing, shown with sample data.</figcaption></figure>
+<h2>Change seats, card or cancel</h2>
+<p>On the billing page, click <span class="ui">Manage billing</span>. There you can change seats, update your card, download invoices or cancel. Only the team owner can manage the Team plan. After you cancel, the billing page shows <em>access until</em> a date, and the plan keeps working until then.</p>
+
+<h2>If a payment fails</h2>
+<p>The billing page shows <em>Payment failed, retrying</em> while it tries again. If it shows <em>On hold: update your card</em>, open <span class="ui">Manage billing</span> and update the card to keep your plan.</p>
+
+<h2>Breach Check AI allowance</h2>
+<p>Breach Check's AI review and fixes can run on LiveMap's model. Each team gets $3 a month of it to try, or $40 a month on the Team plan. You can also use your team's own AI key, or turn the AI off. See <a href="/docs/breach-check#ai-and-cost">Breach Check</a>.</p>

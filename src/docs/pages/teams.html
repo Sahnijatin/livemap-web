@@ -1,0 +1,48 @@
+<!--
+title: Teams and roles
+description: Invite people to your LiveMap team, choose what each person can do, hand the team over, and leave or join a team.
+-->
+<span class="eyebrow">The web app</span>
+<h1>Teams and roles</h1>
+<p class="lead">Everyone gets a team of their own when they first sign in. Invite people to work in it with you, and choose what each one can do. Repositories connected on the Code page belong to the team.</p>
+
+<h2>Roles</h2>
+<p>There are four roles. Each one can do everything the role below it can, plus more.</p>
+<div class="tbl"><table>
+  <thead><tr><th>What they can do</th><th>Owner</th><th>Admin</th><th>Member</th><th>Viewer</th></tr></thead>
+  <tbody>
+    <tr><td>See maps, sessions, change stories and scan results</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>Add project notes and hand-offs</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+    <tr><td>Run Breach Check scans and open fix pull requests (while fix pull requests are on)</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+    <tr><td>Start cloud agents and add skills</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+    <tr><td>Connect GitHub and change repository settings</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+    <tr><td>Invite and remove people, change member and viewer roles</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+    <tr><td>Billing, make admins, rename or hand over the team</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
+  </tbody>
+</table></div>
+<p>A team has one owner. Viewers are free on the Team plan, so they are a good fit for managers, clients or anyone who only needs to look. See <a href="/docs/plans">Plans and billing</a>.</p>
+<div class="callout"><span class="t">GitHub still decides who sees code</span><p>A role sets what someone can do in LiveMap. To see a private repository's map and code, their own GitHub account must also be able to read that repository.</p></div>
+
+<figure class="shot"><img class="l" src="/assets/docs/team-page-light.webp" width="1600" height="1000" alt="The Team page with members, roles, invites and the Join another team box" loading="lazy" decoding="async"><img class="d" src="/assets/docs/team-page-dark.webp" width="1600" height="1000" alt="The Team page with members, roles, invites and the Join another team box" loading="lazy" decoding="async"><figcaption>The Team page, shown with sample data.</figcaption></figure>
+<h2>Invite someone</h2>
+<ol class="steps">
+  <li><p>Open the <span class="ui">Team</span> page. Owners and admins see the invite box.</p></li>
+  <li><p>Pick the role they will have.</p></li>
+  <li><p>Type their email and click <span class="ui">Invite by email</span>. They join as soon as they sign in with GitHub using that email.</p></li>
+  <li><p>LiveMap does not send the email itself yet. Click the link it shows to open a ready-made email in your own email app, or copy the invite link and send it however you like.</p></li>
+</ol>
+<p>To invite several people at once, click <span class="ui">make a link</span> instead. Anyone with the link can join, up to 10 people within 7 days, so share it only with people you mean to invite.</p>
+<p>Open invites are listed under <em>Open invites</em>, where you can copy a link again or <span class="ui">Revoke</span> it.</p>
+
+<h2>Join a team</h2>
+<p>Open the invite link and sign in with GitHub. If you were invited by email, signing in with that email is enough. Already signed in? Paste the link in the <span class="ui">Join another team</span> box on the Team page and click <span class="ui">Join</span>. You can belong to more than one team and switch between them with the team picker at the top. If a link says the invite is not valid any more, ask whoever sent it for a new one.</p>
+
+<h2>Change someone's role or remove them</h2>
+<p>On the Team page, owners and admins can change a member's or viewer's role and remove people. Only the owner can make someone an admin.</p>
+
+<h2>Hand the team over</h2>
+<p>The owner can click <span class="ui">Hand over</span> next to a teammate. They become the owner, with billing, and you stay on as an admin.</p>
+
+<h2>Leave or rename a team</h2>
+<p>Click <span class="ui">Leave team</span> on the Team page, then confirm. Your lanes in that team are removed. The owner cannot leave, so hand the team over first.</p>
+<p>The owner can rename the team at the top of the Team page.</p>
