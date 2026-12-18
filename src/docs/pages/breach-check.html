@@ -1,0 +1,79 @@
+<!--
+title: Breach Check
+description: How Breach Check finds security holes in your repository, tests them on a safe copy, and opens pull requests that fix them.
+-->
+<span class="eyebrow">The web app</span>
+<h1>Breach Check</h1>
+<p class="lead">Breach Check looks for the security holes that AI-written apps often ship with: open database tables, routes anyone can call, leaked secrets and old packages. It tests what it finds on a safe copy, then writes the fix for you to review.</p>
+
+<h2>Before you start</h2>
+<ul>
+  <li>The repository must be connected at the <em>Map and code</em> level, because Breach Check has to read the code. See <a href="/docs/getting-started#3-choose-what-livemap-reads">Choose what LiveMap reads</a>.</li>
+  <li>You do not give it a database address, a password or any keys to your app. It works from the code alone.</li>
+  <li>Owners, admins and members can run scans and open fix pull requests. Viewers can see the results.</li>
+</ul>
+
+<h2>Run a scan</h2>
+<ol class="steps">
+  <li><p>Open the repository's map and choose the <span class="ui">Breach</span> tab.</p></li>
+  <li><p>Click <span class="ui">Scan code</span>. To run only the attack test, without the code review, click <span class="ui">Attack test only</span>.</p></li>
+  <li><p>Watch the steps tick off: downloading the code, checking routes, database rules, code patterns and secrets, checking packages against the vulnerability database, the AI review, and testing fixes on a test database and in a sandbox.</p></li>
+  <li><p>Read the findings. Run it again any time with <span class="ui">Scan again</span>.</p></li>
+</ol>
+
+<h2>Reading the findings</h2>
+<p>Each finding has a severity (critical, high, medium or low) and one of two labels:</p>
+<ul>
+  <li><strong>Confirmed.</strong> LiveMap proved it: an attack on the safe copy got through.</li>
+  <li><strong>Suspected.</strong> The code looks risky, but LiveMap could not prove it. Worth a look, and sometimes a false alarm.</li>
+</ul>
+<p>Open a finding to see what is wrong in plain words, where it is in the code, how it was tested and how to fix it. If you decide a finding is not a problem for your app, you can accept it so it stops being raised.</p>
+
+<h2>Fix what it finds</h2>
+<p>Each finding offers the ways to fix it that fit:</p>
+<ul>
+  <li><span class="ui">Open fix PR</span> opens a pull request with a fix that was already tested.</li>
+  <li><span class="ui">Write a fix</span> has LiveMap write a fix now, test it in a sandbox, then offer the pull request.</li>
+  <li><span class="ui">Send to agent</span> hands the finding to a coding agent.</li>
+  <li><span class="ui">Copy patch</span> copies the change so you can apply it yourself.</li>
+</ul>
+<p><span class="ui">Fix all</span> puts every available fix into one pull request. Nothing changes in your repository until you review and merge a pull request.</p>
+<div class="callout"><span class="t">GitHub permission</span><p>Fix pull requests need the LiveMap GitHub App to have <em>Contents: read and write</em> on the repository. If GitHub asks you to approve new permissions, accept them in GitHub, or ask your organization's owner to.</p></div>
+
+<h2>Break it: the safe attack test</h2>
+<p>Break it tries what an attacker would try. It signs in as each kind of user in your app, and as nobody at all, and attempts to read and change data it should not reach, through your database rules and your API.</p>
+<p>It never touches your real app or data. It builds a test copy from your SQL migrations, or runs a copy of the app in a sandbox, and attacks that. When it finishes it says so: "Nothing touched your real app or data."</p>
+
+<h2>Ready to ship</h2>
+<p>A short checklist of what a well-built app of your kind has, and how much of it yours has done. LiveMap knows websites, iOS, Android, Expo and React Native apps, and AI apps.</p>
+
+<h2>Automatic scans and pull request checks</h2>
+<p>In the map's settings, under <span class="ui">AI and Breach Check</span>:</p>
+<ul>
+  <li><strong>Scan every push.</strong> Scans again after each push.</li>
+  <li><strong>Fix pull requests.</strong> Lets LiveMap open fix pull requests for this repository.</li>
+</ul>
+<p>With scans on, every pull request gets a status check named <strong>LiveMap Breach Check</strong>. It fails when the pull request adds a confirmed critical or high finding, so you can require it to pass before merging in GitHub's branch protection settings. For this the LiveMap GitHub App needs <em>Commit statuses: read and write</em>.</p>
+
+<h2>AI and cost</h2>
+<p>Breach Check uses AI to review code and write fixes. Pick one in <span class="ui">AI and Breach Check</span>:</p>
+<div class="tbl"><table>
+  <thead><tr><th>Choice</th><th>What it means</th></tr></thead>
+  <tbody>
+    <tr><td><strong>LiveMap's model</strong></td><td>LiveMap runs the AI for you. Each team gets an allowance to try it ($3 a month, or $40 on the Team plan). Each scan is capped at $3.</td></tr>
+    <tr><td><strong>The team's own key</strong></td><td>Paste an Anthropic or OpenAI API key. Your provider bills you directly. Each scan is capped at $5.</td></tr>
+    <tr><td><strong>Off</strong></td><td>Code rules, secrets and packages only. No code is sent to an AI provider. Writing fixes needs an AI, so it is not available.</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Attack a running app</h2>
+<p>To attack a deployed app, such as a staging site, Breach Check runs in your own CI, where the app and its test accounts live.</p>
+<ol class="steps">
+  <li><p>On your computer, in the repository, add the Breach Check workflow:</p><pre><code>npx livemap breach init --ci</code></pre></li>
+  <li><p>On the Code page, turn on <span class="ui">Change story on each pull request</span> for the repository.</p></li>
+  <li><p>Make a hook token in the <span class="ui">Cloud agents</span> box on the Code page, and add it to your CI as a secret named <code>LIVEMAP_HOOK_TOKEN</code>.</p></li>
+</ol>
+<p>Each pull request's change story then shows what Breach Check found. Never point it at a production app with real users' data.</p>
+
+<h2>On your computer</h2>
+<p>LiveMap on your computer has Breach Check too, run from the Breach tab or with <code>npx livemap breach scan</code>. On the free plan it shows the full proof and fix for the first finding. Pro shows them for every finding. See <a href="/docs/plans">Plans and billing</a>.</p>

@@ -1,0 +1,52 @@
+<!--
+title: Team dashboard
+description: The pages of app.livemap.in: Live now, Sessions, Code and Team, and what each one shows about your team's agents and repositories.
+-->
+<span class="eyebrow">The web app</span>
+<h1>Team dashboard</h1>
+<p class="lead">The dashboard at app.livemap.in is your team's view of every agent at work. It has four pages, in the tabs at the top: Live now, Sessions, Code and Team.</p>
+
+<h2>The top bar</h2>
+<ul>
+  <li><strong>Team picker.</strong> Switch between the teams you belong to.</li>
+  <li><strong>Status.</strong> <em>Live</em> with the number of agents working, or <em>Quiet</em> when none are.</li>
+  <li><strong>Plan.</strong> Shows <em>Free plan · Upgrade</em>, <em>Pro plan</em> or <em>Team plan</em>. Click it to open <a href="/docs/plans">Plans and billing</a>.</li>
+  <li><strong>Theme button.</strong> Light, dark, or match your computer.</li>
+  <li><strong>Sign out.</strong></li>
+</ul>
+
+<h2>Live now</h2>
+<p>The first page answers "what is happening right now?"</p>
+<ul>
+  <li><strong>Four numbers.</strong> <em>Agents working</em>, <em>Teammates online</em>, <em>Shared from computers</em> (repositories teammates share from LiveMap on their own machines) and <em>Overlaps</em>.</li>
+  <li><strong>Working now.</strong> Each agent session that is running, with who started it, the branch and the files it is changing.</li>
+  <li><strong>Overlaps.</strong> Places where two people or agents are changing the same code. <em>Same code</em> means the same function, <em>Same file</em> means the same file in different places. When there are none, it says nobody is in each other's way.</li>
+</ul>
+<p>Before you connect anything, this page shows <span class="ui">Connect your first repository</span> with the two ways to start: connect GitHub on the Code page, or share from LiveMap on your computer.</p>
+
+<h2>Sessions</h2>
+<p>Sessions lists every shared repository with its lanes. A lane is one line of work, usually a branch. Each lane card shows:</p>
+<ul>
+  <li>how many commits it is ahead of and behind the main branch,</li>
+  <li>the agent sessions working in it, and whether each is working or idle,</li>
+  <li>the files it changed, and which functions inside them.</li>
+</ul>
+<p>Click <span class="ui">Open the map</span> next to a repository to go to its map, where the Sessions tab adds overlaps, claims and the suggested merge order. See <a href="/docs/map#sessions">The map: Sessions</a>.</p>
+
+<h2>Code</h2>
+<p>The Code page is where repositories are connected and opened.</p>
+<ul>
+  <li><span class="ui">Connect GitHub</span> or <span class="ui">Add repositories</span> installs the LiveMap GitHub App on more repositories. Owners and admins only.</li>
+  <li>Each row shows the repository, its status (<em>Mapped</em>, <em>Mapping</em>, <em>Not mapped yet</em>) and how much LiveMap reads (<em>Map and code</em>, <em>Map, no code</em> or <em>Sessions only</em>). See <a href="/docs/getting-started#3-choose-what-livemap-reads">what these mean</a>.</li>
+  <li><span class="ui">Open</span> opens the map. <span class="ui">Map now</span> or <span class="ui">Map again</span> maps the latest commit. <span class="ui">Map a branch</span> maps another branch, and each mapped branch gets a tag you can click.</li>
+  <li><span class="ui">Change story on each pull request</span> (owners and admins) adds a LiveMap comment to every pull request that explains what changed, in plain words, and updates it on every push.</li>
+  <li>The <span class="ui">Cloud agents</span> box sets up live sessions for Claude Code on the web and Codex. See <a href="/docs/cloud-agents">Cloud agents</a>.</li>
+</ul>
+<div class="callout"><span class="t">Private repositories</span><p>A teammate only sees a repository's map if their own GitHub account can read that repository. Otherwise the row says GitHub does not let them read it.</p></div>
+
+<h2>Team</h2>
+<p>Members, roles and invites. Everything about it is on <a href="/docs/teams">Teams and roles</a>.</p>
+
+<h2>Change stories on pull requests</h2>
+<p>A change story is a short, plain explanation of a branch: what it set out to do, what changed, which parts of the app it touches and what to check. With <span class="ui">Change story on each pull request</span> turned on, LiveMap writes one as a comment on each pull request and keeps it up to date. It is built from the structure of the code and the tasks given to agents. It never quotes your code.</p>
+<p>You can also open a change story for any branch from the map's Activity or Sessions tab, and copy it as Markdown.</p>

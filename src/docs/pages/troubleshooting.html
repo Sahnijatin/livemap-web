@@ -1,0 +1,71 @@
+<!--
+title: Troubleshooting and FAQ
+description: Fixes for common problems with signing in, connecting GitHub, maps, AI connectors, Breach Check, cloud agents and LiveMap on your computer, and answers to common questions.
+-->
+<span class="eyebrow">Account and help</span>
+<h1>Troubleshooting and FAQ</h1>
+<p class="lead">Find the message you see or the thing that is not working. If your problem is not here, ask on <a href="https://github.com/Sahnijatin/livemap/issues">GitHub</a>.</p>
+
+<h2>Signing in and GitHub</h2>
+<ul>
+  <li><strong>"Only the team owner and admins can connect GitHub."</strong> Ask your team's owner or an admin to connect the repository, or to make you an admin. See <a href="/docs/teams">Teams and roles</a>.</li>
+  <li><strong>"GitHub did not send a sign-in code" or "did not send the installation details".</strong> The trip to GitHub was interrupted. Go back to <span class="ui">Code</span> and click <span class="ui">Connect GitHub</span> again.</li>
+  <li><strong>The repository I want is not in the list.</strong> Click <span class="ui">Add repositories</span> on the Code page and give the LiveMap GitHub App access to it. For a repository owned by an organization, an organization owner may have to approve the app in GitHub first.</li>
+  <li><strong>"GitHub says your account can't read this repository".</strong> Your own GitHub account has no access to it. Ask whoever runs the repository on GitHub to add you.</li>
+</ul>
+
+<h2>Maps</h2>
+<ul>
+  <li><strong>The map is empty or still mapping.</strong> A big repository takes a little while the first time. If it does not finish, click <span class="ui">Map again</span> on the Code page.</li>
+  <li><strong>The map is out of date.</strong> LiveMap maps the default branch again on every push, and branches you mapped once on their next pushes. For anything else, click <span class="ui">Map now</span>.</li>
+  <li><strong>I can't see the code of a file.</strong> The repository is set to <em>Map, no code</em> or <em>Sessions only</em>. An owner or admin can change it to <em>Map and code</em> on the Code page. Or use <span class="ui">Open on GitHub</span>.</li>
+  <li><strong>"Sessions only: LiveMap does not read this repository".</strong> That repository is set to sessions only, so it has no map. Change the level on the Code page to draw one.</li>
+</ul>
+
+<h2>Connectors</h2>
+<ul>
+  <li><strong>The AI says "None yet" or "None of your teams has a repository you can read yet".</strong> Connect GitHub on the Code page and map a repository first, then ask again.</li>
+  <li><strong>"No such repository, or you cannot read it on GitHub".</strong> Check the <code>owner/name</code> you gave. Ask the AI to "use LiveMap to list my repositories" to see the exact names.</li>
+  <li><strong>"The LiveMap sign-in expired".</strong> Your app signs in again by itself. If it does not, remove the connector and add it again. A sign-in lasts 30 days without use.</li>
+  <li><strong>The sign-in page says the app asked to return to an address it did not register.</strong> Remove the connector from the app and add it again, so it registers afresh.</li>
+  <li><strong>claude.ai asks for an OAuth client ID.</strong> Choose <span class="ui">Register automatically</span>, or leave the client ID and secret empty. LiveMap does not need them.</li>
+  <li><strong>The AI does not use LiveMap.</strong> Check the connector is turned on for the chat (in claude.ai, the <span class="ui">+</span> button, then <span class="ui">Connectors</span>), and mention LiveMap in your message.</li>
+  <li><strong>"Your role on this team can watch sessions but not report one".</strong> You are a viewer. Viewers can read through the connector but not report sessions or suggest notes.</li>
+</ul>
+<p>Full setup steps for each app are on <a href="/docs/connect">Connect Claude and other AI apps</a>.</p>
+
+<h2>Breach Check</h2>
+<ul>
+  <li><strong>Breach Check will not run.</strong> Breach Check reads the code, so the repository must be set to <em>Map and code</em>.</li>
+  <li><strong>"Writing a fix needs an AI".</strong> Turn on LiveMap's model, or save your team's key, in the map's settings under <span class="ui">AI and Breach Check</span>.</li>
+  <li><strong>A fix pull request will not open.</strong> The LiveMap GitHub App needs <em>Contents: read and write</em>. Approve the new permission in GitHub.</li>
+  <li><strong>The pull request check never appears.</strong> Turn on <span class="ui">Scan every push</span>, and make sure the GitHub App has <em>Commit statuses: read and write</em>.</li>
+</ul>
+
+<h2>Cloud agents</h2>
+<ul>
+  <li><strong>"Unknown token".</strong> The hook token is wrong or was replaced. Make a new one in the <span class="ui">Cloud agents</span> box and update the environment variable.</li>
+  <li><strong>Sessions do not show up live.</strong> Check the setup pull request is merged, the token is in the environment's variables, and <code>app.livemap.in</code> is allowed in its network access.</li>
+</ul>
+
+<h2>On your computer</h2>
+<ul>
+  <li><strong>"LiveMap is already running for this project".</strong> Use the LiveMap that is already open, at the address it prints, or stop it first.</li>
+  <li><strong>The agent's work does not show up.</strong> Run <code>npx livemap init</code> in the project. For Codex run <code>/hooks</code> once, and for Gemini CLI approve the hooks.</li>
+  <li><strong>The port is taken.</strong> LiveMap tries the next ports by itself. To choose one, start it with <code>--port</code>.</li>
+  <li><strong>The command is not found.</strong> Install Node.js 20 or later, then run it with <code>npx livemap</code>.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>Do I need to install anything?</h3>
+<p>No. Open app.livemap.in and sign in with GitHub to see your team's agents in your browser. To follow an agent on your own computer, run <code>npx livemap init</code> and then <code>npx livemap</code> in your project.</p>
+<h3>Which coding agents does it work with?</h3>
+<p>On your computer: Claude Code, Codex, Cursor, Gemini CLI and GitHub Copilot CLI. In the web app, branches and pull requests from Claude Code on the web, Copilot, Codex and Jules show up as lanes. Any other tool still shows up through the changes it makes. The connector works in claude.ai, Claude Code, Cursor, VS Code, Codex, Gemini CLI and other apps that support remote MCP servers.</p>
+<h3>Does LiveMap store my code?</h3>
+<p>No. The web app keeps names and how things connect, and fetches a file's code from GitHub only when you open it. See <a href="/docs/privacy">Privacy and security</a>.</p>
+<h3>Can I try it without signing in?</h3>
+<p>Yes. The <a href="/demo">live demo</a> replays a real agent session in your browser, and the web app has a sample data mode.</p>
+<h3>Is LiveMap open source?</h3>
+<p>The core is open source under the MIT license, on <a href="https://github.com/Sahnijatin/livemap">GitHub</a>. The web app and team features are not.</p>
+<h3>Can a client or manager see the map without a paid seat?</h3>
+<p>Yes. Invite them as a viewer, which is free, or send a read-only link that expires.</p>

@@ -1,0 +1,141 @@
+<!--
+title: Connect Claude and other AI apps
+description: Add LiveMap as a connector in claude.ai, Claude Code, Cursor, VS Code, Codex and Gemini CLI, so your AI knows your project's map, notes and work in flight.
+-->
+<span class="eyebrow">Connect your AI tools</span>
+<h1>Connect Claude and other AI apps</h1>
+<p class="lead">Connect LiveMap to the AI app you already use and it can read your project's map, notes and the work your team has in flight before it starts. Your team also sees the app's sessions live. It takes about two minutes and you only paste one address.</p>
+
+<h2>What you need</h2>
+<ul>
+  <li>A LiveMap account with at least one mapped repository. If you have not done that yet, start with <a href="/docs/getting-started">Getting started</a>.</li>
+  <li>This address, which every app below asks for:</li>
+</ul>
+<pre><code>https://app.livemap.in/api/mcp</code></pre>
+<p>You never paste a key or password. The first time the app connects, a LiveMap page opens in your browser. Sign in with GitHub if asked, check what the app will be able to do, and click <span class="ui">Allow</span>.</p>
+<div class="callout tip"><span class="t">What is a connector?</span><p>A connector (also called an MCP server) is a way for an AI app to use another service. Once LiveMap is connected, you can ask your AI things like "what is my team working on in this repo?" and it looks it up in LiveMap.</p></div>
+
+<h2>claude.ai, Claude desktop and mobile</h2>
+<p>For Free, Pro, Max and Ultra plans. Connectors you add on claude.ai also work in the Claude desktop and mobile apps signed in to the same account.</p>
+<ol class="steps">
+  <li><p>Open <a href="https://claude.ai">claude.ai</a> and go to <span class="ui">Customize</span>, then <span class="ui">Connectors</span>.</p></li>
+  <li><p>Click <span class="ui">Add custom connector</span>.</p></li>
+  <li><p>Name it <code>LiveMap</code> and paste the address <code>https://app.livemap.in/api/mcp</code>.</p></li>
+  <li><p>If Claude asks how to sign in, choose to sign in now. If it asks about the OAuth client, choose <span class="ui">Register automatically</span>. Leave the other advanced settings empty.</p></li>
+  <li><p>Click <span class="ui">Add</span>. A LiveMap page opens. Sign in with GitHub if asked, then click <span class="ui">Allow</span>.</p></li>
+  <li><p>In a chat, click the <span class="ui">+</span> button, open <span class="ui">Connectors</span> and make sure LiveMap is turned on.</p></li>
+</ol>
+<div class="callout"><span class="t">Free plan</span><p>The Free plan allows one custom connector. If you already have one, remove it or upgrade your Claude plan first.</p></div>
+
+<h2>claude.ai for Team and Enterprise</h2>
+<p>On Team and Enterprise plans an Owner adds the connector once for the whole organization, then each person connects their own account.</p>
+<ol class="steps">
+  <li><p>An Owner goes to <span class="ui">Organization settings</span>, then <span class="ui">Connectors</span>, and clicks <span class="ui">Add</span>, then <span class="ui">Custom</span>. If asked, choose <span class="ui">Web</span>.</p></li>
+  <li><p>Paste <code>https://app.livemap.in/api/mcp</code> and click <span class="ui">Add</span>. Choose <span class="ui">Register automatically</span> if asked about the OAuth client.</p></li>
+  <li><p>Each person then opens <span class="ui">Customize</span>, then <span class="ui">Connectors</span>, finds LiveMap with the <em>Custom</em> label and clicks <span class="ui">Connect</span>. They sign in with their own GitHub account, so each person sees only the repositories they can read.</p></li>
+</ol>
+
+<h2>Claude Code</h2>
+<p>If you added LiveMap on claude.ai and Claude Code is signed in with the same account, it is already there. Otherwise, run this in a terminal:</p>
+<pre><code>claude mcp add --transport http livemap https://app.livemap.in/api/mcp</code></pre>
+<p>Add <code>--scope user</code> to use it in every project, or <code>--scope project</code> to share it with your team through the repository's <code>.mcp.json</code>.</p>
+<ol class="steps">
+  <li><p>Start Claude Code and type <code>/mcp</code>.</p></li>
+  <li><p>Pick <span class="ui">livemap</span>, press <kbd>Enter</kbd> and choose <span class="ui">Authenticate</span>.</p></li>
+  <li><p>Your browser opens the LiveMap page. Click <span class="ui">Allow</span>, then go back to the terminal.</p></li>
+</ol>
+<p><code>claude mcp list</code> shows "Needs authentication" until you finish these steps.</p>
+
+<h2>Cursor</h2>
+<ol class="steps">
+  <li><p>Open <code>~/.cursor/mcp.json</code> to use LiveMap in every project, or <code>.cursor/mcp.json</code> in your repository for just that one. Create the file if it does not exist.</p></li>
+  <li><p>Add LiveMap:</p>
+<pre><code>{
+  "mcpServers": {
+    "livemap": {
+      "url": "https://app.livemap.in/api/mcp"
+    }
+  }
+}</code></pre></li>
+  <li><p>Save, then check Cursor's MCP settings. If LiveMap asks you to sign in, click it, then <span class="ui">Allow</span> in the browser. If nothing happens, restart Cursor.</p></li>
+</ol>
+
+<h2>VS Code</h2>
+<ol class="steps">
+  <li><p>Open the Command Palette and run <span class="ui">MCP: Add Server</span>.</p></li>
+  <li><p>Choose <span class="ui">HTTP</span>, paste <code>https://app.livemap.in/api/mcp</code> and name it <code>livemap</code>.</p></li>
+  <li><p>When VS Code asks you to sign in, allow it and click <span class="ui">Allow</span> on the LiveMap page.</p></li>
+</ol>
+<p>Or add it to <code>.vscode/mcp.json</code> in your repository:</p>
+<pre><code>{
+  "servers": {
+    "livemap": {
+      "type": "http",
+      "url": "https://app.livemap.in/api/mcp"
+    }
+  }
+}</code></pre>
+
+<h2>Codex</h2>
+<pre><code>codex mcp add livemap --url https://app.livemap.in/api/mcp
+codex mcp login livemap</code></pre>
+<p>The second command opens your browser to sign in. On a computer without a browser, add <code>--no-browser</code> and open the link it prints somewhere else. You can also add it by hand to <code>~/.codex/config.toml</code>:</p>
+<pre><code>[mcp_servers.livemap]
+url = "https://app.livemap.in/api/mcp"</code></pre>
+
+<h2>Gemini CLI</h2>
+<p>Add LiveMap to <code>~/.gemini/settings.json</code>, or <code>.gemini/settings.json</code> in your repository:</p>
+<pre><code>{
+  "mcpServers": {
+    "livemap": {
+      "httpUrl": "https://app.livemap.in/api/mcp"
+    }
+  }
+}</code></pre>
+<p>Use <code>httpUrl</code>, not <code>url</code>. Then start Gemini CLI and run <code>/mcp auth livemap</code> to sign in. It needs a browser on the same computer.</p>
+
+<h2>Other apps</h2>
+<p>Any app that supports remote MCP servers with OAuth sign-in can use the same address. GitHub Copilot CLI's setup does not describe signing in to remote servers yet, so for Copilot use <a href="/docs/command-line">LiveMap on your computer</a> instead. For agents that run in the cloud, such as Claude Code on the web, see <a href="/docs/cloud-agents">Cloud agents</a>.</p>
+
+<h2>Use it</h2>
+<p>Name the repository in your first message, as <code>owner/name</code>, so the AI knows which one you mean. For example:</p>
+<ul>
+  <li>"Use LiveMap to read the brief for acme/shop before you start."</li>
+  <li>"Check LiveMap: is anyone else changing the checkout code right now?"</li>
+  <li>"Using LiveMap, what uses src/lib/auth.ts?"</li>
+  <li>"Ask LiveMap to remember that we never edit the files in src/generated."</li>
+</ul>
+<p>Behind the scenes the AI can:</p>
+<div class="tbl"><table>
+  <thead><tr><th>Tool</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><code>repos</code></td><td>Lists the repositories you can use</td></tr>
+    <tr><td><code>brief</code></td><td>Reads the project brief: what the repository is, its notes and hand-offs</td></tr>
+    <tr><td><code>now</code></td><td>Shows the branches and sessions in flight and the files they are changing</td></tr>
+    <tr><td><code>find</code></td><td>Finds files, functions, routes and tables on the map</td></tr>
+    <tr><td><code>used_by</code></td><td>Shows what depends on a file, to see what a change might break</td></tr>
+    <tr><td><code>notes</code></td><td>Reads the team's notes</td></tr>
+    <tr><td><code>remember</code></td><td>Suggests a note. A teammate accepts it on app.livemap.in before it reaches everyone</td></tr>
+    <tr><td><code>checkin</code></td><td>Reports what the session is working on, so your team sees it live in Sessions</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Check that it works</h2>
+<p>Ask your AI: "Use LiveMap to list my repositories." It should list the repositories you mapped. Then open the <span class="ui">Sessions</span> page on app.livemap.in while the AI works, and its session shows up there.</p>
+
+<h2>What the connector can see</h2>
+<ul>
+  <li>Only the repositories of your teams that your own GitHub account can read.</li>
+  <li>The map, brief, notes and branches in flight: names and links, never the contents of your files.</li>
+  <li>Viewers can read, but cannot report sessions or suggest notes.</li>
+</ul>
+<p>The sign-in lasts while you use it. If you do not use the connector for 30 days, you sign in again.</p>
+
+<h2>Remove it</h2>
+<ul>
+  <li><strong>claude.ai:</strong> <span class="ui">Customize</span>, then <span class="ui">Connectors</span>, open LiveMap's menu and click <span class="ui">Remove</span>.</li>
+  <li><strong>Claude Code:</strong> <code>claude mcp remove livemap</code></li>
+  <li><strong>Codex:</strong> <code>codex mcp remove livemap</code></li>
+  <li><strong>Cursor, VS Code and Gemini CLI:</strong> delete the <code>livemap</code> entry from the file you added it to.</li>
+</ul>
+<p>Removing the connector in the app stops its access. Something not working? See <a href="/docs/troubleshooting#connectors">Troubleshooting</a>.</p>

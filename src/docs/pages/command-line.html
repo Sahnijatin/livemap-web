@@ -1,0 +1,81 @@
+<!--
+title: LiveMap on your computer
+description: Run LiveMap on your own computer to watch agents edit live, rewind the timeline, steer or pause an agent, set guardrails, and share sessions with your team.
+-->
+<span class="eyebrow">On your computer</span>
+<h1>LiveMap on your computer</h1>
+<p class="lead">LiveMap also runs on your own computer, next to your coding agents. It sees every edit the moment it happens, before anything is committed, and lets you rewind, steer or pause the agent. Nothing leaves your computer unless you share it with your team.</p>
+
+<h2>What you need</h2>
+<ul>
+  <li>Node.js 20 or later. Check with <code>node --version</code>.</li>
+  <li>A project folder, ideally a git repository.</li>
+  <li>A coding agent: Claude Code, Codex, Cursor, Gemini CLI or GitHub Copilot CLI.</li>
+</ul>
+
+<h2>Start it</h2>
+<ol class="steps">
+  <li><p>Open a terminal in your project folder and connect your agents:</p><pre><code>npx livemap init</code></pre><p>This adds small hooks to your agents' settings so they report what they do to LiveMap. To pick agents yourself, add <code>--agents claude,codex,cursor,gemini,copilot</code> with the ones you use.</p></li>
+  <li><p>Start LiveMap:</p><pre><code>npx livemap</code></pre><p>It maps the project and opens it in your browser. Leave it running while you work, and stop it with <kbd>Ctrl</kbd> <kbd>C</kbd>.</p></li>
+  <li><p>Start your agent as usual. Its work appears in Activity and on the map as it happens.</p></li>
+</ol>
+
+<h2>Finish setting up each agent</h2>
+<div class="tbl"><table>
+  <thead><tr><th>Agent</th><th>What <code>init</code> changes</th><th>Anything else?</th></tr></thead>
+  <tbody>
+    <tr><td>Claude Code</td><td><code>.claude/settings.local.json</code></td><td>No</td></tr>
+    <tr><td>Codex</td><td><code>.codex/hooks.json</code></td><td>Run <code>/hooks</code> in Codex once to turn the hooks on</td></tr>
+    <tr><td>Cursor</td><td><code>.cursor/hooks.json</code></td><td>No</td></tr>
+    <tr><td>Gemini CLI</td><td><code>.gemini/settings.json</code></td><td>Approve the hooks when Gemini asks</td></tr>
+    <tr><td>GitHub Copilot CLI</td><td>Uses the Claude Code hooks</td><td>No</td></tr>
+  </tbody>
+</table></div>
+<p>To take the hooks out again, run <code>npx livemap init --remove</code>. It puts back what it changed.</p>
+
+<h2>What you can do here</h2>
+<ul>
+  <li><strong>Watch it live.</strong> The file an agent is writing glows on the map, and the camera follows it. Activity shows each prompt, message, change and commit.</li>
+  <li><strong>Rewind.</strong> Drag the timeline under the map to see the project as it was at any moment, or press Play to replay a session. History is kept in <code>~/.livemap</code>, up to 200 MB per project.</li>
+  <li><strong>Steer.</strong> Flag a file or the whole project with a message for the agent, or click <span class="ui">Pause agent</span>. The agent gets it at its next step.</li>
+  <li><strong>Guardrails.</strong> Rules that stop an agent before it changes certain files or runs certain commands, and a checkpoint when a session spends past an amount you set. They live in <code>.livemap/guardrails.json</code>, so you can commit them for the whole team.</li>
+  <li><strong>Parallel sessions.</strong> Run agents in separate git worktrees and the Sessions tab shows each one as a lane, with overlaps, file claims, hand-offs and a suggested merge order.</li>
+  <li><strong>Agent Arena.</strong> Give the same task to several agent apps installed on your computer and compare the results.</li>
+  <li><strong>Breach Check.</strong> Scan the project for security holes. See <a href="/docs/breach-check#on-your-computer">Breach Check</a>.</li>
+  <li><strong>Cost.</strong> Estimated token cost per session, at the AI providers' list prices.</li>
+  <li><strong>AI summaries.</strong> Optional one-line explanations of each change. Off by default. Turn them on in Settings with your own AI key.</li>
+</ul>
+<p>Some of these are part of Pro. See <a href="/docs/plans">Plans and billing</a>.</p>
+
+<h2>Share with your team</h2>
+<p>On the Team plan, your teammates can see your agents live on app.livemap.in, and you see theirs.</p>
+<ol class="steps">
+  <li><p>In LiveMap, open <span class="ui">Settings</span> and click <span class="ui">Share with team</span>.</p></li>
+  <li><p>If asked, sign in with GitHub. Your browser opens; come back to LiveMap when it says you are signed in.</p></li>
+  <li><p>Pick the team, or create one. Your lanes and agents show on the team's dashboard within seconds.</p></li>
+</ol>
+<p>To stop, click <span class="ui">Stop sharing</span> in the same place. Sharing sends sessions, branches and the files being changed, never source code, diffs or local paths.</p>
+
+<h2>Useful commands</h2>
+<div class="tbl"><table>
+  <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><code>npx livemap</code></td><td>Map the project and open LiveMap</td></tr>
+    <tr><td><code>npx livemap --no-open</code></td><td>Start without opening a browser</td></tr>
+    <tr><td><code>npx livemap --port 5000</code></td><td>Use another port. The default is 4317</td></tr>
+    <tr><td><code>npx livemap --pull</code></td><td>Pull from the remote every 15 seconds, for agents that push from elsewhere</td></tr>
+    <tr><td><code>npx livemap --no-history</code></td><td>Do not record history this time</td></tr>
+    <tr><td><code>npx livemap story</code></td><td>Write the change story of the current branch</td></tr>
+    <tr><td><code>npx livemap export</code></td><td>Save the history as one HTML file you can share as a replay</td></tr>
+    <tr><td><code>npx livemap breach scan</code></td><td>Run Breach Check from the terminal</td></tr>
+    <tr><td><code>npx livemap team status</code></td><td>Show which team you share with</td></tr>
+    <tr><td><code>npx livemap --help</code></td><td>List every command</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Remove everything</h2>
+<ol class="steps">
+  <li><p>Stop LiveMap with <kbd>Ctrl</kbd> <kbd>C</kbd>.</p></li>
+  <li><p>Take the hooks out of your project: <code>npx livemap init --remove</code></p></li>
+  <li><p>Delete LiveMap's data on your computer: <code>rm -rf ~/.livemap</code></p></li>
+</ol>
