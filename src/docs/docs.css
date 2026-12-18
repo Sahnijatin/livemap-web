@@ -76,6 +76,7 @@ nav.main a[aria-current=true]{font-weight:500}
 .doc pre .copy{position:absolute;top:8px;right:8px;font:600 12px var(--sans);border:0;border-radius:6px;padding:5px 10px;background:var(--surface);color:var(--ink2);cursor:pointer;box-shadow:0 0 0 1px var(--line)}
 .doc pre .copy:hover{color:var(--ink)}
 .ui{font:600 .95em var(--sans);color:var(--ink);white-space:nowrap}
+@media (max-width:860px){.ui{white-space:normal}}
 kbd{font:500 .85em var(--mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 6px;background:var(--surface);color:var(--ink)}
 
 /* steps */
@@ -155,3 +156,9 @@ footer .legal{margin-top:48px;font-size:13px;color:var(--ink3)}
 }
 @media (max-width:420px){.right .btn{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Screenshots: one per theme, the other is hidden (and, being lazy, never fetched). */
+.shot{margin:22px 0 26px}
+.shot img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:var(--soft)}
+[data-theme=light] .shot .d,[data-theme=dark] .shot .l{display:none}
+.shot figcaption{margin-top:8px;font-size:13px;color:var(--ink3)}

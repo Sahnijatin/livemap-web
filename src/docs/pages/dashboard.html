@@ -10,13 +10,13 @@ description: The pages of app.livemap.in: Live now, Sessions, Code and Team, and
 <ul>
   <li><strong>Team picker.</strong> Switch between the teams you belong to.</li>
   <li><strong>Status.</strong> <em>Live</em> with the number of agents working, or <em>Quiet</em> when none are.</li>
-  <li><strong>Plan.</strong> Shows <em>Free plan · Upgrade</em>, <em>Pro plan</em> or <em>Team plan</em>. Click it to open <a href="/docs/plans">Plans and billing</a>.</li>
+  <li><strong>Plan.</strong> Shows <em>Free plan · Upgrade</em>, <em>Pro plan</em> or <em>Team plan</em>. Click it to open <a href="/docs/plans">Plans and billing</a>. On a phone the label is hidden, so go to <code>app.livemap.in/billing</code>.</li>
   <li><strong>Theme button.</strong> Light, dark, or match your computer.</li>
   <li><strong>Sign out.</strong></li>
 </ul>
 
 <h2>Live now</h2>
-<p>The first page answers "what is happening right now?"</p>
+<p>The first page answers "what is happening right now?" across the team. It shows work that teammates share from LiveMap on their own computers. Sessions from cloud agents and from the connector show on each repository's map, in its <span class="ui">Activity</span> and <span class="ui">Sessions</span> tabs.</p>
 <ul>
   <li><strong>Four numbers.</strong> <em>Agents working</em>, <em>Teammates online</em>, <em>Shared from computers</em> (repositories teammates share from LiveMap on their own machines) and <em>Overlaps</em>.</li>
   <li><strong>Working now.</strong> Each agent session that is running, with who started it, the branch and the files it is changing.</li>
@@ -24,26 +24,31 @@ description: The pages of app.livemap.in: Live now, Sessions, Code and Team, and
 </ul>
 <p>Before you connect anything, this page shows <span class="ui">Connect your first repository</span> with the two ways to start: connect GitHub on the Code page, or share from LiveMap on your computer.</p>
 
+<figure class="shot"><img class="l" src="/assets/docs/live-now-light.webp" width="1600" height="1000" alt="The Live now page with four numbers, the agents working now and one overlap" loading="lazy" decoding="async"><img class="d" src="/assets/docs/live-now-dark.webp" width="1600" height="1000" alt="The Live now page with four numbers, the agents working now and one overlap" loading="lazy" decoding="async"><figcaption>Live now, shown with sample data.</figcaption></figure>
 <h2>Sessions</h2>
-<p>Sessions lists every shared repository with its lanes. A lane is one line of work, usually a branch. Each lane card shows:</p>
+<p>Sessions lists every repository shared from a teammate's computer, with its lanes. A lane is one line of work, usually a branch. Each lane card shows:</p>
 <ul>
   <li>how many commits it is ahead of and behind the main branch,</li>
   <li>the agent sessions working in it, and whether each is working or idle,</li>
   <li>the files it changed, and which functions inside them.</li>
 </ul>
-<p>Click <span class="ui">Open the map</span> next to a repository to go to its map, where the Sessions tab adds overlaps, claims and the suggested merge order. See <a href="/docs/map#sessions">The map: Sessions</a>.</p>
+<p>Click <span class="ui">Open the map</span> next to a repository to go to its map, where the Sessions tab also shows branches and pull requests from GitHub and cloud agents, overlaps, claims and the suggested merge order. See <a href="/docs/map#sessions">The map: Sessions</a>.</p>
 
+<figure class="shot"><img class="l" src="/assets/docs/sessions-light.webp" width="1600" height="1000" alt="The Sessions page with lanes for each shared repository" loading="lazy" decoding="async"><img class="d" src="/assets/docs/sessions-dark.webp" width="1600" height="1000" alt="The Sessions page with lanes for each shared repository" loading="lazy" decoding="async"><figcaption>Sessions, shown with sample data.</figcaption></figure>
 <h2>Code</h2>
 <p>The Code page is where repositories are connected and opened.</p>
 <ul>
   <li><span class="ui">Connect GitHub</span> or <span class="ui">Add repositories</span> installs the LiveMap GitHub App on more repositories. Owners and admins only.</li>
   <li>Each row shows the repository, its status (<em>Mapped</em>, <em>Mapping</em>, <em>Not mapped yet</em>) and how much LiveMap reads (<em>Map and code</em>, <em>Map, no code</em> or <em>Sessions only</em>). See <a href="/docs/getting-started#3-choose-what-livemap-reads">what these mean</a>.</li>
-  <li><span class="ui">Open</span> opens the map. <span class="ui">Map now</span> or <span class="ui">Map again</span> maps the latest commit. <span class="ui">Map a branch</span> maps another branch, and each mapped branch gets a tag you can click.</li>
+  <li>A row that says <em>The last scan of ... failed</em> shows the reason after it. Fix that, then click <span class="ui">Map again</span>. A very large repository is mapped up to its first 25,000 files, and the row says so.</li>
+  <li><span class="ui">Open</span> opens the map. <span class="ui">Map now</span> or <span class="ui">Map again</span> maps the latest commit. <span class="ui">Map a branch</span> maps another branch, and each mapped branch gets a tag you can click. LiveMap maps the default branch on every push, and any branch you mapped once on its next pushes.</li>
   <li><span class="ui">Change story on each pull request</span> (owners and admins) adds a LiveMap comment to every pull request that explains what changed, in plain words, and updates it on every push.</li>
-  <li>The <span class="ui">Cloud agents</span> box sets up live sessions for Claude Code on the web and Codex. See <a href="/docs/cloud-agents">Cloud agents</a>.</li>
+  <li>The <span class="ui">Cloud agents</span> box sets up live sessions for Claude Code on the web, and LiveMap's tools for Claude Code on the web and Codex. See <a href="/docs/cloud-agents">Cloud agents</a>.</li>
 </ul>
+<p>If the page says <em>Connecting GitHub opens soon.</em>, GitHub connections are not open yet on this server. You can still share from LiveMap on your computer.</p>
 <div class="callout"><span class="t">Private repositories</span><p>A teammate only sees a repository's map if their own GitHub account can read that repository. Otherwise the row says GitHub does not let them read it.</p></div>
 
+<figure class="shot"><img class="l" src="/assets/docs/code-page-light.webp" width="1600" height="1000" alt="The Code page listing connected repositories" loading="lazy" decoding="async"><img class="d" src="/assets/docs/code-page-dark.webp" width="1600" height="1000" alt="The Code page listing connected repositories" loading="lazy" decoding="async"><figcaption>The Code page, shown with sample data.</figcaption></figure>
 <h2>Team</h2>
 <p>Members, roles and invites. Everything about it is on <a href="/docs/teams">Teams and roles</a>.</p>
 

@@ -89,6 +89,10 @@ for (const [i, [slug, label]] of order.entries()) {
     else if (m[2]) wanted.push([slug, m[1] ?? 'index', m[2]]);
   }
   anchors.set(slug, seen);
+  // every picture a page uses must be in src/assets, which the site build copies to /assets
+  for (const m of body.matchAll(/src="\/assets\/([^"]+)"/g)) {
+    if (!fs.existsSync(path.join(root, 'src/assets', m[1]))) problems.push(`${slug}.html uses /assets/${m[1]}, which is not in src/assets`);
+  }
   if (/\u2014|&mdash;/.test(raw)) problems.push(`${slug}.html has an em dash`);
 
   const nav = NAV.map(g => `<h3>${esc(g.group)}</h3>` + g.pages.map(([s, l]) =>

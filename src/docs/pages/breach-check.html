@@ -27,17 +27,18 @@ description: How Breach Check finds security holes in your repository, tests the
   <li><strong>Confirmed.</strong> LiveMap proved it: an attack on the safe copy got through.</li>
   <li><strong>Suspected.</strong> The code looks risky, but LiveMap could not prove it. Worth a look, and sometimes a false alarm.</li>
 </ul>
-<p>Open a finding to see what is wrong in plain words, where it is in the code, how it was tested and how to fix it. If you decide a finding is not a problem for your app, you can accept it so it stops being raised.</p>
+<p>Open a finding to see what is wrong in plain words, where it is in the code, how it was tested and how to fix it. Accepting a finding as a known risk, with a reason and an end date, is done in LiveMap on your computer. On app.livemap.in, a finding stays open until it is fixed.</p>
 
 <h2>Fix what it finds</h2>
 <p>Each finding offers the ways to fix it that fit:</p>
 <ul>
   <li><span class="ui">Open fix PR</span> opens a pull request with a fix that was already tested.</li>
   <li><span class="ui">Write a fix</span> has LiveMap write a fix now, test it in a sandbox, then offer the pull request.</li>
-  <li><span class="ui">Send to agent</span> hands the finding to a coding agent.</li>
+  <li><span class="ui">Send to agent</span> hands the finding to a coding agent. It shows once you have connected an agent in the <a href="/docs/map#arena">Arena</a> tab in this browser.</li>
   <li><span class="ui">Copy patch</span> copies the change so you can apply it yourself.</li>
 </ul>
 <p><span class="ui">Fix all</span> puts every available fix into one pull request. Nothing changes in your repository until you review and merge a pull request.</p>
+<p>Fix pull requests can be turned off for a repository in its Breach Check settings. While they are off, only the team owner can open one, and doing so turns them back on. Others see a note asking the owner. <span class="ui">Write a fix</span> uses the team's AI, so it needs the AI on and allowance left this month.</p>
 <div class="callout"><span class="t">GitHub permission</span><p>Fix pull requests need the LiveMap GitHub App to have <em>Contents: read and write</em> on the repository. If GitHub asks you to approve new permissions, accept them in GitHub, or ask your organization's owner to.</p></div>
 
 <h2>Break it: the safe attack test</h2>

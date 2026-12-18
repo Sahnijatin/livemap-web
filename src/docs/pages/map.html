@@ -18,19 +18,22 @@ description: A tour of a repository's map on app.livemap.in: the panels, each ta
 <h2>Activity</h2>
 <p>What is happening in the repository. <em>Working on it now</em> lists the branches and agent sessions in progress and the files they are changing. <em>Recent commits</em> lists what landed lately. <span class="ui">Change story</span> opens a short, plain explanation of a branch.</p>
 
+<figure class="shot"><img class="l" src="/assets/docs/map-activity-light.webp" width="1600" height="956" alt="The Activity tab showing an agent session step by step" loading="lazy" decoding="async"><img class="d" src="/assets/docs/map-activity-dark.webp" width="1600" height="956" alt="The Activity tab showing an agent session step by step" loading="lazy" decoding="async"><figcaption>The Activity tab, shown with sample data.</figcaption></figure>
 <h2>Sessions</h2>
 <p>Every line of work in the repository, side by side. Each lane is one branch or agent session.</p>
 <ul>
   <li><strong>Lanes.</strong> The files and functions each lane changed, how far ahead of and behind the main branch it is, and the agents working in it.</li>
-  <li><strong>Overlaps.</strong> Where two lanes change the same code. <em>Same code</em> means the same function and is the one most likely to conflict. <em>Same file</em> means different parts of one file.</li>
+  <li><strong>Overlaps.</strong> Where two lanes may get in each other's way. <em>Same code</em> means the same function and is the one most likely to conflict. <em>Same file</em> means different parts of one file. <em>Claimed</em> means a lane is changing a file someone else claimed. <em>Calls changed code</em> means a lane calls a function another lane is changing.</li>
   <li><span class="ui">Claim files</span> marks files as yours, so other people's agents are warned before they edit them. <span class="ui">Release</span> lets them go.</li>
   <li><span class="ui">Change story</span> opens a plain explanation of the lane, ready to paste into a pull request.</li>
   <li><span class="ui">Hand off</span> writes a note for whoever picks up the work next, human or agent, and copies a prompt you can paste into your AI app.</li>
   <li><strong>Merge order into main.</strong> When lanes overlap, LiveMap suggests the order to merge them so each one conflicts as little as possible.</li>
 </ul>
 
+<p>The <a href="#what-agents-know-about-this-repo">project brief</a> also lives at the top of this tab.</p>
+
 <h2>Map, Schema, API and Stack</h2>
-<p>These four views sit under the Code group of tabs and draw the code itself.</p>
+<p>These four views sit under the <span class="ui">Code</span> tab and draw the code itself. Click <span class="ui">Code</span>, then pick one.</p>
 <ul>
   <li><strong>Map.</strong> Boxes for folders, files or functions, with lines for what uses what. Switch the level with <span class="ui">Folders</span>, <span class="ui">Files</span> and <span class="ui">Functions</span>. Zoom with <span class="ui">−</span>, <span class="ui">Fit</span> and <span class="ui">+</span>, or with your trackpad, and drag to move around. Files that a lane is changing are highlighted.</li>
   <li><strong>Schema.</strong> Your database tables, their columns and how they link, read from your migrations and models.</li>
@@ -38,6 +41,7 @@ description: A tour of a repository's map on app.livemap.in: the panels, each ta
   <li><strong>Stack.</strong> The frameworks, services and packages your project uses, and the environment variable names it reads. Values are never read.</li>
 </ul>
 
+<figure class="shot"><img class="l" src="/assets/docs/map-schema-light.webp" width="1600" height="956" alt="The Schema view with three linked database tables" loading="lazy" decoding="async"><img class="d" src="/assets/docs/map-schema-dark.webp" width="1600" height="956" alt="The Schema view with three linked database tables" loading="lazy" decoding="async"><figcaption>Schema, one of the four views under Code, shown with sample data.</figcaption></figure>
 <h2>The inspector</h2>
 <p>Click a file anywhere and the inspector shows:</p>
 <ul>
@@ -45,11 +49,15 @@ description: A tour of a repository's map on app.livemap.in: the panels, each ta
   <li><strong>Routes, Tables and Env vars.</strong> What the file serves, reads or writes.</li>
   <li><strong>Inside this file.</strong> Its functions and classes. Click one to jump to it.</li>
   <li><strong>Uses and Used by.</strong> The files it depends on and the files that depend on it. Used by is how you see what might break when this file changes.</li>
+  <li><strong>In plain English.</strong> <span class="ui">Summarize this file</span> has the team's AI say what the file does in a sentence or two. <span class="ui">Ask about this file</span> opens Ask with the file picked.</li>
   <li><strong>Code.</strong> The file's code, fetched from GitHub when you open it. This needs the <em>Map and code</em> level. At other levels you see "LiveMap does not store source code." and a link to open the file on GitHub.</li>
 </ul>
 
+<p>With nothing selected, the inspector shows the repository overview, including a <span class="ui">Spend</span> panel with what cloud agent sessions spent, once they run with LiveMap's hook.</p>
+
+<figure class="shot"><img class="l" src="/assets/docs/map-inspector-light.webp" width="1600" height="956" alt="The inspector showing a file summary, its functions and its routes" loading="lazy" decoding="async"><img class="d" src="/assets/docs/map-inspector-dark.webp" width="1600" height="956" alt="The inspector showing a file summary, its functions and its routes" loading="lazy" decoding="async"><figcaption>The inspector with a file selected, shown with sample data.</figcaption></figure>
 <h2>Ask</h2>
-<p>Ask a question about the repository in plain words, like "where do we check if a user is logged in?". LiveMap answers from the map, and at the <em>Map and code</em> level it reads up to six relevant files to answer. Each person can ask 60 questions an hour. Questions are not stored.</p>
+<p>Ask a question about the repository in plain words, like "where do we check if a user is logged in?". LiveMap answers from the map, so it works at <em>Map, no code</em> too. At the <em>Map and code</em> level it also reads up to six relevant files to answer. Each person can ask 60 questions an hour. Questions are not stored. Ask and file summaries use the team's AI, so they stop if the owner turns the AI off or this month's allowance is used up.</p>
 
 <h2>Arena</h2>
 <p>Give the same task to more than one coding agent and compare what each one builds. On app.livemap.in you can use:</p>
@@ -67,20 +75,21 @@ description: A tour of a repository's map on app.livemap.in: the panels, each ta
 <p>Skills are instruction files that teach coding agents how your project works, such as how to run its tests or add a new page. The Skills tab suggests skills for this repository and opens a pull request that adds them to <code>.claude/skills</code> or <code>.agents/skills</code>, where Claude Code, Codex and other agents pick them up.</p>
 
 <h2>What agents know about this repo</h2>
-<p>The project brief is what LiveMap hands to an AI app connected to this repository. It holds:</p>
+<p>The project brief is what LiveMap hands to an AI app connected to this repository. You find it at the top of the <span class="ui">Sessions</span> tab. It holds:</p>
 <ul>
-  <li><strong>Notes.</strong> Things worth remembering, like "never edit the generated files in src/gen". Agents can suggest notes. A teammate clicks <span class="ui">Accept</span> or <span class="ui">Dismiss</span> before a note reaches everyone's agents.</li>
-  <li><strong>Hand-offs.</strong> Notes left for the next person or agent. <span class="ui">Save and copy prompt</span> saves the note and copies a prompt to paste.</li>
+  <li><strong>Notes for agents.</strong> Rules, warnings and decisions the code does not say, like "never edit the generated files in src/gen". Write one in <span class="ui">Add a note for agents</span> (up to 300 characters). Agents can suggest notes too. A teammate clicks <span class="ui">Accept</span> or <span class="ui">Dismiss</span> before a suggested note reaches everyone's agents.</li>
+  <li><strong>Hand-offs.</strong> Click <span class="ui">Hand off work</span> to leave a note for the next person or agent: what was asked, where you stopped and what comes next. <span class="ui">Save and copy prompt</span> saves it and copies a prompt to paste.</li>
 </ul>
 
 <h2>Settings for a repository</h2>
 <p>The settings button at the top of the map opens:</p>
 <ul>
-  <li><strong>Share a read-only link.</strong> A link anyone can open, without signing in, for 1, 7 or 30 days. It shows the map, never code, sessions, notes or Breach results. Owners and admins only.</li>
-  <li><strong>AI and Breach Check.</strong> Which AI Breach Check uses, and whether it runs on every push. See <a href="/docs/breach-check#ai-and-cost">Breach Check</a>.</li>
-  <li><strong>Agent setup.</strong> Tick the agents your team uses, then <span class="ui">Open the setup pull request</span>. See <a href="/docs/cloud-agents">Cloud agents</a>.</li>
-  <li><strong>Guardrails.</strong> Rules for agents, like "never change files in migrations/" or "never run commands containing <code>rm -rf</code>". Choose <span class="ui">Block the action</span> or <span class="ui">Block it and pause every agent</span>, and set a spend checkpoint. <span class="ui">Open a pull request with these rules</span> commits them to the repository, where LiveMap on each developer's computer enforces them.</li>
+  <li><strong>Share a read-only link.</strong> A link anyone can open, without signing in, for 1, 7 or 30 days. It shows the map of the branch you are viewing (files, functions, routes and tables), never code, sessions, notes or Breach results, and each push updates it. The link is shown once, so copy it then. Each link shows how often it was opened and has <span class="ui">Revoke</span>. A repository can have up to 20 links, and a sessions-only repository has none. Owners and admins only.</li>
+  <li><strong>AI and Breach Check.</strong> Which AI the team uses: LiveMap's model, your team's own Anthropic or OpenAI key, or none. The choice is shared by every repository of the team and by Breach Check, Ask and file summaries. Also whether Breach Check runs on every push. See <a href="/docs/breach-check#ai-and-cost">Breach Check</a>.</li>
+  <li><strong>Agent setup.</strong> Tick the parts to set up (live Claude Code on the web sessions with guardrails and claims, LiveMap's tools in <code>.mcp.json</code>, and the project brief in <code>AGENTS.md</code>), then <span class="ui">Open the setup pull request</span>. Each part shows whether it is set up, out of date or missing on this branch. See <a href="/docs/cloud-agents">Cloud agents</a>.</li>
+  <li><strong>Guardrails.</strong> Rules for agents, like "never change files in migrations/" or "never run commands containing <code>rm -rf</code>". Choose <span class="ui">Block the action</span> or <span class="ui">Block it and pause every agent</span>, and set a spend checkpoint. <span class="ui">Open a pull request with these rules</span> commits them to <code>.livemap/guardrails.json</code>, where LiveMap on each developer's computer enforces them, and so does the session hook in Claude Code on the web.</li>
 </ul>
+<p>The setup, guardrail and skill pull requests are opened for you only if GitHub says you can write to the repository.</p>
 
 <h2>Keyboard shortcuts</h2>
 <div class="tbl"><table>

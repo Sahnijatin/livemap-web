@@ -19,6 +19,8 @@ description: Fixes for common problems with signing in, connecting GitHub, maps,
   <li><strong>The map is empty or still mapping.</strong> A big repository takes a little while the first time. If it does not finish, click <span class="ui">Map again</span> on the Code page.</li>
   <li><strong>The map is out of date.</strong> LiveMap maps the default branch again on every push, and branches you mapped once on their next pushes. For anything else, click <span class="ui">Map now</span>.</li>
   <li><strong>I can't see the code of a file.</strong> The repository is set to <em>Map, no code</em> or <em>Sessions only</em>. An owner or admin can change it to <em>Map and code</em> on the Code page. Or use <span class="ui">Open on GitHub</span>.</li>
+  <li><strong>"The last scan of ... failed".</strong> The reason follows on the same row. Fix it, then click <span class="ui">Map again</span>.</li>
+  <li><strong>The row says "(first 25,000)".</strong> The repository has more files than LiveMap maps. The first 25,000 files are on the map.</li>
   <li><strong>"Sessions only: LiveMap does not read this repository".</strong> That repository is set to sessions only, so it has no map. Change the level on the Code page to draw one.</li>
 </ul>
 
@@ -26,6 +28,8 @@ description: Fixes for common problems with signing in, connecting GitHub, maps,
 <ul>
   <li><strong>The AI says "None yet" or "None of your teams has a repository you can read yet".</strong> Connect GitHub on the Code page and map a repository first, then ask again.</li>
   <li><strong>"No such repository, or you cannot read it on GitHub".</strong> Check the <code>owner/name</code> you gave. Ask the AI to "use LiveMap to list my repositories" to see the exact names.</li>
+  <li><strong>"LiveMap has not mapped owner/name yet".</strong> The repository is connected but has no map. Open it on app.livemap.in and click <span class="ui">Map now</span>, or wait for the next push.</li>
+  <li><strong>"LiveMap does not know this app. Remove the connector and add it again."</strong> Do just that. The app's registration with LiveMap was lost or is out of date.</li>
   <li><strong>"The LiveMap sign-in expired".</strong> Your app signs in again by itself. If it does not, remove the connector and add it again. A sign-in lasts 30 days without use.</li>
   <li><strong>The sign-in page says the app asked to return to an address it did not register.</strong> Remove the connector from the app and add it again, so it registers afresh.</li>
   <li><strong>claude.ai asks for an OAuth client ID.</strong> Choose <span class="ui">Register automatically</span>, or leave the client ID and secret empty. LiveMap does not need them.</li>
@@ -42,10 +46,17 @@ description: Fixes for common problems with signing in, connecting GitHub, maps,
   <li><strong>The pull request check never appears.</strong> Turn on <span class="ui">Scan every push</span>, and make sure the GitHub App has <em>Commit statuses: read and write</em>.</li>
 </ul>
 
+<h2>Ask and AI features</h2>
+<ul>
+  <li><strong>"Ask uses the team's AI, and ...".</strong> The team's AI is turned off, or this month's allowance for LiveMap's model is used up. The owner can turn the AI on or save the team's own key in the map's <span class="ui">Settings</span>, under <span class="ui">AI and Breach Check</span>. A Team plan raises the allowance.</li>
+  <li><strong>"That is 60 questions this hour".</strong> Each person can ask up to 60 questions an hour, across repositories. Try again a little later.</li>
+  <li><strong>"This repository has no map yet".</strong> Map it on the Code page, or wait for the next push.</li>
+</ul>
+
 <h2>Cloud agents</h2>
 <ul>
   <li><strong>"Unknown token".</strong> The hook token is wrong or was replaced. Make a new one in the <span class="ui">Cloud agents</span> box and update the environment variable.</li>
-  <li><strong>Sessions do not show up live.</strong> Check the setup pull request is merged, the token is in the environment's variables, and <code>app.livemap.in</code> is allowed in its network access.</li>
+  <li><strong>Sessions do not show up live.</strong> Live sessions work for Claude Code on the web. They show in the repository map's <span class="ui">Activity</span> and <span class="ui">Sessions</span> tabs, not on Live now. Check the setup pull request is merged, the token is in the environment's variables, and <code>app.livemap.in</code> is allowed in its network access.</li>
 </ul>
 
 <h2>On your computer</h2>

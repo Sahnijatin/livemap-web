@@ -25,13 +25,14 @@ description: Sign in to LiveMap with GitHub, connect your repositories, open you
 </ol>
 <div class="callout"><span class="t">Installing on an organization</span><p>To install a GitHub App on a GitHub organization you need to be an owner of that organization. If you are not, GitHub sends a request to an owner, and the repositories appear in LiveMap once they approve it.</p></div>
 
+<figure class="shot"><img class="l" src="/assets/docs/code-page-light.webp" width="1600" height="1000" alt="The Code page with three connected repositories, each with its status and how much LiveMap reads" loading="lazy" decoding="async"><img class="d" src="/assets/docs/code-page-dark.webp" width="1600" height="1000" alt="The Code page with three connected repositories, each with its status and how much LiveMap reads" loading="lazy" decoding="async"><figcaption>The Code page, shown with sample data. Each row has its status, the level menu and Map again.</figcaption></figure>
 <h2>3. Choose what LiveMap reads</h2>
 <p>Each repository on the Code page has a menu that sets how much LiveMap reads. Owners and admins can change it at any time.</p>
 <div class="tbl"><table>
   <thead><tr><th>Setting</th><th>What you get</th></tr></thead>
   <tbody>
-    <tr><td><strong>Map and code</strong></td><td>The full map, and your team can click any file to read its code. The code is fetched from GitHub when someone opens it and is never stored by LiveMap. Breach Check, Ask and file summaries need this setting.</td></tr>
-    <tr><td><strong>Map, no code</strong></td><td>The same map, built from file names, functions, routes, tables and how files use each other. Nobody can read the code itself in LiveMap.</td></tr>
+    <tr><td><strong>Map and code</strong></td><td>The full map, and your team can click any file to read its code. The code is fetched from GitHub when someone opens it and is never stored by LiveMap. Breach Check and opening files need this setting. Ask also reads the code of the most relevant files here.</td></tr>
+    <tr><td><strong>Map, no code</strong></td><td>The same map, built from file names, functions, routes, tables and how files use each other. Nobody can read the code itself in LiveMap. Ask still works, from the map alone.</td></tr>
     <tr><td><strong>Sessions only, no map</strong></td><td>LiveMap never reads this repository's code. You still see branches, pull requests and agent sessions.</td></tr>
   </tbody>
 </table></div>
@@ -39,13 +40,14 @@ description: Sign in to LiveMap with GitHub, connect your repositories, open you
 <h2>4. Open your map</h2>
 <ol class="steps">
   <li><strong>Wait for "Mapped"</strong>On the Code page, the repository's row changes from <em>Mapping</em> to <em>Mapped</em>, with the number of files and the commit it mapped.</li>
-  <li><strong>Click Open</strong>The map of the repository opens. It starts on <span class="ui">Activity</span>, which shows what is being worked on. Click <span class="ui">Map</span> in the tabs to see the code drawn out.</li>
+  <li><strong>Click Open</strong>The map of the repository opens. It starts on <span class="ui">Activity</span>, which shows what is being worked on. Click <span class="ui">Code</span> in the tabs, then <span class="ui">Map</span>, to see the code drawn out.</li>
   <li><strong>Look around</strong>Your folders are drawn as areas, each file as a card inside them, and the lines show which files use which. Click any card to see what is inside the file in the panel on the right.</li>
 </ol>
+<figure class="shot"><img class="l" src="/assets/docs/map-code-light.webp" width="1600" height="956" alt="A repository map with the files panel on the left, the map of folders and files in the middle and the inspector on the right" loading="lazy" decoding="async"><img class="d" src="/assets/docs/map-code-dark.webp" width="1600" height="956" alt="A repository map with the files panel on the left, the map of folders and files in the middle and the inspector on the right" loading="lazy" decoding="async"><figcaption>A repository map, shown with sample data: files on the left, the map in the middle, the inspector on the right.</figcaption></figure>
 <p>Here is what the main parts of the screen do, from left to right:</p>
 <ul>
   <li><strong>Files panel</strong> on the left: every folder and file, with a filter box at the top.</li>
-  <li><strong>The center</strong>: the tabs. Start with <span class="ui">Map</span>, then try <span class="ui">Schema</span> (your database tables), <span class="ui">API</span> (your routes) and <span class="ui">Stack</span> (the tools your project uses).</li>
+  <li><strong>The center</strong>: the tabs. Under <span class="ui">Code</span>, start with <span class="ui">Map</span>, then try <span class="ui">Schema</span> (your database tables), <span class="ui">API</span> (your routes) and <span class="ui">Stack</span> (the tools your project uses).</li>
   <li><strong>Inspector</strong> on the right: details of whatever you clicked. With nothing selected it shows an overview of the repository and good places to start reading.</li>
 </ul>
 <p>The map stays up to date by itself: LiveMap maps the default branch again on every push. To map another branch, use <span class="ui">Map a branch</span> on the Code page; after that, LiveMap keeps that branch up to date on its pushes too. The full tour is on <a href="/docs/map">The map of a repository</a>.</p>
