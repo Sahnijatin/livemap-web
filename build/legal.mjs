@@ -22,7 +22,7 @@ const layout = readFileSync(join(dir, 'layout.html'), 'utf8');
 for (const [slug, title] of PAGES) {
   let body = readFileSync(join(dir, `${slug}.html`), 'utf8');
   for (const [k, v] of Object.entries(values)) body = body.replaceAll(`{{${k}}}`, String(v));
-  const page = layout.replaceAll('%TITLE%', title).replace('%BODY%', body).replace('%LEGAL_LINKS%', LEGAL_LINKS);
+  const page = layout.replaceAll('%TITLE%', title).replace('%BODY%', () => body).replace('%LEGAL_LINKS%', LEGAL_LINKS);
   if (/\{\{[A-Z_]+\}\}/.test(page)) throw new Error(`${slug}.html: placeholder left: ${page.match(/\{\{[A-Z_]+\}\}/)[0]}`);
   if (/\u2014|&mdash;/.test(page)) throw new Error(`${slug}.html has an em dash`);
   writeFileSync(join(out, `${slug}.html`), page);

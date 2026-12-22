@@ -1,24 +1,61 @@
 <h1>Privacy Policy</h1>
 <p>Effective {{EFFECTIVE_DATE}}</p>
-<p>This policy explains what {{LEGAL_NAME}} ("we") collects when you use LiveMap and why.</p>
-<p><strong>On your machine.</strong> The livemap command line tool runs locally, has no account and sends no telemetry. It contacts other services only when you turn on AI summaries (your chosen AI provider) or git pulls (your git remote).</p>
-<p><strong>What the hosted app collects</strong></p>
-<p>- Account: your GitHub username, name, email address and avatar, received when you sign in with GitHub.</p>
-<p>- Team data: teams you create or join, roles, and invitations.</p>
-<p>- Work data you send: agent session cards (repository, branch, file names, claims and status) from connected machines, and snapshots of GitHub repositories you connect through the LiveMap GitHub App.</p>
-<p>- Feature data: Breach Check results, runs and AI usage records.</p>
-<p>- Billing: plan, subscription status and a customer reference from Dodo Payments. We never see or store your full card details.</p>
-<p>- Basic logs needed to run and secure the service.</p>
-<p><strong>How we use it.</strong> To run LiveMap for you and your team, to bill paid plans, to keep the service secure, and to answer support requests. We do not sell personal data and do not use it for advertising.</p>
-<p><strong>Who processes it for us</strong></p>
-<p>- Supabase: database and sign-in (data stored in Mumbai, India)</p>
-<p>- Vercel: hosting of livemap.in and app.livemap.in</p>
-<p>- GitHub: sign-in and repository access you grant</p>
-<p>- Dodo Payments: payments, as merchant of record</p>
-<p>- AI providers configured for your team (such as Anthropic or OpenAI): only for AI features you use</p>
-<p>- Sandbox providers: only to run fixes and tests you start</p>
-<p><strong>Retention.</strong> We keep your data while your account is active. When you delete your account or ask us to, we delete your personal data within 30 days, except records we must keep for tax and legal reasons.</p>
-<p><strong>Your rights.</strong> You can ask to see, correct, export or delete your data by writing to <a href="mailto:{{SUPPORT_EMAIL}}">{{SUPPORT_EMAIL}}</a>. Where the Digital Personal Data Protection Act, 2023 or the GDPR applies to you, you have the rights those laws give.</p>
-<p><strong>Security.</strong> Data is sent over HTTPS, access is restricted per team, and we keep access to production data to what is needed to run the service.</p>
-<p><strong>Changes.</strong> We will post changes here and update the effective date. We will email paying users about significant changes.</p>
-<p><strong>Contact.</strong> <a href="mailto:{{SUPPORT_EMAIL}}">{{SUPPORT_EMAIL}}</a></p>
+<p>This policy explains what {{LEGAL_NAME}} ("we") collects when you use LiveMap, why, and who else handles it.</p>
+
+<h2>On your computer</h2>
+<p>The livemap command line tool runs locally, keeps its history in <code>~/.livemap</code> on your computer and sends no telemetry. It contacts other services only for features you use:</p>
+<ul>
+  <li>AI summaries and Breach Check's AI review send code to the AI provider or agent you chose.</li>
+  <li>Breach Check looks up your packages' names and versions in public package databases (OSV and npm).</li>
+  <li>Git pulls contact your git remote, and skills you install are downloaded from GitHub.</li>
+  <li>Signing in to a team connects to app.livemap.in and our database, to check your plan and share the session data described below.</li>
+</ul>
+
+<h2>What the hosted app collects</h2>
+<ul>
+  <li><strong>Account:</strong> your GitHub username, name, email address and avatar, received when you sign in with GitHub.</li>
+  <li><strong>Team data:</strong> teams you create or join, roles, and invitations, including the email address of a person you invite by email.</li>
+  <li><strong>Sessions:</strong> for agent sessions you share or connect: the agent, a short title (which can come from the task you gave it), branch, file and function names, status, claimed files, and token counts and cost. When you share from your computer, recent hand-offs are included too: short excerpts of what the session was asked and what the agent last said, with detected secrets masked.</li>
+  <li><strong>Repositories you connect:</strong> a map of the code's structure (file, function, route and table names and how they link), branches, and pull request titles and authors. We do not keep a copy of your code. A file you open is fetched from GitHub and not stored.</li>
+  <li><strong>Breach Check:</strong> results of each scan, including up to 10 lines of code around each finding, with detected secrets masked, and the text of its fix. The code itself is downloaded for the scan and deleted afterwards.</li>
+  <li><strong>What you write:</strong> notes, hand-offs, and the tasks you start from Arena. Questions you type in Ask, and the answers, are not stored, only who asked, when and what it cost.</li>
+  <li><strong>Keys:</strong> an AI key you save for your team is stored encrypted. Agent keys you add in Arena are kept in your browser and pass through our server only to start and check the runs you ask for.</li>
+  <li><strong>Billing:</strong> plan, seats, subscription status and a customer reference from Dodo Payments. We never see or store your full card details.</li>
+  <li><strong>Logs:</strong> basic technical logs needed to run and secure the service.</li>
+</ul>
+
+<h2>Cookies and analytics</h2>
+<p>livemap.in counts page views with Vercel Web Analytics, which uses no cookies. The app keeps your sign-in and display settings in your browser's local storage. We use no advertising trackers.</p>
+
+<h2>How we use it</h2>
+<p>To run LiveMap for you and your team, to bill paid plans, to keep the service secure, and to answer support requests. We do not sell personal data and do not use it for advertising.</p>
+
+<h2>Who can see it</h2>
+<p>Your teammates see the team's data. A person sees a connected repository's map and results only if GitHub lets their account read that repository. If someone on your team makes a read-only link, anyone who has the link can see that map, without code, until it expires or is revoked. AI apps you connect to LiveMap can read the maps, notes and sessions you can see. When you turn them on, LiveMap also posts change stories on your pull requests and opens fix pull requests on GitHub.</p>
+
+<h2>Who processes it for us</h2>
+<ul>
+  <li><strong>Supabase:</strong> database, file storage and sign-in, with data stored in Mumbai, India.</li>
+  <li><strong>Vercel:</strong> hosting of livemap.in and app.livemap.in, and the isolated sandboxes where Breach Check tests fixes and runs attacks on a copy of your code.</li>
+  <li><strong>GitHub:</strong> sign-in and the repository access you grant.</li>
+  <li><strong>Dodo Payments:</strong> payments, as merchant of record. It receives your name and email address when you buy a plan.</li>
+  <li><strong>AI providers:</strong> Breach Check's AI review, Ask and file summaries send the relevant code and your question to Anthropic, or to Anthropic or OpenAI under your team's own key. If you turn on scans for every push, this happens on each push. A team owner can turn AI off in Settings, and then no code is sent to an AI provider.</li>
+  <li><strong>Agents you start from Arena:</strong> GitHub Copilot, Google Jules or Claude receive the task you write, under your own account with them.</li>
+</ul>
+<p>Some of these companies process data outside India and outside your country.</p>
+
+<h2>How long we keep it</h2>
+<ul>
+  <li>We keep your data while your account is active.</li>
+  <li>When the LiveMap GitHub app is removed, or a repository is taken out of it, access to that repository's data closes at once and we delete the data after 30 days. Connecting again within that time brings it back. A team owner or admin can delete it sooner in the app.</li>
+  <li>To delete your account, write to us. We delete your personal data within 30 days, except records we must keep for tax and legal reasons. Deleting a team owner's account also deletes that team and its data.</li>
+</ul>
+
+<h2>Your rights</h2>
+<p>You can ask to see, correct, export or delete your data by writing to <a href="mailto:{{SUPPORT_EMAIL}}">{{SUPPORT_EMAIL}}</a>. Where the Digital Personal Data Protection Act, 2023 or the GDPR applies to you, you have the rights those laws give, including the right to complain to your data protection authority.</p>
+
+<h2>Security</h2>
+<p>Data is sent over HTTPS, access is restricted per team, and we keep access to production data to what is needed to run the service.</p>
+
+<h2>Changes and contact</h2>
+<p>We will post changes here and update the effective date. We will email paying users about significant changes. Questions: <a href="mailto:{{SUPPORT_EMAIL}}">{{SUPPORT_EMAIL}}</a>.</p>
