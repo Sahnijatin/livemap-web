@@ -5,6 +5,12 @@
   "outputDirectory": "public",
   "cleanUrls": true,
   "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/missing/:place([a-z0-9-]+)",
+      "destination": "/missing"
+    }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",

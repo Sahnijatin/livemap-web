@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One month of LiveMap Team, free</title>
+<meta name="description" content="The first 10 teams get one month of LiveMap Team free, and help setting it up.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0d13" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230a7cff'/%3E%3Cstop offset='.5' stop-color='%23a64df0'/%3E%3Cstop offset='1' stop-color='%23ff8a00'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='10' fill='url(%23g)'/%3E%3C/svg%3E">
+<script>(function(){try{var t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('lm-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}})()</script>
+<style>
+@font-face{font-family:'Inter Display';src:url(/assets/fonts/InterDisplay-SemiBold.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Inter';src:url(/assets/fonts/Inter-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Inter';src:url(/assets/fonts/Inter-Medium.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Inter';src:url(/assets/fonts/Inter-SemiBold.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'JB';src:url(/assets/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+:root{--blue:#0a7cff;--purple:#a64df0;--pink:#f0287a;--orange:#ff8a00;--green:#1fae55;
+  --grad:linear-gradient(90deg,var(--blue),var(--purple) 40%,var(--pink) 72%,var(--orange));
+  --display:'Inter Display','Inter',system-ui,-apple-system,sans-serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JB',ui-monospace,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.32,.72,0,1)}
+[data-theme=light]{--bg:#ffffff;--soft:#f5f6f9;--surface:#ffffff;--line:rgba(17,20,28,.09);--ink:#0f1115;--ink2:#4c515b;--ink3:#767b85;--btn:#0f1115;--btnink:#fff;color-scheme:light}
+[data-theme=dark]{--bg:#0b0d13;--soft:#12151d;--surface:#161a24;--line:rgba(255,255,255,.1);--ink:#f2f3f7;--ink2:#b4b9c4;--ink3:#8d93a0;--btn:#f2f3f7;--btnink:#0b0d13;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+main,header{max-width:640px;margin:0 auto;padding:0 24px}
+header{height:72px;display:flex;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;font:600 18px var(--display);letter-spacing:-.01em}
+.mark{flex:none;width:26px;height:26px;border-radius:8px;background:conic-gradient(from 210deg,var(--blue),var(--purple),var(--pink),var(--orange),var(--blue))}
+h1{font:600 clamp(42px,11vw,68px)/1 var(--display);letter-spacing:-.045em;margin-top:36px;text-wrap:balance}
+.lead{font-size:19px;line-height:1.5;color:var(--ink2);margin-top:20px;text-wrap:pretty}
+h2{font:600 26px/1.15 var(--display);letter-spacing:-.025em;margin-top:52px;text-wrap:balance}
+ol{list-style:none;counter-reset:s;margin-top:22px;display:grid;gap:22px}
+li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:14px;line-height:1.5}
+li::before{content:counter(s);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--btn);color:var(--btnink);font:600 14px var(--sans)}
+li b{font-weight:600}li p{color:var(--ink2);margin-top:2px}
+.btn{display:flex;align-items:center;justify-content:center;border-radius:999px;font:500 16px var(--sans);padding:14px 26px;margin-top:12px}
+.solid{background:var(--btn);color:var(--btnink)}.line{border:1px solid var(--line)}
+li .btn{display:inline-flex}
+.fine{font-size:14px;line-height:1.55;color:var(--ink3);margin:36px 0 64px}.fine a{color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/"><span class="mark" aria-hidden="true"></span>LiveMap</a></header>
+<main>
+<h1>Missing some code?</h1>
+<p class="lead">When two AIs change the same code, one can undo the other's work. LiveMap shows what each AI on your team is changing and warns you before the changes are merged.</p>
+<h2>The first 10 teams get one month of the Team plan free, and I'll help you set it up.</h2>
+<ol>
+<li><div><b>Open LiveMap and make a team</b><p>Sign in with GitHub. It works best on a laptop.</p><a class="btn line" href="https://app.livemap.in">Open LiveMap</a></div></li>
+<li><div><b>Ask for your free month</b><p>This opens a short request on GitHub. Add your team's name in LiveMap and how many developers you have. The request is public, so leave out anything private.</p><a class="btn solid" id="claim" href="https://github.com/Sahnijatin/livemap/issues/new?title=Free%20month%20of%20Team&amp;body=Team%20name%20in%20LiveMap%3A%0AHow%20many%20developers%3A%0A">Ask for the free month</a></div></li>
+<li><div><b>I turn it on by hand</b><p>I'll reply on your request when it's on, and we can pick a time to set things up together.</p></div></li>
+</ol>
+<p class="fine">No card needed, and nothing renews by itself. After the month, your team goes back to the Free plan unless you choose to pay. <a href="/demo">See the live demo</a> or <a href="/docs/privacy">what LiveMap keeps</a>.</p>
+</main>
+<script>
+// Posters and cards link to /missing/<place>: carry the place into the request, so it is clear which one worked.
+(function(){
+  var m=/^\/missing\/([a-z0-9-]{1,30})$/.exec(location.pathname);
+  if(!m) return;
+  var a=document.getElementById('claim'), u=new URL(a.href);
+  u.searchParams.set('title','Free month of Team ('+m[1]+')');
+  a.href=u.href;
+})();
+</script>
+</body>
+</html>
