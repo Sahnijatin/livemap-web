@@ -46,24 +46,31 @@ li .btn{display:inline-flex}
 <body>
 <header><a class="brand" href="/"><span class="mark" aria-hidden="true"></span>LiveMap</a></header>
 <main>
-<h1>Missing some code?</h1>
-<p class="lead">When two AIs change the same code, one can undo the other's work. LiveMap shows what each AI on your team is changing and warns you before the changes are merged.</p>
+<h1 id="h">Missing some code?</h1>
+<p class="lead" id="lead">When two AIs change the same code, one can undo the other's work. LiveMap shows what each AI on your team is changing and warns you before the changes are merged.</p>
+<script>
+// Ads about security link to a place ending in "breach": same offer, matching first lines.
+if(/^\/missing\/([a-z0-9-]+-)?breach$/.test(location.pathname)){
+  document.getElementById('h').textContent="Can a stranger see your users' data?";
+  document.getElementById('lead').textContent="Breach Check tests your own app as another user and as a visitor who isn't signed in. It shows you what they could reach, and helps your AI fix it.";
+}
+</script>
 <h2>The first 10 teams get one month of the Team plan free, and I'll help you set it up.</h2>
 <ol>
-<li><div><b>Open LiveMap and make a team</b><p>Sign in with GitHub. It works best on a laptop.</p><a class="btn line" href="https://app.livemap.in">Open LiveMap</a></div></li>
+<li><div><b>Open LiveMap and make a team</b><p>Sign in with GitHub. It works best on a laptop.</p><a class="btn line" id="open" href="https://app.livemap.in">Open LiveMap</a></div></li>
 <li><div><b>Ask for your free month</b><p>This opens a short request on GitHub. Add your team's name in LiveMap and how many developers you have. The request is public, so leave out anything private.</p><a class="btn solid" id="claim" href="https://github.com/Sahnijatin/livemap/issues/new?title=Free%20month%20of%20Team&amp;body=Team%20name%20in%20LiveMap%3A%0AHow%20many%20developers%3A%0A">Ask for the free month</a></div></li>
 <li><div><b>I turn it on by hand</b><p>I'll reply on your request when it's on, and we can pick a time to set things up together.</p></div></li>
 </ol>
 <p class="fine">No card needed, and nothing renews by itself. After the month, your team goes back to the Free plan unless you choose to pay. <a href="/demo">See the live demo</a> or <a href="/docs/privacy">what LiveMap keeps</a>.</p>
 </main>
 <script>
-// Posters and cards link to /missing/<place>: carry the place into the request, so it is clear which one worked.
+// Posters, cards and ads link to /missing/<place>: carry the place into the request and the click counts, so it is clear which one worked.
 (function(){
-  var m=/^\/missing\/([a-z0-9-]{1,30})$/.exec(location.pathname);
-  if(!m) return;
-  var a=document.getElementById('claim'), u=new URL(a.href);
-  u.searchParams.set('title','Free month of Team ('+m[1]+')');
-  a.href=u.href;
+  var m=/^\/missing\/([a-z0-9-]{1,30})$/.exec(location.pathname), place=m?m[1]:'none';
+  var claim=document.getElementById('claim'), open=document.getElementById('open');
+  if(m){ var u=new URL(claim.href); u.searchParams.set('title','Free month of Team ('+place+')'); claim.href=u.href; }
+  function count(el,name){ el.addEventListener('click',function(){ if(window.va) window.va('event',{name:name,data:{place:place}}); }); }
+  count(open,'Open LiveMap'); count(claim,'Ask for free month');
 })();
 </script>
 </body>
