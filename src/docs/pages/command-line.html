@@ -33,7 +33,7 @@ description: Run LiveMap on your own computer to watch agents edit live, rewind 
     <tr><td>GitHub Copilot CLI <em>(next version)</em></td><td>Uses the Claude Code hooks and <code>.mcp.json</code></td><td>No</td></tr>
   </tbody>
 </table></div>
-<p>The second file for each agent gives it LiveMap's tools, so it can look things up in the map. To leave those out, add <code>--no-mcp</code> <em>(next version)</em>.</p>
+<p>The second file for each agent gives it LiveMap's tools, so it can look things up in the map. A project with a <code>.vscode</code> folder gets <code>.vscode/mcp.json</code> for the same reason. To leave those out, add <code>--no-mcp</code> <em>(next version)</em>.</p>
 <p>To take the hooks out again, run <code>npx livemap init --remove</code>. It puts back what it changed.</p>
 
 <h2>What you can do here</h2>
@@ -41,7 +41,7 @@ description: Run LiveMap on your own computer to watch agents edit live, rewind 
   <li><strong>Watch it live.</strong> The file an agent is writing glows on the map, and the camera follows it. Activity shows each prompt, message, change and commit.</li>
   <li><strong>Rewind.</strong> Drag the timeline under the map to see the project as it was at any moment, or press Play to replay a session. History is kept in <code>~/.livemap</code>, up to 200 MB per project.</li>
   <li><strong>Steer.</strong> Flag a file or the whole project with a message for the agent, or click <span class="ui">Pause agent</span>. The agent gets it at its next step.</li>
-  <li><strong>AI summaries.</strong> Optional one-line explanations of each change. Off by default. Turn them on in Settings with your own AI key.</li>
+  <li><strong>AI summaries.</strong> Optional one-line explanations of each change. Off by default. Turn them on in Settings with your own AI key. LiveMap then sends the code they need to that AI provider.</li>
 </ul>
 
 <h3>With the next version</h3>

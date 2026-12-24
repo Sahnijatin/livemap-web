@@ -34,7 +34,8 @@ description: What LiveMap reads, stores and sends, in the web app and on your co
 <h2>On your computer</h2>
 <ul>
   <li>LiveMap runs only on your computer and listens only to your own machine. It has no telemetry.</li>
-  <li>Nothing leaves your computer unless you turn it on: AI summaries send code to the provider you choose, the AI review of a Breach Check scan (next version) sends code to your AI provider or agent, sharing with your team (next version) sends sessions and file paths, never code, and <code>--pull</code> contacts your git remote.</li>
+  <li>Nothing leaves your computer until you use a feature that sends it. AI summaries and Ask are off until you turn them on, and send code to the provider you choose. <code>--pull</code> contacts your git remote.</li>
+  <li>With the next version: a Breach Check scan sends the names and versions of your packages to a public database of known holes. If you have an AI key, or Claude Code, Codex or Gemini CLI installed, its AI review also sends source files to that AI. LiveMap says so before it starts, and <code>--no-ai</code> turns it off. Sharing with your team sends sessions, branches and file paths, never code.</li>
   <li>History is kept in <code>~/.livemap</code>, readable only by you, up to 200 MB per project.</li>
   <li>From <code>.env</code> files LiveMap keeps the key names only, never the values.</li>
 </ul>
