@@ -89,6 +89,11 @@ for (const [end, theme] of [['', 'light'], ['_dark', 'dark']]) {
   await shot(`proof${end}`, { ...tab, w: 1320, out: 1200, box: card('.pf-list') });
   await shot(`proof${end}_phone`, { ...tab, w: 390, out: 740, box: card('.pf-list') });
 }
+const HOLE = '.br-f.open'; // one finding of the sample's Breach Check
+for (const [end, theme] of [['', 'light'], ['_dark', 'dark']]) {
+  await shot(`finding${end}`, { at: '/view/sample?tab=breach', ready: `${HOLE} .bs-tested`, theme, w: 640, out: 1200, box: card(HOLE, `${HOLE} .bs-diff`) });
+  await shot(`finding${end}_phone`, { at: '/view/sample?tab=breach', ready: `${HOLE} .bs-tested`, theme, w: 390, out: 740, box: card(HOLE, `${HOLE} .bs-tested`) });
+}
 await shot('crop_sessions', { at: '/sessions?demo', ready: 'text=feat/one-click', w: 1040, out: 1400, box: async () => ({ x: 12, y: 146, width: 1016, height: 682 }) });
 await shot('crop_live', { at: '/?demo', ready: AGENTS, w: 1000, out: 1400, box: strip(14, AGENTS, OVERLAPS) });
 await b.close();

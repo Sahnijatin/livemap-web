@@ -63,7 +63,7 @@ description: Fixes for common problems with signing in, connecting GitHub, maps,
 <h2>On your computer</h2>
 <ul>
   <li><strong>"LiveMap is already running for this project".</strong> Use the LiveMap that is already open, at the address it prints, or stop it first.</li>
-  <li><strong>The agent's work does not show up.</strong> Run <code>npx livemap init</code> in the project. For Codex run <code>/hooks</code> once, and for Gemini CLI approve the hooks.</li>
+  <li><strong>The agent's work does not show up.</strong> Run <code>npx livemap init</code> in the project. For Codex run <code>/hooks</code> once.</li>
   <li><strong>The port is taken.</strong> LiveMap tries the next ports by itself. To choose one, start it with <code>--port</code>.</li>
   <li><strong>The command is not found.</strong> Install Node.js 20 or later, then run it with <code>npx livemap</code>.</li>
 </ul>
@@ -72,7 +72,7 @@ description: Fixes for common problems with signing in, connecting GitHub, maps,
 <h3>Do I need to install anything?</h3>
 <p>No. Open app.livemap.in and sign in with GitHub to see your team's agents in your browser. To follow an agent on your own computer, run <code>npx livemap init</code> and then <code>npx livemap</code> in your project.</p>
 <h3>Which coding agents does it work with?</h3>
-<p>On your computer: Claude Code, Codex, Cursor, Gemini CLI and GitHub Copilot CLI. In the web app, branches and pull requests from Claude Code on the web, Copilot, Codex and Jules show up as lanes. Any other tool still shows up through the changes it makes. The connector works in claude.ai, Claude Code, Cursor, VS Code, Codex, Gemini CLI and other apps that support remote MCP servers.</p>
+<p>On your computer: Claude Code, Codex and Cursor, and with the next version Gemini CLI and GitHub Copilot CLI. In the web app, branches and pull requests from Claude Code on the web, Copilot, Codex and Jules show up as lanes. Any other tool still shows up through the changes it makes. The connector works in claude.ai, Claude Code, Cursor, VS Code, Codex, Gemini CLI and other apps that support remote MCP servers.</p>
 <h3>Does LiveMap store my code?</h3>
 <p>It keeps no copy of your code. The web app keeps names and how things connect, and fetches a file's code from GitHub only when you open it. Breach Check saves only the lines around each hole it finds, and the fix. See <a href="/docs/privacy">Privacy and security</a>.</p>
 <h3>Can I try it without signing in?</h3>
