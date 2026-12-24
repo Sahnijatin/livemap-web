@@ -403,6 +403,27 @@ footer .legal{margin-top:48px;font-size:13px;color:var(--ink3)}
     t.addEventListener('click',function(){ sel(i); });
     t.addEventListener('keydown',function(e){ if(e.key==='ArrowRight') sel((i+1)%tabs.length,true); if(e.key==='ArrowLeft') sel((i-1+tabs.length)%tabs.length,true); });
   });
+  // Count clicks on the main buttons with Vercel Web Analytics, as the offer page does: which button, and where on the page. No cookies, nothing about the visitor.
+  function count(sel,name,place){ document.querySelectorAll(sel).forEach(function(el){ el.addEventListener('click',function(){ if(window.va) window.va('event',{name:name,data:{place:place}}); }); }); }
+  count('header .ghost','Sign in','top bar');
+  count('header .solid','Sign up free','top bar');
+  count('.hero .pill','Sign up free','above the headline');
+  count('.hero .solid','Sign up free','first screen');
+  count('.hero .line','Look around first','first screen');
+  count('.hero .stage','Look around first','big picture');
+  count('#send','Send the link to your computer','first screen');
+  count('.hero .copy','Copy command','first screen');
+  count('#p0 .go','Sign up free','team leads');
+  count('#p1 .go','Try the live demo','solo builders');
+  count('#p2 .go','Sign up free','founders and managers');
+  count('#how .btn','Sign up free','run it your way');
+  count('#how .copy','Copy command','run it your way');
+  count('#pricing .pc:first-child .btn','Sign up free','pricing');
+  count('#pricing [href$="/billing"]','Get Pro','pricing');
+  count('#pricing .hl .btn','Start a team','pricing');
+  count('.band .btn','View on GitHub','open source');
+  count('.end .solid','Sign up free','bottom');
+  count('.end .line','Look around first','bottom');
   var els=document.querySelectorAll('.rv');
   if(!('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('in')}); return; }
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{rootMargin:'0px 0px -8% 0px'});
