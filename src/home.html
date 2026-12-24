@@ -285,7 +285,7 @@ footer .legal{margin-top:48px;font-size:13px;color:var(--ink3)}
   </div>
   <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
     <div><h3>One view of every agent, across every repo.</h3><p>See what your team and its agents are working on today, without reading a single diff.</p>
-      <ul><li>Agents working, teammates online and overlaps at a glance</li><li>A plain-English change story on each pull request</li><li>The web app never stores your source code</li></ul>
+      <ul><li>Agents working, teammates online and overlaps at a glance</li><li>A plain-English change story on each pull request</li><li>The web app keeps no copy of your source code</li></ul>
       <a class="go" href="https://app.livemap.in">Sign up free &rarr;</a></div>
     <div class="shot"><img src="/assets/img/crop_live.jpg" width="1400" height="620" loading="lazy" alt="Agents working, teammates online and overlaps in one view"></div>
   </div>
@@ -308,7 +308,7 @@ footer .legal{margin-top:48px;font-size:13px;color:var(--ink3)}
 
 <section class="sec wrap" id="product">
   <div class="center rv"><span class="eyebrow">How it works</span><h2>Everything your agents do, in one live view.</h2></div>
-  <div class="ch rv" id="features"><div class="txt"><div class="k">Code</div><h3>Map your GitHub repos. Store no code.</h3><p>Open the map, schema, API and stack of your team's repositories in the browser. Choose per repository how much LiveMap reads, and your source code is never stored.</p></div>
+  <div class="ch rv" id="features"><div class="txt"><div class="k">Code</div><h3>Map your GitHub repos. Keep the code on GitHub.</h3><p>Open the map, schema, API and stack of your team's repositories in the browser. Choose per repository how much LiveMap reads, and it keeps no copy of your source code.</p></div>
     <div class="vis"><div class="shot"><img src="/assets/img/crop_code.jpg" width="1400" height="730" loading="lazy" alt="The Code tab listing repositories and how much LiveMap reads from each"></div></div></div>
   <div class="ch flip rv"><div class="txt"><div class="k">On your machine</div><h3>Follow the build, then rewind it.</h3><p>Run LiveMap next to your agent and watch every file, function, route and table it touches, with the prompt behind each change. Drag the timeline back to see the project as it was at any moment.</p></div>
     <div class="vis"><div class="shot"><img src="/images/hero.png" width="1734" height="816" loading="lazy" alt="The LiveMap map following an agent as it writes a page, with a plain-English summary of the file"></div></div></div>
@@ -344,7 +344,7 @@ footer .legal{margin-top:48px;font-size:13px;color:var(--ink3)}
 <section class="wrap rv"><div class="band">
   <div><span class="eyebrow">Open source</span><h2>Open at the core. Private by default.</h2><p class="sub">The core of LiveMap is open source under the MIT license. Read the code on GitHub.</p><div class="ctas" style="justify-content:flex-start"><a class="btn lg" href="https://github.com/Sahnijatin/livemap">View on GitHub</a></div></div>
   <ul>
-    <li><b>Your code stays yours</b>On your machine, LiveMap listens only on your own computer and nothing leaves it unless you turn on AI summaries. The web app never stores source code.</li>
+    <li><b>Your code stays yours</b>On your machine, LiveMap listens only on your own computer and nothing leaves it unless you turn on AI summaries. The web app keeps no copy of your code, only the lines around what Breach Check finds and their fixes.</li>
     <li><b>Secrets stay secret</b>From .env files LiveMap keeps key names only, never values.</li>
     <li><b>You choose what it reads</b>In the web app, pick map and code, map only, or sessions only, for each repository.</li>
   </ul>
@@ -355,7 +355,7 @@ footer .legal{margin-top:48px;font-size:13px;color:var(--ink3)}
   <div class="faq rv">
     <details><summary>Do I need to install anything?</summary><div class="a">No. Open <a href="https://app.livemap.in">app.livemap.in</a> and sign in with GitHub to see your team's agents in the browser. To follow an agent on your own machine, run <code>npx livemap init</code> and then <code>npx livemap</code> in your project.</div></details>
     <details><summary>Which coding agents does it work with?</summary><div class="a">LiveMap sets up hooks for Claude Code, Codex, Cursor, Gemini CLI and Copilot CLI. Branches and pull requests from cloud agents such as Claude Code on the web, Copilot, Codex and Jules show up as lanes in the web app. Any other tool still shows up through the file changes it makes.</div></details>
-    <details><summary>Does my code leave my machine?</summary><div class="a">Not on its own. Locally, LiveMap runs on your computer and keeps its history in <code>~/.livemap</code>. Code goes to an AI provider only if you turn on AI summaries, and only to the provider you choose. The web app shows names, files and links between them, and never stores your source code.</div></details>
+    <details><summary>Does my code leave my machine?</summary><div class="a">Not on its own. Locally, LiveMap runs on your computer and keeps its history in <code>~/.livemap</code>. Code goes to an AI provider only if you turn on AI summaries, and only to the provider you choose. The web app shows names, files and links between them, and keeps no copy of your source code. Breach Check saves only the lines around each hole it finds, and the fix.</div></details>
     <details><summary>Is LiveMap open source?</summary><div class="a">The core is open source under the MIT license, on <a href="https://github.com/Sahnijatin/livemap">GitHub</a>. The web app and team features are not.</div></details>
     <details><summary>Can I try it without signing in?</summary><div class="a">Yes. The <a href="/demo">live demo</a> replays a real agent session in your browser, and the web app has a <a href="https://app.livemap.in/?demo">sample data mode</a>.</div></details>
   </div>
