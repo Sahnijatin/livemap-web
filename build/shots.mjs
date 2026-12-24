@@ -1,4 +1,4 @@
-// Screenshots taken from the built demo: images/{hero,activity,map,timeline}.png for the README,
+// Screenshots taken from the built replay: images/{hero,activity,map,timeline}.png for the README,
 // sharper images/site/*.jpg for the home page, and images/og.jpg for link previews.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -21,7 +21,7 @@ const shot = async (name) => {
   await p.screenshot({ path: path.join(img, `${name}.png`), scale: 'css' });
   await p.screenshot({ path: path.join(img, 'site', `${name}.jpg`), type: 'jpeg', quality: 82 });
 };
-await p.goto('file://' + path.join(pub, 'demo/replay.html'));
+await p.goto('file://' + path.join(pub, 'replay/session.html'));
 await p.waitForSelector('#tab-map', { timeout: 60000 });
 await p.waitForTimeout(2500);
 await p.addStyleTag({ content: '.rw-banner{display:none!important}' });
@@ -43,7 +43,7 @@ await p.close();
 
 const og = await ctx.newPage();
 await og.setViewportSize({ width: 1200, height: 630 });
-const fonts = '../demo/fonts/';
+const fonts = '../replay/fonts/';
 const ogFile = path.join(img, '_og.html');
 fs.writeFileSync(ogFile, `<!doctype html><html><head><style>
 @font-face{font-family:G;src:url(${fonts}geist-sans-latin-700-normal.woff2);font-weight:700}

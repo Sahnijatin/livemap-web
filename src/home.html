@@ -234,11 +234,11 @@ footer .legal{margin-top:48px;font-size:13px;color:var(--ink3)}
   <p class="lead">Sign up, pick a GitHub repository, and see it in your browser.</p>
   <div class="ctas">
     <a class="btn solid lg" href="https://app.livemap.in">Sign up free with GitHub &rarr;</a>
-    <a class="btn line lg" href="https://app.livemap.in/?demo"><span class="dot" aria-hidden="true"></span>Look around first</a>
+    <a class="btn line lg" href="/demo"><span class="dot" aria-hidden="true"></span>Look around first</a>
   </div>
   <p class="note phone">On your phone? <button class="send" type="button" id="send">Send the link to your computer</button></p>
   <p class="note desk">Prefer it on your own machine? <span class="cmd">npx livemap <button class="copy" type="button" data-copy="npx livemap">Copy</button></span></p>
-  <a class="stage" href="https://app.livemap.in/?demo" aria-label="Look around app.livemap.in with sample data">
+  <a class="stage" href="/demo" aria-label="Look around app.livemap.in with sample data">
     <span class="tag">Look around with sample data &rarr;</span>
     <div class="browser"><div class="chrome" aria-hidden="true"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span><div class="url">app.livemap.in</div></div>
       <img id="heroimg" src="/assets/img/app_live_hero.jpg" data-dark="/assets/img/app_live_hero_dark.jpg" width="2000" height="775" alt="LiveMap in the browser with sample data: four agents working and one overlap flagged in the same function"></div>
@@ -359,13 +359,13 @@ footer .legal{margin-top:48px;font-size:13px;color:var(--ink3)}
     <details><summary>Which coding agents does it work with?</summary><div class="a">LiveMap sets up hooks for Claude Code, Codex, Cursor, Gemini CLI and Copilot CLI. Branches and pull requests from cloud agents such as Claude Code on the web, Copilot, Codex and Jules show up as lanes in the web app. Any other tool still shows up through the file changes it makes.</div></details>
     <details><summary>Does my code leave my machine?</summary><div class="a">Not on its own. Locally, LiveMap runs on your computer and keeps its history in <code>~/.livemap</code>. Code goes to an AI provider only if you turn on AI summaries, and only to the provider you choose. The web app shows names, files and links between them, and keeps no copy of your source code. Breach Check saves only the lines around each hole it finds, and the fix.</div></details>
     <details><summary>Is LiveMap open source?</summary><div class="a">The core is open source under the MIT license, on <a href="https://github.com/Sahnijatin/livemap">GitHub</a>. The web app and team features are not.</div></details>
-    <details><summary>Can I try it without signing in?</summary><div class="a">Yes. The <a href="/demo">live demo</a> replays a real agent session in your browser, and the web app has a <a href="https://app.livemap.in/?demo">sample data mode</a>.</div></details>
+    <details><summary>Can I try it without signing in?</summary><div class="a">Yes. The <a href="/demo">live demo</a> is the real app with a made-up team, and nothing you do there is saved. You can also <a href="/replay">watch a replay</a> of LiveMap running on a computer.</div></details>
   </div>
 </section>
 
 <section class="end wrap rv">
   <h2 style="margin:0 auto;max-width:760px">See every agent ship without collisions.</h2>
-  <div class="ctas"><a class="btn solid lg" href="https://app.livemap.in">Sign up free with GitHub &rarr;</a><a class="btn line lg" href="https://app.livemap.in/?demo">Look around first</a></div>
+  <div class="ctas"><a class="btn solid lg" href="https://app.livemap.in">Sign up free with GitHub &rarr;</a><a class="btn line lg" href="/demo">Look around first</a></div>
 </section>
 </main>
 
@@ -373,7 +373,7 @@ footer .legal{margin-top:48px;font-size:13px;color:var(--ink3)}
   <div class="cols">
     <div><a class="brand" href="/"><span class="mark" aria-hidden="true"></span>LiveMap</a><p class="lede">LiveMap shows what your AI agents are changing in your code, and checks that it works and is safe.</p></div>
     <div><h4>Product</h4><a href="https://app.livemap.in">Web app</a><a href="https://www.npmjs.com/package/livemap">Command line</a><a href="#breach">Breach Check</a><a href="#pricing">Pricing</a></div>
-    <div><h4>Try it</h4><a href="/demo">Live demo</a><a href="https://app.livemap.in/?demo">Sample data</a><a href="#faq">FAQ</a></div>
+    <div><h4>Try it</h4><a href="/demo">Live demo</a><a href="/replay">Watch a replay</a><a href="#faq">FAQ</a></div>
     <div><h4>Developers</h4><a href="/docs">Docs</a><a href="/docs/connect">Connect your AI</a><a href="https://github.com/Sahnijatin/livemap">GitHub</a><a href="https://www.npmjs.com/package/livemap">npm</a></div>
   </div>
   <p class="legal">&copy; 2026 LiveMap</p>
