@@ -82,7 +82,7 @@ const proof = u => {
 
 const CLAIMS = '.box:has(:text-is("Claim Check"))', AGENTS = '.box:has(:text-is("Agents and branches"))', OVERLAPS = '.box:has(:text-is("Overlaps"))';
 for (const [end, theme] of [['', 'light'], ['_dark', 'dark']]) {
-  await shot(`app_live_hero${end}`, { at: '/?demo', ready: CLAIMS, theme, w: 1240, out: 2000, box: async () => ({ x: 0, y: 0, width: 1240, height: 480.8 }) });
+  await shot(`app_live_hero${end}`, { at: '/?demo', ready: CLAIMS, theme, w: 1240, out: 2000, box: async () => ({ x: 0, y: 0, width: 1240, height: 467 }) });
   await shot(`claim-check${end}`, { at: '/?demo', ready: CLAIMS, theme, w: 620, out: 1200, box: card(CLAIMS, `${CLAIMS} .ovs li`) });
   await shot(`claim-check${end}_phone`, { at: '/?demo', ready: CLAIMS, theme, w: 390, out: 740, box: card(CLAIMS, `${CLAIMS} .ovs li`) });
   const tab = { at: `/view/${REPO}?tab=proof`, answer: proof, ready: '.pf-item', theme };
@@ -120,19 +120,14 @@ async function doc(name, at, ready, { w = 1280, h = 800, box, before } = {}) {
     await c.close();
   }
 }
-// Which key Claim Check uses is said in words on the pages, so the pictures leave the app's own line about it out.
-const noKey = p => p.evaluate(() => {
-  const t = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  while (t.nextNode()) t.currentNode.data = t.currentNode.data.replace(/It uses your team's own OpenAI key.*$|\s*\(uses your own OpenAI key[^)]*\)/, '');
-});
 const map = { w: 1600, h: 956 };
 await doc('repo-activity', '/view/sample?tab=activity', 'text=Working on it now', map);
 await doc('repo-map', '/view/sample?tab=map', 'text=mailer.ts', { ...map, before: async p => { await p.waitForTimeout(3000); await p.getByText('Fit', { exact: true }).first().click(); } });
 await doc('repo-schema', '/view/sample?tab=schema', 'text=customers', map);
 await doc('repo-inspector', '/view/sample?tab=map', 'text=mailer.ts', { ...map, before: async p => { await p.waitForTimeout(3000); await p.getByText('client.ts').last().click(); } });
-await doc('home', '/?demo', AGENTS, { before: noKey });
+await doc('home', '/?demo', AGENTS);
 await doc('sessions-page', '/sessions?demo', 'text=feat/one-click');
-await doc('repositories', '/code?demo', 'text=acme/infra', { before: noKey });
+await doc('repositories', '/code?demo', 'text=acme/infra');
 await doc('team', '/team?demo', 'text=Open invites');
 await doc('cloud-agents-box', '/code?demo', 'text=acme/infra', { h: 1800, box: '.box:has(:text-is("Cloud agents"))', before: p => p.locator('summary', { hasText: 'sessions live' }).click() });
 await b.close();
