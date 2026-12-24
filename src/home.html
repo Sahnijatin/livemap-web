@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LiveMap: mission control for your AI coding agents</title>
-<meta name="description" content="See every coding agent your team runs, live. LiveMap shows who is building what, in which files, and warns you before agents collide. Open it in your browser at app.livemap.in or run it on your machine.">
-<meta property="og:title" content="LiveMap: mission control for your AI coding agents">
-<meta property="og:description" content="LiveMap checks that your AI did what it said it did, and warns you when two AIs change the same code. Free to start.">
+<title>LiveMap: see and check what your AI agents change</title>
+<meta name="description" content="LiveMap shows what your AI agents are changing in your code, and checks that it works and is safe.">
+<meta property="og:title" content="LiveMap: see and check what your AI agents change">
+<meta property="og:description" content="LiveMap shows what your AI agents are changing in your code, and checks that it works and is safe.">
 <meta property="og:image" content="https://livemap.in/images/og.jpg">
 <meta property="og:url" content="https://livemap.in">
 <meta name="twitter:card" content="summary_large_image">
@@ -60,8 +60,9 @@ nav a:hover{color:var(--ink)}
 .pill{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--ink2);padding:6px 14px 6px 6px;border-radius:999px;border:1px solid var(--line)}
 .pill:hover{color:var(--ink)}
 .pill i{font-style:normal;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;color:#fff;background:var(--grad)}
-h1{font:600 clamp(46px,7vw,104px)/.98 var(--display);letter-spacing:-.05em;margin:28px auto 0;max-width:1080px;text-wrap:balance}
-.lead{font-size:21px;line-height:1.5;color:var(--ink2);max-width:660px;margin:26px auto 0;letter-spacing:-.01em;text-wrap:pretty}
+h1{font:600 clamp(34px,5.3vw,76px)/1.02 var(--display);letter-spacing:-.045em;margin:28px auto 0;max-width:1160px;text-wrap:balance}
+@media (max-width:599px){h1{font-size:clamp(30px,9.4vw,44px)}h1 br{display:none}}
+.lead{font-size:21px;line-height:1.5;color:var(--ink2);max-width:660px;margin:26px auto 0;letter-spacing:-.01em;text-wrap:balance}
 .ctas{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:38px;flex-wrap:wrap}
 .note{font-size:14px;color:var(--ink3);margin-top:18px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
 .cmd{display:inline-flex;align-items:center;gap:8px;font:500 13.5px var(--mono);color:var(--ink);background:var(--soft);padding:4px 4px 4px 10px;border-radius:8px}
@@ -228,8 +229,8 @@ footer .legal{margin-top:48px;font-size:13px;color:var(--ink3)}
 <main id="main">
 <section class="hero wrap">
   <a class="pill" href="https://app.livemap.in"><i>Free</i>No card, nothing to install</a>
-  <h1>Mission control for your AI coding agents.</h1>
-  <p class="lead">LiveMap checks that your AI did what it said it did, and warns you when two AIs change the same code. Sign up, pick a GitHub repository, and see it in your browser.</p>
+  <h1>LiveMap shows what your AI&nbsp;agents <br>are changing in your&nbsp;code, <br>and checks that it works and is&nbsp;safe.</h1>
+  <p class="lead">Sign up, pick a GitHub repository, and see it in your browser.</p>
   <div class="ctas">
     <a class="btn solid lg" href="https://app.livemap.in">Sign up free with GitHub &rarr;</a>
     <a class="btn line lg" href="https://app.livemap.in/?demo"><span class="dot" aria-hidden="true"></span>Look around first</a>
@@ -369,7 +370,7 @@ footer .legal{margin-top:48px;font-size:13px;color:var(--ink3)}
 
 <footer><div class="wrap">
   <div class="cols">
-    <div><a class="brand" href="/"><span class="mark" aria-hidden="true"></span>LiveMap</a><p class="lede">Mission control for your AI coding agents.</p></div>
+    <div><a class="brand" href="/"><span class="mark" aria-hidden="true"></span>LiveMap</a><p class="lede">LiveMap shows what your AI agents are changing in your code, and checks that it works and is safe.</p></div>
     <div><h4>Product</h4><a href="https://app.livemap.in">Web app</a><a href="https://www.npmjs.com/package/livemap">Command line</a><a href="#breach">Breach Check</a><a href="#pricing">Pricing</a></div>
     <div><h4>Try it</h4><a href="/demo">Live demo</a><a href="https://app.livemap.in/?demo">Sample data</a><a href="#faq">FAQ</a></div>
     <div><h4>Developers</h4><a href="/docs">Docs</a><a href="/docs/connect">Connect your AI</a><a href="https://github.com/Sahnijatin/livemap">GitHub</a><a href="https://www.npmjs.com/package/livemap">npm</a></div>
