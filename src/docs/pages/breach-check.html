@@ -49,7 +49,7 @@ description: How Breach Check finds security holes in your repository, tests the
 <p>A short checklist of what a well-built app of your kind has, and how much of it yours has done. LiveMap knows websites, iOS, Android, Expo and React Native apps, and AI apps.</p>
 
 <h2>Automatic scans and pull request checks</h2>
-<p>In the map's settings, under <span class="ui">AI and Breach Check</span>:</p>
+<p>In the map's settings, under <span class="ui">Breach Check</span>:</p>
 <ul>
   <li><strong>Scan every push.</strong> Scans again after each push.</li>
   <li><strong>Fix pull requests.</strong> Lets LiveMap open fix pull requests for this repository.</li>
@@ -57,11 +57,11 @@ description: How Breach Check finds security holes in your repository, tests the
 <p>With scans on, every pull request gets a status check named <strong>LiveMap Breach Check</strong>. It fails when the pull request adds a confirmed critical or high finding, so you can require it to pass before merging in GitHub's branch protection settings. For this the LiveMap for GitHub app needs <em>Commit statuses: read and write</em>.</p>
 
 <h2>AI and cost</h2>
-<p>Breach Check uses AI to review code and write fixes. Pick one in <span class="ui">AI and Breach Check</span>:</p>
+<p>Breach Check uses AI to review code and write fixes. The owner or an admin picks one in the map's settings, under <span class="ui">Your AI key</span>:</p>
 <div class="tbl"><table>
   <thead><tr><th>Choice</th><th>What it means</th></tr></thead>
   <tbody>
-    <tr><td><strong>LiveMap's model</strong></td><td>LiveMap runs the AI for you. Each team gets an allowance to try it ($3 a month, or $6 for each paid developer on the Team plan). Each scan is capped at $3.</td></tr>
+    <tr><td><strong>LiveMap's AI, by Anthropic</strong></td><td>LiveMap pays for it, and the code it reads goes to Anthropic. Each person gets $3 a month to try it, shared by all the free teams they own. On the Team plan it is $6 a month for each paid developer. Each scan is capped at $3.</td></tr>
     <tr><td><strong>The team's own key</strong></td><td>Paste an Anthropic or OpenAI API key. Your provider bills you directly. Each scan is capped at $5.</td></tr>
     <tr><td><strong>Off</strong></td><td>Code rules, secrets and packages only. No code is sent to an AI provider. Writing fixes needs an AI, so it is not available.</td></tr>
   </tbody>

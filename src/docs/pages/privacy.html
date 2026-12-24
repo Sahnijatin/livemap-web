@@ -18,9 +18,9 @@ description: What LiveMap reads, stores and sends, in the web app and on your co
 
 <h2>The checks and AI</h2>
 <ul>
-  <li>Claim Check sends the pull request's description and the code it reads to an AI provider: on LiveMap's key for your free checks, then on your team's own OpenAI or Claude key. It runs only on repositories where an owner or admin turned it on.</li>
+  <li>Claim Check sends the pull request's description and the code it reads to an AI provider: LiveMap's AI, by Anthropic, for your free checks and on a Team plan, or your team's own OpenAI or Anthropic key. It runs only on repositories where an owner or admin turned it on.</li>
   <li>In the web app, Breach Check downloads the repository's code for the length of the scan. Attacks run against a test copy, never your real app or data.</li>
-  <li>Breach Check's AI review, Ask and file summaries send code to an AI provider: LiveMap's model, or your team's own Anthropic or OpenAI key. Choose <em>Off</em> in the settings and these three send no code to an AI provider.</li>
+  <li>Breach Check's AI review, Ask and file summaries send code to an AI provider: LiveMap's AI, by Anthropic, or your team's own Anthropic or OpenAI key. Choose <em>Off</em> in the settings and these three send no code to an AI provider.</li>
   <li>Breach Check saves only the lines around each hole it finds, and the fix.</li>
   <li>Keys you save for Breach Check belong to the team. The key of an agent you connected earlier is kept only in your browser.</li>
 </ul>
@@ -36,7 +36,8 @@ description: What LiveMap reads, stores and sends, in the web app and on your co
 <ul>
   <li>LiveMap runs only on your computer and listens only to your own machine. It has no telemetry.</li>
   <li>Nothing leaves your computer until you use a feature that sends it. AI summaries and Ask are off until you turn them on, and send code to the provider you choose. <code>--pull</code> contacts your git remote.</li>
-  <li>With the next version: a Breach Check scan sends the names and versions of your packages to a public database of known holes. If you have an AI key, or Claude Code, Codex or Gemini CLI installed, its AI review also sends source files to that AI. LiveMap says so before it starts, and <code>--no-ai</code> turns it off. Sharing with your team sends sessions, branches and file paths, never code.</li>
+  <li>With the next version: a Breach Check scan sends the names and versions of your packages to a public database of known holes. If you have an AI key, or Claude Code, Codex or Gemini CLI installed, its AI review also sends source files to that AI. LiveMap says so before it starts, and <code>--no-ai</code> turns it off.</li>
+  <li>With the next version: sharing with your team sends your branches, the names of changed files and functions, file claims, accepted notes, session titles (the first 80 characters of your first prompt) and hand-offs with up to 600 characters each of your last prompt and of the agent's last message. LiveMap masks what looks like a key. Turn off <span class="ui">Share session titles</span> to leave out what was asked and said. It sends no files and no diffs.</li>
   <li>History is kept in <code>~/.livemap</code>, readable only by you, up to 200 MB per project.</li>
   <li>From <code>.env</code> files LiveMap keeps the key names only, never the values.</li>
 </ul>
@@ -46,10 +47,13 @@ description: What LiveMap reads, stores and sends, in the web app and on your co
 
 <h2>Remove access and delete data</h2>
 <ul>
-  <li><strong>GitHub:</strong> uninstall the LiveMap for GitHub app, or remove repositories from it, in your GitHub settings under Applications.</li>
+  <li><strong>GitHub:</strong> uninstall the LiveMap for GitHub app, or remove repositories from it, in your GitHub settings under Applications. Those repositories close in LiveMap at once, and their data is deleted after 30 days, in case it was a mistake. To delete it at once, click <span class="ui">Delete the data now</span> on the Repositories page.</li>
+  <li><strong>Your account:</strong> on the Account page, click <span class="ui">Delete my account</span>. This also deletes your own team.</li>
+  <li><strong>A team:</strong> on the Team page, the owner clicks <span class="ui">Delete team</span>.</li>
   <li><strong>AI apps:</strong> remove the LiveMap connector in each app.</li>
   <li><strong>Your computer:</strong> run <code>npx livemap init --remove</code> in each project, then delete <code>~/.livemap</code>. See <a href="/docs/command-line#remove-everything">Remove everything</a>.</li>
 </ul>
+<p>LiveMap shows what goes and what stays before it deletes an account or a team. After an account is deleted, this stays: what you wrote in other people's teams, without your name; how much free AI you used, under a code without your name, for up to 12 months; if a team removed you, that it did, under the same code, until that team is gone; the log of sign-ins, which our database service keeps for security; and, if you ever opened a payment page, your name, email address and payment records at the payment company, Dodo Payments.</p>
 
 <h2>Report a security problem</h2>
 <p>If you find a security problem in LiveMap itself, please do not post the details in public. Open an <a href="https://github.com/Sahnijatin/livemap/issues">issue on GitHub</a> that only asks for a private way to send them.</p>
