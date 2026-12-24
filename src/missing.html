@@ -20,7 +20,7 @@
   --grad:linear-gradient(90deg,var(--blue),var(--purple) 40%,var(--pink) 72%,var(--orange));
   --display:'Inter Display','Inter',system-ui,-apple-system,sans-serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JB',ui-monospace,Menlo,Consolas,monospace;
   --ease:cubic-bezier(.32,.72,0,1)}
-[data-theme=light]{--bg:#ffffff;--soft:#f5f6f9;--surface:#ffffff;--line:rgba(17,20,28,.09);--ink:#0f1115;--ink2:#4c515b;--ink3:#767b85;--btn:#0f1115;--btnink:#fff;color-scheme:light}
+:root:not([data-theme=dark]){--bg:#ffffff;--soft:#f5f6f9;--surface:#ffffff;--line:rgba(17,20,28,.09);--ink:#0f1115;--ink2:#4c515b;--ink3:#767b85;--btn:#0f1115;--btnink:#fff;color-scheme:light}
 [data-theme=dark]{--bg:#0b0d13;--soft:#12151d;--surface:#161a24;--line:rgba(255,255,255,.1);--ink:#f2f3f7;--ink2:#b4b9c4;--ink3:#8d93a0;--btn:#f2f3f7;--btnink:#0b0d13;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
