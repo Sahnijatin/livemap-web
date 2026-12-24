@@ -5,6 +5,13 @@
   "outputDirectory": "public",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/pricing",
+      "destination": "/#pricing",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/missing/:place([a-z0-9-]+)",
