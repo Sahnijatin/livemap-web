@@ -11,6 +11,8 @@ The sentence that says what LiveMap is stands word for word in the home page's h
 
 `livemap.in/demo` sends people to the web app's sample, `livemap.in/pricing` to the prices on the home page (`redirects` in `vercel.json`). `livemap.in/replay` plays a sample session in LiveMap for your computer. That session is scripted (`scripts/demo.mjs` in the LiveMap repository), so do not call it a real one.
 
+The home page's pictures of the web app are photographs of the app itself, with sample data. To take them again, build the app (`web` in the LiveMap cloud repository), serve its `web/dist` on your computer with `view/index.html` answering every `/view/…` address, and run `node build/app-shots.mjs <that address>`. It also puts each picture's size in the page. The sample has no page for Proof, so for that picture the script opens the app's own Proof page and gives it a made-up result.
+
 To preview the docs, run `node build/docs.mjs public` and open `public/docs/index.html` through any static server. The script stops with an error on a broken docs link, an em dash, or a page missing from the sidebar.
 
 `src/missing.html` is the offer page printed on posters and used in ads. `livemap.in/missing/<place>` shows the same page for any place name, so page views can be counted per poster, space or ad. Printed codes point there: do not remove the page or the rewrite in `vercel.json`.
