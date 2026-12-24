@@ -9,24 +9,24 @@ description: Fixes for common problems with signing in, connecting GitHub, maps,
 <h2>Signing in and GitHub</h2>
 <ul>
   <li><strong>"Only the team owner and admins can connect GitHub."</strong> Ask your team's owner or an admin to connect the repository, or to make you an admin. See <a href="/docs/teams">Teams and roles</a>.</li>
-  <li><strong>"GitHub did not send a sign-in code" or "did not send the installation details".</strong> The trip to GitHub was interrupted. Go back to <span class="ui">Code</span> and click <span class="ui">Connect GitHub</span> again.</li>
-  <li><strong>The repository I want is not in the list.</strong> Click <span class="ui">Add repositories</span> on the Code page and give the LiveMap for GitHub app access to it. For a repository owned by an organization, an organization owner may have to approve the app in GitHub first.</li>
+  <li><strong>"GitHub did not send a sign-in code" or "did not send the installation details".</strong> The trip to GitHub was interrupted. Go back to <span class="ui">Repositories</span> and click <span class="ui">Connect GitHub</span> again.</li>
+  <li><strong>The repository I want is not in the list.</strong> Click <span class="ui">Add repositories</span> on the Repositories page and give the LiveMap for GitHub app access to it. For a repository owned by an organization, an organization owner may have to approve the app in GitHub first.</li>
   <li><strong>"GitHub says your account can't read this repository".</strong> Your own GitHub account has no access to it. Ask whoever runs the repository on GitHub to add you.</li>
 </ul>
 
 <h2>Maps</h2>
 <ul>
-  <li><strong>The map is empty or still mapping.</strong> A big repository takes a little while the first time. If it does not finish, click <span class="ui">Map again</span> on the Code page.</li>
+  <li><strong>The map is empty or still mapping.</strong> A big repository takes a little while the first time. If it does not finish, click <span class="ui">Map again</span> on the Repositories page.</li>
   <li><strong>The map is out of date.</strong> LiveMap maps the default branch again on every push, and branches you mapped once on their next pushes. For anything else, click <span class="ui">Map now</span>.</li>
-  <li><strong>I can't see the code of a file.</strong> The repository is set to <em>Map, no code</em> or <em>Sessions only</em>. An owner or admin can change it to <em>Map and code</em> on the Code page. Or use <span class="ui">Open on GitHub</span>.</li>
+  <li><strong>I can't see the code of a file.</strong> The repository is set to <em>Map, no code</em> or <em>Sessions only</em>. An owner or admin can change it to <em>Map and code</em> on the Repositories page. Or use <span class="ui">Open on GitHub</span>.</li>
   <li><strong>"The last scan of ... failed".</strong> The reason follows on the same row. Fix it, then click <span class="ui">Map again</span>.</li>
   <li><strong>The row says "(first 25,000)".</strong> The repository has more files than LiveMap maps. The first 25,000 files are on the map.</li>
-  <li><strong>"Sessions only: LiveMap does not read this repository".</strong> That repository is set to sessions only, so it has no map. Change the level on the Code page to draw one.</li>
+  <li><strong>"Sessions only: LiveMap does not read this repository".</strong> That repository is set to sessions only, so it has no map. Change the level on the Repositories page to draw one.</li>
 </ul>
 
 <h2>Connectors</h2>
 <ul>
-  <li><strong>The AI says "None yet" or "None of your teams has a repository you can read yet".</strong> Connect GitHub on the Code page and map a repository first, then ask again.</li>
+  <li><strong>The AI says "None yet" or "None of your teams has a repository you can read yet".</strong> Connect GitHub on the Repositories page and map a repository first, then ask again.</li>
   <li><strong>"No such repository, or you cannot read it on GitHub".</strong> Check the <code>owner/name</code> you gave. Ask the AI to "use LiveMap to list my repositories" to see the exact names.</li>
   <li><strong>"LiveMap has not mapped owner/name yet".</strong> The repository is connected but has no map. Open it on app.livemap.in and click <span class="ui">Map now</span>, or wait for the next push.</li>
   <li><strong>"LiveMap does not know this app. Remove the connector and add it again."</strong> Do just that. The app's registration with LiveMap was lost or is out of date.</li>
@@ -50,13 +50,13 @@ description: Fixes for common problems with signing in, connecting GitHub, maps,
 <ul>
   <li><strong>"Ask uses the team's AI, and ...".</strong> The team's AI is turned off, or this month's allowance for LiveMap's model is used up. The owner can turn the AI on or save the team's own key in the map's <span class="ui">Settings</span>, under <span class="ui">AI and Breach Check</span>. A Team plan raises the allowance.</li>
   <li><strong>"That is 60 questions this hour".</strong> Each person can ask up to 60 questions an hour, across repositories. Try again a little later.</li>
-  <li><strong>"This repository has no map yet".</strong> Map it on the Code page, or wait for the next push.</li>
+  <li><strong>"This repository has no map yet".</strong> Map it on the Repositories page, or wait for the next push.</li>
 </ul>
 
 <h2>Cloud agents</h2>
 <ul>
   <li><strong>"Unknown token".</strong> The hook token is wrong or was replaced. Make a new one in the <span class="ui">Cloud agents</span> box and update the environment variable.</li>
-  <li><strong>Sessions do not show up live.</strong> Live sessions show in the repository map's <span class="ui">Activity</span> and <span class="ui">Sessions</span> tabs, not on Live now. Check the setup pull request is merged. With the LiveMap connector, check it is turned on for the session and that the agent checked in (ask it to call <code>checkin</code> with its branch). With the session hook, check the token is in the environment's variables or network secrets, that <code>app.livemap.in</code> is allowed in its network access, and that you started a new session after changing either.</li>
+  <li><strong>Sessions do not show up live.</strong> Live sessions show in the repository map's <span class="ui">Activity</span> and <span class="ui">Sessions</span> tabs. Check the setup pull request is merged. With the LiveMap connector, check it is turned on for the session and that the agent checked in (ask it to call <code>checkin</code> with its branch). With the session hook, check the token is in the environment's variables or network secrets, that <code>app.livemap.in</code> is allowed in its network access, and that you started a new session after changing either.</li>
   <li><strong>The <code>livemap-cloud</code> server says it is not signed in.</strong> The committed <code>.mcp.json</code> server needs the hook token. If you use the LiveMap connector instead, you can ignore it: the connector has the same tools.</li>
 </ul>
 

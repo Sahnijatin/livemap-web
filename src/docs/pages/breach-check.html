@@ -71,8 +71,8 @@ description: How Breach Check finds security holes in your repository, tests the
 <p>This comes with the next version of LiveMap on your computer, and needs the Team plan. To attack a deployed app, such as a staging site, Breach Check runs in your own CI, where the app and its test accounts live.</p>
 <ol class="steps">
   <li><p>On your computer, in the repository, add the Breach Check workflow:</p><pre><code>npx livemap breach init --ci</code></pre></li>
-  <li><p>On the Code page, turn on <span class="ui">Change story on each pull request</span> for the repository.</p></li>
-  <li><p>Make a hook token in the <span class="ui">Cloud agents</span> box on the Code page, and add it to your CI as a secret named <code>LIVEMAP_HOOK_TOKEN</code>.</p></li>
+  <li><p>On the Repositories page, turn on <span class="ui">Change story on each pull request</span> for the repository.</p></li>
+  <li><p>Make a hook token in the <span class="ui">Cloud agents</span> box on the Repositories page, and add it to your CI as a secret named <code>LIVEMAP_HOOK_TOKEN</code>.</p></li>
 </ol>
 <p>Each pull request's change story then shows what Breach Check found. Never point it at a production app with real users' data.</p>
 

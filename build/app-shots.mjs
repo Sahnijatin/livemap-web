@@ -96,4 +96,43 @@ for (const [end, theme] of [['', 'light'], ['_dark', 'dark']]) {
 }
 await shot('crop_sessions', { at: '/sessions?demo', ready: 'text=feat/one-click', w: 1040, out: 1400, box: async () => ({ x: 12, y: 146, width: 1016, height: 682 }) });
 await shot('crop_live', { at: '/?demo', ready: AGENTS, w: 1000, out: 1400, box: strip(14, AGENTS, OVERLAPS) });
+
+// The docs' pictures: src/assets/docs/<name>-light.webp and -dark.webp, 1600 pixels wide. `box` is what to show, or the whole screen.
+async function doc(name, at, ready, { w = 1280, h = 800, box, before } = {}) {
+  if (only && !`docs-${name}`.startsWith(only)) return;
+  for (const theme of ['light', 'dark']) {
+    const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1600 / w, colorScheme: theme, reducedMotion: 'reduce' });
+    await c.route('**/*', r => (new URL(r.request().url()).origin === app ? r.continue() : r.abort()));
+    const p = await c.newPage();
+    await p.goto(app + at);
+    await p.locator(ready).first().waitFor();
+    await before?.(p);
+    await p.waitForTimeout(3000);
+    const png = await p.screenshot(box ? { clip: await p.locator(box).first().boundingBox() } : {});
+    const { url, size } = await p.evaluate(async d => {
+      const i = new Image(); i.src = d; await i.decode();
+      const v = document.createElement('canvas'); v.width = 1600; v.height = Math.round(i.height * 1600 / i.width);
+      const x = v.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(i, 0, 0, v.width, v.height);
+      return { url: v.toDataURL('image/webp', 0.86), size: `${v.width}x${v.height}` };
+    }, `data:image/png;base64,${png.toString('base64')}`);
+    fs.writeFileSync(path.resolve(img, `../docs/${name}-${theme}.webp`), Buffer.from(url.split(',')[1], 'base64'));
+    console.log(`docs ${name}-${theme}`, size);
+    await c.close();
+  }
+}
+// Which key Claim Check uses is said in words on the pages, so the pictures leave the app's own line about it out.
+const noKey = p => p.evaluate(() => {
+  const t = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (t.nextNode()) t.currentNode.data = t.currentNode.data.replace(/It uses your team's own OpenAI key.*$|\s*\(uses your own OpenAI key[^)]*\)/, '');
+});
+const map = { w: 1600, h: 956 };
+await doc('repo-activity', '/view/sample?tab=activity', 'text=Working on it now', map);
+await doc('repo-map', '/view/sample?tab=map', 'text=mailer.ts', { ...map, before: async p => { await p.waitForTimeout(3000); await p.getByText('Fit', { exact: true }).first().click(); } });
+await doc('repo-schema', '/view/sample?tab=schema', 'text=customers', map);
+await doc('repo-inspector', '/view/sample?tab=map', 'text=mailer.ts', { ...map, before: async p => { await p.waitForTimeout(3000); await p.getByText('client.ts').last().click(); } });
+await doc('home', '/?demo', AGENTS, { before: noKey });
+await doc('sessions-page', '/sessions?demo', 'text=feat/one-click');
+await doc('repositories', '/code?demo', 'text=acme/infra', { before: noKey });
+await doc('team', '/team?demo', 'text=Open invites');
+await doc('cloud-agents-box', '/code?demo', 'text=acme/infra', { h: 1800, box: '.box:has(:text-is("Cloud agents"))', before: p => p.locator('summary', { hasText: 'sessions live' }).click() });
 await b.close();
