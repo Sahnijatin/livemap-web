@@ -16,10 +16,11 @@ description: What LiveMap reads, stores and sends, in the web app and on your co
   <li><strong>Page views are counted</strong> with Vercel Web Analytics, on this site and in the web app, with no cookies. On the home page, clicks on the main buttons are counted too, with the button's name and its place on the page. On the offer page (<code>/missing</code>), clicks on its two buttons are counted, with the name of the poster or ad in the page address. In the web app only the kind of page is sent, for example "Repositories" or "a map", never a repository, branch, invite or link.</li>
 </ul>
 
-<h2>Breach Check and AI</h2>
+<h2>The checks and AI</h2>
 <ul>
+  <li>Claim Check sends the pull request's description and the code it reads to an AI provider: on LiveMap's key for your free checks, then on your team's own OpenAI or Claude key. It runs only on repositories where an owner or admin turned it on.</li>
   <li>In the web app, Breach Check downloads the repository's code for the length of the scan. Attacks run against a test copy, never your real app or data.</li>
-  <li>The AI review sends code to an AI provider: LiveMap's model, or your team's own Anthropic or OpenAI key. Choose <em>Off</em> in the settings and no code is sent to an AI provider.</li>
+  <li>Breach Check's AI review, Ask and file summaries send code to an AI provider: LiveMap's model, or your team's own Anthropic or OpenAI key. Choose <em>Off</em> in the settings and these three send no code to an AI provider.</li>
   <li>Breach Check saves only the lines around each hole it finds, and the fix.</li>
   <li>Keys you save for Breach Check belong to the team. The key of an agent you connected earlier is kept only in your browser.</li>
 </ul>
