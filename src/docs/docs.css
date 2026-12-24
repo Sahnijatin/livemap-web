@@ -130,6 +130,7 @@ footer .cols{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:32px;font-
 footer .lede{color:var(--ink3);margin-top:14px;max-width:280px;line-height:1.5}
 footer h4{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px}
 footer .cols a{display:block;color:var(--ink2);margin-top:10px}
+footer .cols .brand{display:flex;margin-top:0;color:var(--ink)}
 footer .cols a:hover{color:var(--ink)}
 footer .legal{margin-top:48px;font-size:13px;color:var(--ink3)}
 
