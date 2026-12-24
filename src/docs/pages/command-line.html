@@ -4,7 +4,7 @@ description: Run LiveMap on your own computer to watch agents edit live, rewind 
 -->
 <span class="eyebrow">On your computer</span>
 <h1>LiveMap on your computer</h1>
-<p class="lead">LiveMap also runs on your own computer, next to your coding agents. It sees every edit the moment it happens, before anything is committed, and lets you rewind, steer or pause the agent. Nothing leaves your computer unless you turn that on.</p>
+<p class="lead">LiveMap also runs on your own computer, next to your coding agents. It sees every edit the moment it happens, before anything is committed, and lets you rewind, steer or pause the agent. Nothing leaves your computer unless you ask for it.</p>
 
 <div class="callout"><span class="t">What "next version" means</span><p>These pages also describe the next version of the <code>livemap</code> package. Anything marked <em>next version</em> is not in the one that <code>npx livemap</code> gives you today.</p></div>
 
@@ -18,7 +18,7 @@ description: Run LiveMap on your own computer to watch agents edit live, rewind 
 <h2>Start it</h2>
 <ol class="steps">
   <li><p>Open a terminal in your project folder and connect your agents:</p><pre><code>npx livemap init</code></pre><p>This adds small hooks to your agents' settings so they report what they do to LiveMap. To pick agents yourself, add <code>--agents claude,codex,cursor</code> with the ones you use.</p></li>
-  <li><p>Start LiveMap:</p><pre><code>npx livemap</code></pre><p>It maps the project and opens it in your browser. Leave it running while you work, and stop it with <kbd>Ctrl</kbd> <kbd>C</kbd>.</p></li>
+  <li><p>Start LiveMap:</p><pre><code>npx livemap</code></pre><p>It maps the project and opens it in your browser. If you once installed LiveMap with <code>npm install -g livemap</code>, <code>npx</code> uses that copy, so update it with <code>npm install -g livemap@latest</code>. Leave it running while you work, and stop it with <kbd>Ctrl</kbd> <kbd>C</kbd>.</p></li>
   <li><p>Start your agent as usual. Its work appears in Activity and on the map as it happens.</p></li>
 </ol>
 
@@ -26,13 +26,14 @@ description: Run LiveMap on your own computer to watch agents edit live, rewind 
 <div class="tbl"><table>
   <thead><tr><th>Agent</th><th>What <code>init</code> changes</th><th>Anything else?</th></tr></thead>
   <tbody>
-    <tr><td>Claude Code</td><td><code>.claude/settings.local.json</code></td><td>No</td></tr>
-    <tr><td>Codex</td><td><code>.codex/hooks.json</code></td><td>Run <code>/hooks</code> in Codex once to turn the hooks on</td></tr>
-    <tr><td>Cursor</td><td><code>.cursor/hooks.json</code></td><td>No</td></tr>
+    <tr><td>Claude Code</td><td><code>.claude/settings.local.json</code><br><code>.mcp.json</code> <em>(next version)</em></td><td>No</td></tr>
+    <tr><td>Codex</td><td><code>.codex/hooks.json</code><br><code>.codex/config.toml</code> <em>(next version)</em></td><td>Run <code>/hooks</code> in Codex once to turn the hooks on</td></tr>
+    <tr><td>Cursor</td><td><code>.cursor/hooks.json</code><br><code>.cursor/mcp.json</code> <em>(next version)</em></td><td>No</td></tr>
     <tr><td>Gemini CLI <em>(next version)</em></td><td><code>.gemini/settings.json</code></td><td>Approve the hooks when Gemini asks</td></tr>
-    <tr><td>GitHub Copilot CLI <em>(next version)</em></td><td>Uses the Claude Code hooks</td><td>No</td></tr>
+    <tr><td>GitHub Copilot CLI <em>(next version)</em></td><td>Uses the Claude Code hooks and <code>.mcp.json</code></td><td>No</td></tr>
   </tbody>
 </table></div>
+<p>The second file for each agent gives it LiveMap's tools, so it can look things up in the map. To leave those out, add <code>--no-mcp</code> <em>(next version)</em>.</p>
 <p>To take the hooks out again, run <code>npx livemap init --remove</code>. It puts back what it changed.</p>
 
 <h2>What you can do here</h2>
@@ -50,7 +51,7 @@ description: Run LiveMap on your own computer to watch agents edit live, rewind 
   <li><strong>Breach Check.</strong> Scan the project for security holes. See <a href="/docs/breach-check#on-your-computer">Breach Check</a>.</li>
   <li><strong>Cost.</strong> Estimated token cost per session, at the AI providers' list prices.</li>
 </ul>
-<p>Some of these are part of Pro. See <a href="/docs/plans">Plans and billing</a>.</p>
+<p>All of these are free, except parts of Breach Check. See <a href="/docs/plans">Plans and billing</a>.</p>
 
 <h2>Share with your team</h2>
 <p>This comes with the next version. Your teammates then see your agents live on app.livemap.in, and you see theirs. It works on every plan.</p>

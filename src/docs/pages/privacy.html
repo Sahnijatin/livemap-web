@@ -18,7 +18,7 @@ description: What LiveMap reads, stores and sends, in the web app and on your co
 
 <h2>Breach Check and AI</h2>
 <ul>
-  <li>To scan, Breach Check downloads the repository's code for the length of the scan. Attacks run against a test copy, never your real app or data.</li>
+  <li>In the web app, Breach Check downloads the repository's code for the length of the scan. Attacks run against a test copy, never your real app or data.</li>
   <li>The AI review sends code to an AI provider: LiveMap's model, or your team's own Anthropic or OpenAI key. Choose <em>Off</em> in the settings and no code is sent to an AI provider.</li>
   <li>Breach Check saves only the lines around each hole it finds, and the fix.</li>
   <li>Keys you save for Breach Check belong to the team. The key of an agent you connected earlier is kept only in your browser.</li>
@@ -34,7 +34,7 @@ description: What LiveMap reads, stores and sends, in the web app and on your co
 <h2>On your computer</h2>
 <ul>
   <li>LiveMap runs only on your computer and listens only to your own machine. It has no telemetry.</li>
-  <li>Nothing leaves your computer unless you turn it on: AI summaries send code to the provider you choose, sharing with your team (next version) sends sessions and file paths, never code, and <code>--pull</code> contacts your git remote.</li>
+  <li>Nothing leaves your computer unless you turn it on: AI summaries send code to the provider you choose, the AI review of a Breach Check scan (next version) sends code to your AI provider or agent, sharing with your team (next version) sends sessions and file paths, never code, and <code>--pull</code> contacts your git remote.</li>
   <li>History is kept in <code>~/.livemap</code>, readable only by you, up to 200 MB per project.</li>
   <li>From <code>.env</code> files LiveMap keeps the key names only, never the values.</li>
 </ul>
