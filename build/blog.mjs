@@ -109,7 +109,7 @@ for (const p of posts) {
   <main id="main" class="doc">
     <p class="crumbs"><a href="/blog">All posts</a></p>
     <h1>${esc(p.title)}</h1>
-    <p class="when">${when(p)}${p.updated ? ` · Updated ${human(p.updated)}` : ''} · ${p.minutes} min read · ${esc(p.author)}</p>
+    <p class="when">${when(p)}${p.updated ? ` · Updated ${human(p.updated)}` : ''} · ${p.minutes} min read · ${p.author === 'LiveMap' ? '' : 'By '}${esc(p.author)}</p>
     <article>
 ${p.body.trim()}
     </article>
