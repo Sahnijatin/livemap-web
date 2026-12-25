@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://livemap.in/sitemap.xml
+Sitemap: https://www.livemap.in/sitemap.xml
