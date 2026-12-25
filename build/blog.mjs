@@ -1,4 +1,4 @@
-// Builds the blog at livemap.in/blog from src/blog into public/blog, and sitemap.xml for the whole site.
+// Builds the blog at livemap.in/blog from src/blog into public/blog, and sitemap.xml and llms.txt for the whole site.
 // Run it after build/docs.mjs: it reads the built docs and uses their stylesheet.
 // Each post in src/blog/posts/<address>.html starts with a comment:
 //   <!--
@@ -100,10 +100,11 @@ for (const p of posts) {
   const org = { '@type': 'Organization', name: 'LiveMap', url: SITE };
   const data = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.description, datePublished: p.date, dateModified: p.updated ?? p.date,
     author: p.author === 'LiveMap' ? org : { '@type': 'Person', name: p.author }, publisher: org, image: `${SITE}/images/og.jpg`, mainEntityOfPage: SITE + url };
+  const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['LiveMap', '/'], ['Blog', '/blog'], [p.title, url]].map(([name, at], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + at })) };
   const others = posts.filter(o => o !== p).slice(0, 3);
   fs.writeFileSync(path.join(out, `${p.slug}.html`), page({
     title: p.title, desc: p.description, url,
-    head: `<meta property="og:type" content="article">\n<meta property="article:published_time" content="${p.date}">\n<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`,
+    head: `<meta property="og:type" content="article">\n<meta property="article:published_time" content="${p.date}">\n${[data, crumbs].map(d => `<script type="application/ld+json">${JSON.stringify(d).replace(/</g, '\\u003c')}</script>`).join('\n')}`,
     main: `<div class="post">
   <main id="main" class="doc">
     <p class="crumbs"><a href="/blog">All posts</a></p>
@@ -125,4 +126,18 @@ const docs = fs.readdirSync(path.join(pub, 'docs')).filter(f => f.endsWith('.htm
 const latest = posts.map(p => p.updated ?? p.date).sort().at(-1);
 const urls = [['/'], ['/demo'], ...docs.map(d => [d]), ...(posts.length ? [['/blog', latest]] : []), ...posts.map(p => [`/blog/${p.slug}`, p.updated ?? p.date])];
 fs.writeFileSync(path.join(pub, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, d]) => `  <url><loc>${SITE}${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
+// llms.txt: a short guide to the site for AI tools (llmstxt.org). It lists the same pages as the sitemap.
+const meta = file => Object.fromEntries((/^<!--([\s\S]*?)-->/.exec(fs.readFileSync(file, 'utf8'))?.[1] ?? '').split('\n').map(l => /^\s*(\w+):\s*(.+?)\s*$/.exec(l)).filter(Boolean).map(m => [m[1], m[2]]));
+const line = (title, url, desc) => `- [${title}](${SITE}${url}): ${desc}`;
+const docLines = docs.map(d => { const m = meta(path.join(root, 'src/docs/pages', `${d === '/docs' ? 'index' : d.slice(6)}.html`)); return line(m.title, d, m.description); });
+fs.writeFileSync(path.join(pub, 'llms.txt'), `${fs.readFileSync(path.join(root, 'src/llms.txt'), 'utf8').trim()}
+
+## Docs
+
+${docLines.join('\n')}
+${posts.length ? `
+## Guides
+
+${posts.map(p => line(p.title, `/blog/${p.slug}`, p.description)).join('\n')}
+` : ''}`);
 console.log(`blog: ${posts.length} posts, sitemap: ${urls.length} pages`);
