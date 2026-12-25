@@ -1,0 +1,202 @@
+<!--
+title: Security Headers Check: Free Website Security Checker
+description: Free security headers check for any website. See what yours is missing in seconds, in plain words, with a fix to paste into your AI. No sign-up.
+name: Security headers check
+updated: 2026-12-25
+-->
+<main id="main" class="doc tool">
+  <h1>Security headers check</h1>
+  <p class="lead">Type your website address. You’ll see which protections it’s missing, in plain words, and get a fix to paste into your AI.</p>
+
+  <form id="check" class="ask" novalidate>
+    <label class="hide" for="address">Your website address</label>
+    <input id="address" type="text" inputmode="url" autocomplete="url" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="example.com" maxlength="2000">
+    <button class="btn solid" type="submit">Check my website</button>
+  </form>
+  <p class="fine">Free, no sign-up. We read your front page the way any visitor’s browser does, and we don’t save the address. <a href="/docs/privacy#website-check">What we keep</a></p>
+  <noscript><p class="fine">The check needs JavaScript. The guide below works without it.</p></noscript>
+
+  <div id="message" class="message" role="status" hidden></div>
+  <section id="result" class="result" aria-labelledby="score" tabindex="-1" hidden>
+    <h2 id="score"></h2>
+    <p class="for" id="for"></p>
+    <ul id="checks" class="checks"></ul>
+    <div class="paste" id="paste">
+      <div><h3>Fix it with your AI</h3><p>Copy this into Claude Code, Cursor or whichever AI builds your site. It lists only what your site needs.</p></div>
+      <button class="btn solid" type="button" id="copy">Copy the fix</button>
+      <details><summary>See what it says</summary><pre id="prompt" tabindex="0"></pre></details>
+    </div>
+    <p class="limit"><strong>A good result here doesn’t mean your app is safe.</strong> This looks only at what your front page sends to every visitor. It can’t see your code, your database or the pages behind your sign-in.</p>
+  </section>
+
+  <section class="try">
+    <h2>This checks the outside. Check your code too.</h2>
+    <p>Holes in the code don’t show from here, such as a database table anyone can read, or a page that never asks who you are. LiveMap’s Breach Check reads your code on GitHub, looks for holes like these and helps you fix them.</p>
+    <a class="btn solid" id="signup" href="https://app.livemap.in">Sign up free with GitHub</a>
+    <p class="fine">LiveMap shows what your AI coding agents are changing in your code, live, and checks it for security holes before you launch. <a href="/docs/breach-check">How Breach Check works</a></p>
+  </section>
+
+  <article>
+    <h2 id="what-are-security-headers">What are security headers?</h2>
+    <p>Security headers are short instructions your website sends along with every page. Visitors never see them, but their browser follows them: always use the encrypted connection, don’t let other sites show this page in a frame, run only these scripts.</p>
+    <p>They are a second lock. If a mistake in your code lets something bad through, the right header can stop it from doing damage. An app works fine without them, so they’re easy to forget.</p>
+
+    <h2 id="what-we-check">What this check looks at</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Check</th><th>What it protects against</th><th>A good value</th></tr></thead>
+      <tbody>
+        <tr><td><strong>HTTPS</strong></td><td>Someone on the same network reading or changing what visitors see and type</td><td>On, and http:// sends people to https://</td></tr>
+        <tr><td><strong>Strict-Transport-Security</strong></td><td>A visitor being pushed back to the open http:// version</td><td><code>max-age=31536000</code></td></tr>
+        <tr><td><strong>Content-Security-Policy</strong></td><td>Scripts an attacker sneaks into your page</td><td>Depends on your site. <a href="#content-security-policy">Start here</a></td></tr>
+        <tr><td><strong>X-Frame-Options</strong></td><td>Your page being hidden inside another site to steal clicks</td><td><code>SAMEORIGIN</code></td></tr>
+        <tr><td><strong>X-Content-Type-Options</strong></td><td>An uploaded file being run as a script</td><td><code>nosniff</code></td></tr>
+        <tr><td><strong>Referrer-Policy</strong></td><td>Private page addresses being passed to other sites</td><td><code>strict-origin-when-cross-origin</code></td></tr>
+        <tr><td><strong>Permissions-Policy</strong></td><td>Pages using the camera, microphone or location when they don’t need them</td><td><code>camera=(), microphone=(), geolocation=()</code></td></tr>
+        <tr><td><strong>Cookies</strong></td><td>A sign-in cookie being stolen</td><td><code>Secure; HttpOnly; SameSite=Lax</code></td></tr>
+      </tbody>
+    </table></div>
+    <p>It also looks for scripts, styles and frames loaded over http://, and for software version numbers your site gives away.</p>
+
+    <h2 id="how-to-add">How to add security headers</h2>
+    <p>Pick where your site runs, add the settings, publish, then check again. These are safe for most sites. If you want other websites to embed yours, leave out <code>X-Frame-Options</code>. If your site uses the camera, microphone or location, take that one out of <code>Permissions-Policy</code>.</p>
+    <h3>Vercel</h3>
+    <p>In <code>vercel.json</code>, at the top of your project. If the file already has <code>headers</code>, add to it instead of replacing it.</p>
+    <pre><code>{
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Strict-Transport-Security", "value": "max-age=31536000" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+      ]
+    }
+  ]
+}</code></pre>
+    <h3>Netlify and Cloudflare Pages</h3>
+    <p>In a file named <code>_headers</code>, in the folder that gets published.</p>
+    <pre><code>/*
+  Strict-Transport-Security: max-age=31536000
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()</code></pre>
+    <h3>nginx</h3>
+    <p>In the <code>server</code> block. A <code>location</code> block with its own <code>add_header</code> lines ignores these, so repeat them there.</p>
+    <pre><code>add_header Strict-Transport-Security "max-age=31536000" always;
+add_header X-Frame-Options "SAMEORIGIN" always;
+add_header X-Content-Type-Options "nosniff" always;
+add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;</code></pre>
+    <div class="callout warn"><span class="t">Before you add Strict-Transport-Security</span><p>Make sure HTTPS works on your site first. Browsers remember this setting for as long as it says, so you can’t quickly go back to http://.</p></div>
+
+    <h2 id="content-security-policy">Add a Content-Security-Policy without breaking your site</h2>
+    <p>This is the strongest header and the easiest to get wrong. It lists where scripts, styles and images may come from, and blocks the rest, including things you forgot you use, such as analytics or payments. So test it first:</p>
+    <ol class="steps">
+      <li><p>Send it as <code>Content-Security-Policy-Report-Only</code>. Browsers then report problems and block nothing.</p><pre><code>Content-Security-Policy-Report-Only: default-src 'self'; object-src 'none'; base-uri 'self'</code></pre></li>
+      <li><p>Open your main pages, sign in, and try a payment. Look in the browser’s console for lines that mention the policy, and add each service you use.</p></li>
+      <li><p>When the console is quiet, rename the header to <code>Content-Security-Policy</code>.</p></li>
+    </ol>
+    <p>Try not to fix a problem by adding <code>'unsafe-inline'</code> to the scripts. It lets sneaked-in scripts run again, which is what the policy is there to stop.</p>
+
+    <h2 id="limits">What this check can’t tell you</h2>
+    <p>It reads one page, once, without signing in. A site can pass everything here and still let one customer read another customer’s orders. For that, someone or something has to look at the code. Before you launch, also check:</p>
+    <ul>
+      <li>that every database table has rules about who can read and change it</li>
+      <li>that every page and address in your app that returns private data checks who is asking</li>
+      <li>that no secret keys are in the code your website sends to browsers</li>
+    </ul>
+
+    <h2 id="questions">Common questions</h2>
+    <h3>Do security headers help me rank on Google?</h3>
+    <p>HTTPS is a small ranking signal. We know of no sign that the other headers are. Add them to protect your visitors.</p>
+    <h3>Which one should I fix first?</h3>
+    <p>HTTPS, then Strict-Transport-Security, X-Content-Type-Options and X-Frame-Options. Those take minutes and rarely break anything. Leave Content-Security-Policy for when you have time to test.</p>
+    <h3>Can I check a website that isn’t mine?</h3>
+    <p>Yes. The check only loads the front page, like any visitor. It doesn’t attack the site or look for hidden pages.</p>
+    <h3>Why couldn’t you check my site?</h3>
+    <p>Some sites turn away automatic visitors, or show them a “prove you’re human” page. We don’t try to get around that. You can still see your headers in your browser: open the developer tools, choose Network, reload, and click the first line.</p>
+    <h3>My app builder doesn’t let me set headers. What can I do?</h3>
+    <p>You can put a Content-Security-Policy in a <code>&lt;meta&gt;</code> tag in your page, though it can’t stop framing that way. The others have to come from the server, so you’d need to host the site somewhere you can set them, or put a service such as Cloudflare in front of it.</p>
+    <p class="fine">Updated <time datetime="%UPDATED%">%UPDATED_HUMAN%</time>. To read more: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers">MDN’s list of headers</a> and the <a href="https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html">OWASP headers cheat sheet</a>.</p>
+  </article>
+</main>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('check'), box = $('address'), button = form.querySelector('button'), message = $('message'), result = $('result');
+  var WORD = { pass: 'Good', warn: 'Could be better', fail: 'Fix this' };
+  // What to tell an AI, per check.
+  var FIX = {
+    https: 'Serve the site over HTTPS and redirect every http:// address to https:// permanently.',
+    hsts: 'Send "Strict-Transport-Security: max-age=31536000". First confirm that HTTPS works. Do not add includeSubDomains or preload without asking me.',
+    csp: 'Add a Content-Security-Policy. List every outside service the site loads (scripts, styles, fonts, images, frames, API calls) and write a policy that allows only those. Do not allow \'unsafe-inline\' for scripts. Send it as Content-Security-Policy-Report-Only first and tell me how to test it before we turn it on.',
+    frame: 'Stop other websites from showing this site in a frame: send "X-Frame-Options: SAMEORIGIN" and, if there is a Content-Security-Policy, add "frame-ancestors \'self\'" to it. If this site is meant to be embedded, ask me which websites may do it.',
+    nosniff: 'Send "X-Content-Type-Options: nosniff".',
+    referrer: 'Send "Referrer-Policy: strict-origin-when-cross-origin".',
+    permissions: 'Send "Permissions-Policy: camera=(), microphone=(), geolocation=()", leaving out any feature this site really uses.',
+    cookies: 'Set Secure and SameSite=Lax on every cookie, and HttpOnly on every cookie that page scripts do not need to read, above all the sign-in cookie.',
+    mixed: 'Change every script, style and frame loaded from http:// to https://.',
+    version: 'Stop sending software version numbers in the response headers (such as Server and X-Powered-By), and check that this software is up to date.'
+  };
+  var HOST = { vercel: ' It looks like it runs on Vercel, so use vercel.json or the framework\'s own headers setting.', netlify: ' It looks like it runs on Netlify, so use the _headers file or netlify.toml.' };
+  var REASON = /^(empty|invalid|port|private)$/;
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  // Counts that a check ran and whether it worked. Never the address.
+  function count(name, data) { if (window.va) window.va('event', data ? { name: name, data: data } : { name: name }); }
+  function say(text, bad) { message.textContent = text; message.className = 'message' + (bad ? ' bad' : ''); message.hidden = !text; }
+
+  function prompt(r) {
+    var todo = r.checks.filter(function (c) { return c.status !== 'pass'; });
+    return 'A security headers check of my website ' + r.host + ' found ' + todo.length + (todo.length === 1 ? ' thing' : ' things') + ' to improve. Fix ' + (todo.length === 1 ? 'it' : 'them') + ' in this project.' + (HOST[r.hostedOn] || ' First work out where this site is hosted and where its response headers are set.') + '\n\n'
+      + todo.map(function (c, i) { return (i + 1) + '. ' + c.name + ': ' + FIX[c.id]; }).join('\n')
+      + '\n\nKeep the headers that are already there. Make sure sign-in, payments, embeds and analytics still work. Show me the changes before you publish them.';
+  }
+
+  function show(r) {
+    var total = r.checks.length, order = { fail: 0, warn: 1, pass: 2 };
+    $('score').textContent = r.pass === total ? 'All ' + total + ' checks passed' : r.pass + ' of ' + total + ' checks passed';
+    $('for').textContent = r.host + (r.fail ? ' has ' + r.fail + (r.fail === 1 ? ' thing' : ' things') + ' to fix' + (r.warn ? ' and ' + r.warn + ' that could be better.' : '.') : r.warn ? ' has nothing urgent to fix. ' + r.warn + ' could be better.' : ' sends everything we look for.');
+    var list = $('checks'); list.textContent = '';
+    r.checks.slice().sort(function (a, b) { return order[a.status] - order[b.status]; }).forEach(function (c) {
+      var li = el('li', c.status), head = el('div', 'name');
+      head.appendChild(el('h3', '', c.name)); head.appendChild(el('span', 'mark-word', WORD[c.status]));
+      li.appendChild(head); li.appendChild(el('p', '', c.says));
+      if (c.seen) li.appendChild(el('code', 'seen', c.seen));
+      list.appendChild(li);
+    });
+    var fixes = r.pass !== total;
+    $('paste').hidden = !fixes; if (fixes) $('prompt').textContent = prompt(r);
+    result.hidden = false; say('');
+    result.focus({ preventScroll: true });
+    result.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (button.disabled) return;
+    result.hidden = true; box.removeAttribute('aria-invalid');
+    button.disabled = true; button.textContent = 'Checking…'; say('Loading your front page. This takes a few seconds.');
+    fetch('/api/site-check', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ url: box.value }) })
+      .then(function (res) { return res.json().then(function (r) { return { ok: res.ok, r: r }; }); })
+      .then(function (a) {
+        if (a.ok) { show(a.r); count('Website check', { result: 'shown' }); return; }
+        say(a.r.error || 'Something went wrong. Try again in a minute.', true); count('Website check', { result: 'not shown' });
+        if (REASON.test(a.r.code)) { box.setAttribute('aria-invalid', 'true'); box.focus(); }
+      })
+      .catch(function () { say('We couldn’t reach our checker. Check your connection and try again.', true); })
+      .then(function () { button.disabled = false; button.textContent = 'Check my website'; });
+  });
+
+  $('copy').addEventListener('click', function () {
+    var b = this;
+    (navigator.clipboard ? navigator.clipboard.writeText($('prompt').textContent) : Promise.reject()).then(function () {
+      b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy the fix'; }, 1800); count('Website check: copy fix');
+    }, function () { b.parentNode.querySelector('details').open = true; b.textContent = 'Select and copy below'; });
+  });
+  $('signup').addEventListener('click', function () { count('Website check: sign up'); });
+})();
+</script>
