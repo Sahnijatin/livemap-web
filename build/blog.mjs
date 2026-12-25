@@ -60,6 +60,7 @@ for (const file of fs.existsSync(postsDir) ? fs.readdirSync(postsDir).filter(f =
     return `<h2${attrs}>${inner}</h2>`;
   });
   for (const m of body.matchAll(/src="\/assets\/([^"]+)"/g)) if (!fs.existsSync(path.join(root, 'src/assets', m[1]))) problems.push(`${file} uses /assets/${m[1]}, which is not in src/assets`);
+  for (const m of body.matchAll(/href="\/assets\/([^"]+)"/g)) if (!fs.existsSync(path.join(root, 'src/assets', m[1]))) problems.push(`${file} links to /assets/${m[1]}, which is not in src/assets`);
   for (const m of body.matchAll(/<img\b[^>]*>/g)) if (!/\salt="/.test(m[0])) problems.push(`${file} has a picture with no alt text`);
   posts.push({ slug, ...meta, author: meta.author ?? 'LiveMap', body, toc, minutes: Math.max(1, Math.round(text(body).split(' ').length / 220)) });
 }

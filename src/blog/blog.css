@@ -21,3 +21,6 @@
 .more a{display:block;padding:14px 0;border-bottom:1px solid var(--line);font-weight:500}.more a:hover{color:var(--link)}
 @media (max-width:1000px){.post{grid-template-columns:minmax(0,720px);gap:0}}
 @media (max-width:860px){.blog{padding:40px 20px 64px}.post{padding:0 20px}.post .doc{padding-top:30px}.posts a{grid-template-columns:minmax(0,1fr);gap:6px}}
+
+/* A numbered list that carries on after a code block or a sub-heading */
+.post ol.steps[start]{counter-reset:s var(--from)}
