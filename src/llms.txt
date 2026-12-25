@@ -1,0 +1,13 @@
+# LiveMap
+
+> LiveMap shows what AI coding agents are changing in a software project, live, and warns people when two agents or teammates change the same code. It is made for founders and small teams who build with tools such as Claude Code, Codex, Cursor, Gemini CLI and GitHub Copilot.
+
+- The web app is at https://app.livemap.in. People sign in with GitHub. Nothing needs to be installed.
+- LiveMap can also run on your own computer. That core is open source under the MIT license: https://github.com/Sahnijatin/livemap
+- Breach Check scans a repository for security holes common in AI-written apps, such as open database tables, routes anyone can call and leaked secrets, and tests them on a safe copy.
+- It is free to start. Current prices are on the plans page below.
+
+## Start here
+
+- [Home page](https://www.livemap.in/): what LiveMap does, prices and common questions
+- [Live demo](https://www.livemap.in/demo): a replay of a real agent session
