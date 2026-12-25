@@ -5,6 +5,9 @@
   "outputDirectory": "public",
   "cleanUrls": true,
   "trailingSlash": false,
+  "functions": {
+    "api/site-check.mjs": { "maxDuration": 15 }
+  },
   "rewrites": [
     {
       "source": "/missing/:place([a-z0-9-]+)",
