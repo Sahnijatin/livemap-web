@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signed up</title>
+<meta name="robots" content="noindex">
+</head>
+<body>
+<!-- The web app opens this page in a hidden frame once, right after someone makes an account, so the sign-up is counted
+     next to the visit that led to it. Google's script runs here and never in the web app, where people's repositories are.
+     Nothing about the person is passed in. If they said no to cookies, nothing is sent. -->
+<script>if(window.self!==window.top)window.gtag('event','sign_up',{method:'GitHub'});</script>
+</body>
+</html>

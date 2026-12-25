@@ -13,4 +13,6 @@ To preview the docs, run `node build/docs.mjs public` and open `public/docs/inde
 
 The blog at livemap.in/blog is in `src/blog/`: one file per post in `posts/`, named after its address. `node build/blog.mjs public` builds it after the docs, and writes `sitemap.xml` for the whole site. A post starts with a comment holding its `title`, `description`, `date` (YYYY-MM-DD) and, if you like, `updated`, `author` and `draft: true`. Drafts are left out. While there are no posts the blog page is kept out of search engines and the sitemap.
 
-`build/google-tag.mjs` adds the Google tag (Tag Manager container GTM-5LN5WVMG, which loads Google Analytics) to every built page. Tags are changed in Tag Manager, not here. When what it collects changes, update `src/docs/pages/privacy.html`.
+`build/google-tag.mjs` puts `src/consent.js` in every built page. It loads the Google tag (Tag Manager container GTM-5LN5WVMG, which loads Google Analytics). In Europe and the UK it asks first, with the cookie banner. Tags are changed in Tag Manager, not here. When what it collects changes, update `src/docs/pages/privacy.html`.
+
+`src/signed-up.html` counts sign-ups (the `sign_up` event). The web app (livemap-cloud, `web/src/signUp.ts`) opens it in a hidden frame once per new account, so Google's code never runs in the web app.

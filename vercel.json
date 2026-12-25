@@ -13,6 +13,15 @@
   ],
   "headers": [
     {
+      "source": "/signed-up",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors https://app.livemap.in"
+        }
+      ]
+    },
+    {
       "source": "/assets/(.*)",
       "headers": [
         {
