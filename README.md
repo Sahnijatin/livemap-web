@@ -10,3 +10,5 @@ On Vercel, `build/vercel-build.sh` builds LiveMap from source, embeds the demo s
 To preview the docs, run `node build/docs.mjs public` and open `public/docs/index.html` through any static server. The script stops with an error on a broken docs link, an em dash, or a page missing from the sidebar.
 
 `src/missing.html` is the offer page printed on posters and used in ads. `livemap.in/missing/<place>` shows the same page for any place name, so page views can be counted per poster, space or ad. Printed codes point there: do not remove the page or the rewrite in `vercel.json`.
+
+The blog at livemap.in/blog is in `src/blog/`: one file per post in `posts/`, named after its address. `node build/blog.mjs public` builds it after the docs, and writes `sitemap.xml` for the whole site. A post starts with a comment holding its `title`, `description`, `date` (YYYY-MM-DD) and, if you like, `updated`, `author` and `draft: true`. Drafts are left out. While there are no posts the blog page is kept out of search engines and the sitemap.
