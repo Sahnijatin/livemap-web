@@ -232,8 +232,8 @@ footer .legal{margin-top:48px;font-size:13px;color:var(--ink3)}
 <main id="main">
 <section class="hero wrap">
   <a class="pill" href="https://app.livemap.in"><i>Free</i>No card, nothing to install</a>
-  <h1>Mission control for your AI coding agents.</h1>
-  <p class="lead">LiveMap checks that your AI did what it said it did, and warns you when two AIs change the same code. Sign up, pick a GitHub repository, and see it in your browser.</p>
+  <h1>See and check what your AI coding agents build.</h1>
+  <p class="lead">LiveMap shows what your AI coding agents are changing in your code, live, and checks it for security holes before you launch. Sign up, pick a GitHub repository, and see it in your browser.</p>
   <div class="ctas">
     <a class="btn solid lg" href="https://app.livemap.in">Sign up free with GitHub &rarr;</a>
     <a class="btn line lg" href="https://app.livemap.in/?demo"><span class="dot" aria-hidden="true"></span>Look around first</a>
@@ -260,7 +260,7 @@ footer .legal{margin-top:48px;font-size:13px;color:var(--ink3)}
   <div class="why">
     <div><div class="n">01</div><h3>Agents work out of sight.</h3><p>Several sessions, several repos, a terminal each. <b>LiveMap puts every session on one screen</b>: who started it, which agent, and which files and functions it is touching.</p></div>
     <div><div class="n">02</div><h3>Parallel agents collide.</h3><p>Two agents edit the same function and nobody notices until the merge. <b>LiveMap flags the overlap as it happens</b> and suggests a merge order.</p></div>
-    <div><div class="n">03</div><h3>Fast code ships holes.</h3><p>Generated code can pass review and still leak data. <b>Breach Check attacks your own app</b> the way an attacker would and shows you the fix.</p></div>
+    <div><div class="n">03</div><h3>Fast code ships holes.</h3><p>Generated code can pass review and still leak data. <b>Breach Check tests a safe copy of your app</b> the way an attacker would, then writes the fix for you to review.</p></div>
   </div>
 </section>
 
@@ -294,16 +294,16 @@ footer .legal{margin-top:48px;font-size:13px;color:var(--ink3)}
     <div class="shot"><img src="/assets/img/crop_live.jpg" width="1400" height="620" loading="lazy" alt="Agents working, teammates online and overlaps in one view"></div>
   </div>
   <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
-    <div><h3>Catch what generated code gets wrong.</h3><p>Breach Check attacks your own app, on your machine or a staging server, then hands each finding to the agent you pick and checks the fix.</p>
-      <ul><li>Data leaks between users, open admin routes and exposed tables</li><li>A curl command that proves each finding</li><li>Gate pull requests on critical findings</li></ul>
+    <div><h3>Catch what AI-generated code gets wrong.</h3><p>Breach Check scans your GitHub repository, tests what it finds on a safe copy, and writes a fix you can open as a pull request.</p>
+      <ul><li>Open database tables, routes anyone can call and leaked secrets</li><li>Each finding marked confirmed or suspected</li><li>A check on every pull request</li></ul>
       <a class="go" href="#breach">How Breach Check works &rarr;</a></div>
-    <div class="term" aria-label="Example Breach Check output"><div><span class="p">$</span> livemap breach</div><div class="m">Replaying your requests as user b and a logged-out visitor</div><div><span class="hi">HIGH</span>&nbsp; GET /orders/:id returns user a's order to user b</div><div><span class="y">MED</span>&nbsp;&nbsp; PATCH /profile accepts role from the client</div><div><span class="ok">&#10003;</span> Fix handed to your agent, route attacked again: fixed</div></div>
+    <div class="term" aria-label="Example Breach Check output"><div>Breach Check &middot; acme/shop</div><div class="m">Testing a safe copy as user a, user b and a logged-out visitor</div><div><span class="hi">HIGH</span>&nbsp; GET /orders/:id returns user a's order to user b</div><div><span class="y">MED</span>&nbsp;&nbsp; PATCH /profile accepts role from the client</div><div><span class="ok">&#10003;</span> Fix written and tested, ready to open as a pull request</div></div>
   </div>
 
   <div class="uc">
     <div class="u rv"><div class="art a1"><div class="chip"><b>Same code</b> &middot; You and Priya both changed <span class="m">totalFor</span></div></div><div class="t"><div class="who">Parallel feature work</div><h3>Many people, many agents, one repo.</h3><p>Lanes by branch show what each agent is changing, and overlaps show up before the merge, not after.</p></div></div>
-    <div class="u rv"><div class="art a2"><div class="chip"><span class="r">HIGH</span>User b can read user a's orders <span class="m">GET /orders/:id</span></div></div><div class="t"><div class="who">Ship safely</div><h3>Find the holes before attackers do.</h3><p>Breach Check replays your own requests as another user and a logged-out visitor, then hands the fix to your agent.</p></div></div>
-    <div class="u rv"><div class="art a3"><div class="chip"><b>acme/payments-api</b> &middot; Files, schema, API and stack</div></div><div class="t"><div class="who">Understand a codebase</div><h3>A map of any repo, in the browser.</h3><p>Connect GitHub and see the files, schema, API routes and stack of a repository, with nothing to install.</p></div></div>
+    <div class="u rv"><div class="art a2"><div class="chip"><span class="r">HIGH</span>User b can read user a's orders <span class="m">GET /orders/:id</span></div></div><div class="t"><div class="who">Ship safely</div><h3>Find the holes before attackers do.</h3><p>Breach Check tries your database rules and API as another user and a logged-out visitor, on a safe copy, then writes the fix.</p></div></div>
+    <div class="u rv"><div class="art a3"><div class="chip"><b>acme/payments-api</b> &middot; Files, schema, API and stack</div></div><div class="t"><div class="who">Understand a codebase</div><h3>A code map of any repo, in the browser.</h3><p>Connect GitHub and see the files, schema, API routes and stack of a repository, with nothing to install.</p></div></div>
     <div class="u rv"><div class="art a4"><div class="chip"><b>Change story</b> &middot; Added partial refunds with an audit trail</div></div><div class="t"><div class="who">Code review</div><h3>Review the story, not just the diff.</h3><p>Each pull request can get a plain-English change story that stays up to date on every push.</p></div></div>
     <div class="u rv"><div class="art a5"><div class="chip"><b>Shared context</b> &middot; Agents start with the project already mapped</div></div><div class="t"><div class="who">Lower agent spend</div><h3>Fewer tokens spent re-reading code.</h3><p>Agents share one map of the project, so each session starts knowing the codebase instead of rediscovering it.</p></div></div>
     <div class="u rv"><div class="art a6"><div class="chip"><b>Cloud agents</b> &middot; Claude Code on the web, Copilot, Codex, Jules</div></div><div class="t"><div class="who">Cloud agents</div><h3>Agents that run in the cloud, too.</h3><p>Branches and pull requests from cloud agents show up as lanes on their own. Nothing to set up.</p></div></div>
@@ -312,12 +312,12 @@ footer .legal{margin-top:48px;font-size:13px;color:var(--ink3)}
 
 <section class="sec wrap" id="product">
   <div class="center rv"><span class="eyebrow">How it works</span><h2>Everything your agents do, in one live view.</h2></div>
-  <div class="ch rv" id="features"><div class="txt"><div class="k">Code</div><h3>Map your GitHub repos. Keep no copy of the code.</h3><p>Open the map, schema, API and stack of your team's repositories in the browser. Choose per repository how much LiveMap reads, and it keeps no copy of your source code.</p></div>
+  <div class="ch rv" id="features"><div class="txt"><div class="k">Code</div><h3>A code map of your GitHub repository.</h3><p>Open the map, schema, API and stack of your team's repositories in the browser. Choose per repository how much LiveMap reads, and it keeps no copy of your source code.</p></div>
     <div class="vis"><div class="shot"><img src="/assets/img/crop_code.jpg" width="1400" height="730" loading="lazy" alt="The Code tab listing repositories and how much LiveMap reads from each"></div></div></div>
   <div class="ch flip rv"><div class="txt"><div class="k">On your machine</div><h3>Follow the build, then rewind it.</h3><p>Run LiveMap next to your agent and watch every file, function, route and table it touches, with the prompt behind each change. Drag the timeline back to see the project as it was at any moment.</p></div>
     <div class="vis"><div class="shot"><img src="/images/hero.png" width="1734" height="816" loading="lazy" alt="The LiveMap map following an agent as it writes a page, with a plain-English summary of the file"></div></div></div>
-  <div class="ch rv" id="breach"><div class="txt"><div class="k">Breach Check</div><h3>Attack your app before anyone else does.</h3><p>Record yourself using your app, and LiveMap replays it as another user to find leaked data, open admin routes and exposed tables. Every finding comes with proof and a fix.</p></div>
-    <div class="vis"><div class="term" aria-label="Example Breach Check output"><div><span class="p">$</span> livemap breach</div><div class="m">Replaying your requests as user b and a logged-out visitor</div><div><span class="hi">HIGH</span>&nbsp; GET /orders/:id returns user a's order to user b</div><div><span class="y">MED</span>&nbsp;&nbsp; PATCH /profile accepts role from the client</div><div><span class="ok">&#10003;</span> Fix handed to your agent, route attacked again: fixed</div></div></div></div>
+  <div class="ch rv" id="breach"><div class="txt"><div class="k">Breach Check</div><h3>Find security holes in AI&#8209;generated code.</h3><p>Breach Check scans your repository for open database tables, missing row level security, routes anyone can call and leaked secrets. It tests them on a safe copy of your app, never the real one, and writes the fix. <a href="/docs/breach-check" style="color:var(--ink);text-decoration:underline">See what it checks</a>.</p></div>
+    <div class="vis"><div class="term" aria-label="Example Breach Check output"><div>Breach Check &middot; acme/shop</div><div class="m">Testing a safe copy as user a, user b and a logged-out visitor</div><div><span class="hi">HIGH</span>&nbsp; GET /orders/:id returns user a's order to user b</div><div><span class="y">MED</span>&nbsp;&nbsp; PATCH /profile accepts role from the client</div><div><span class="ok">&#10003;</span> Fix written and tested, ready to open as a pull request</div></div></div></div>
 </section>
 
 <section class="sec wrap" id="how">
@@ -357,6 +357,9 @@ footer .legal{margin-top:48px;font-size:13px;color:var(--ink3)}
 <section class="sec wrap" id="faq">
   <div class="center rv"><span class="eyebrow">FAQ</span><h2>Questions, answered.</h2></div>
   <div class="faq rv">
+    <details><summary>What is LiveMap?</summary><div class="a">LiveMap shows what your AI coding agents are changing in your code, live, and checks it for security holes before you launch. It is for founders and small teams who build with tools like Claude Code, Codex and Cursor and keep their code on GitHub.</div></details>
+    <details><summary>Is AI-generated code safe to launch?</summary><div class="a">Not until someone has checked it. AI-written apps can look finished and still let one user read another user's data. Before launch, check who can read each database table, which routes work without signing in, and whether any secret is in the code. <a href="/docs/breach-check">Breach Check</a> looks for all three. It is not a certified security audit. If you build in Google AI Studio, see our <a href="/blog/google-ai-studio-app-builder">guide to a safe launch</a>.</div></details>
+    <details><summary>How do I stop two AI agents changing the same code?</summary><div class="a">Give each agent its own branch and its own part of the code, and watch for overlaps while they work. LiveMap puts every branch on one screen, warns you when two of them change the same function or file, and suggests which to merge first. See the <a href="/docs/dashboard">team dashboard</a>.</div></details>
     <details><summary>Do I need to install anything?</summary><div class="a">No. Open <a href="https://app.livemap.in">app.livemap.in</a> and sign in with GitHub to see your team's agents in the browser. To follow an agent on your own machine, run <code>npx livemap init</code> and then <code>npx livemap</code> in your project.</div></details>
     <details><summary>Which coding agents does it work with?</summary><div class="a">LiveMap sets up hooks for Claude Code, Codex, Cursor, Gemini CLI and Copilot CLI. Branches and pull requests from cloud agents such as Claude Code on the web, Copilot, Codex and Jules show up as lanes in the web app. Any other tool still shows up through the file changes it makes.</div></details>
     <details><summary>Does my code leave my machine?</summary><div class="a">Not on its own. Locally, LiveMap runs on your computer and keeps its history in <code>~/.livemap</code>. Code goes to an AI provider only if you turn on AI summaries, and only to the provider you choose. The web app shows names, files and links between them, and keeps no copy of your source code. Breach Check saves only the lines around each hole it finds, and the fix.</div></details>
