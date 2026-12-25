@@ -20,7 +20,7 @@ const src = path.join(root, 'src/blog');
 const pub = path.resolve(root, process.argv[2] ?? 'public');
 const postsDir = path.resolve(root, process.argv[3] ?? 'src/blog/posts');
 const out = path.join(pub, 'blog');
-const SITE = 'https://livemap.in';
+const SITE = 'https://www.livemap.in';
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const text = html => html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim();
