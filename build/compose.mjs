@@ -1,4 +1,4 @@
-// Builds demo/replay.html from a LiveMap build: the export page, the grammars it needs, the demo payload,
+// Builds replay/session.html from a LiveMap build: the export page, the grammars it needs, the sample session,
 // a slower playback speed and the autoplay hook.
 import fs from 'node:fs';
 import path from 'node:path';

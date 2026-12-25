@@ -1,0 +1,95 @@
+<!--
+title: Google AI Studio app builder: free guide and safe launch
+description: How to build an app with Google AI Studio for free, publish it without a card, the real limits, and 7 checks to run before you share the link.
+date: 2026-12-25
+author: Jatin Sahni
+-->
+<p class="lead">Google AI Studio can turn a plain description into a working web or Android app, and you can publish web apps free without adding a card. This guide covers the steps, the limits and the seven things to check before real people use it.</p>
+
+<h2>Is the Google AI Studio app builder free?</h2>
+<p>Yes, for building and for small web apps, within limits.</p>
+<div class="tbl"><table>
+<thead><tr><th>What</th><th>Free limit</th></tr></thead>
+<tbody>
+<tr><td>Building in Build mode</td><td>Free, with usage limits. <a href="https://aistudio.google.com/rate-limit">Your own limits are shown in AI Studio</a></td></tr>
+<tr><td>Publishing web apps</td><td>Up to 10 live apps on the Starter Tier, <a href="https://developers.googleblog.com/publish-more-apps-google-ai-studio/">raised from 2 in December 2026</a>, no card needed</td></tr>
+<tr><td>Firestore database, shared by all your apps</td><td>1 GiB stored, 50,000 reads and 40,000 writes a day</td></tr>
+<tr><td>Android apps</td><td>Not part of the Starter Tier</td></tr>
+</tbody></table></div>
+<p>The database limits come from <a href="https://cloud.google.com/blog/topics/developers-practitioners/the-starter-tier-for-google-ai-studio-explained">Google's Starter Tier post</a>. If your apps use up a daily database limit, all of them stop reading and writing until it resets, around midnight in California. That is early afternoon in India. Work accounts, and accounts that have paid for Google Cloud before, <a href="https://ai.google.dev/gemini-api/docs/aistudio-deploying">may not be eligible</a>.</p>
+<p>If you see "2 free apps" on another page, it was probably written before the change. Trust what the Publish screen shows you.</p>
+
+<h2>AI se app kaise banaye? Step by step</h2>
+<p>Aapko coding aana zaroori nahi hai. App ka idea simple words mein likhiye, AI uska pehla version banata hai, phir aap test karke sudhaar karwate ho. The steps:</p>
+<ol class="steps">
+<li><p><strong>Open <a href="https://aistudio.google.com">Google AI Studio</a></strong> and sign in with a personal Google account. You must be 18 or older.</p></li>
+<li><p><strong>Choose Build.</strong> Pick a web app, which is the default, or an Android app.</p></li>
+<li><p><strong>Describe one job, not a whole company.</strong> Say who uses it, what they do, and what it must not do.</p></li>
+</ol>
+<pre><code>Build a web app for a small tuition centre in India.
+A teacher signs in and marks which students came today.
+Each teacher sees only their own students.
+Keep it simple and easy to use on a phone.
+Do not collect phone numbers or addresses.
+Use made-up students for testing.</code></pre>
+<ol class="steps" start="4" style="--from:3">
+<li><p><strong>Try it in the preview</strong> and ask for one change at a time. If something breaks, you will know which change did it.</p></li>
+<li><p><strong>Connect GitHub.</strong> AI Studio can keep your code in step with a GitHub project. This gives you a history and a way back.</p></li>
+<li><p><strong>Run the seven checks below.</strong></p></li>
+<li><p><strong>Click Publish,</strong> then Get Started, then Publish App. Google gives you a web address ending in <code>.run.app</code>.</p></li>
+</ol>
+
+<h2>Check these 7 things before you launch</h2>
+<p>An AI builder tries to make the app work. It does not always tell you who else it works for.</p>
+<h3>1. Can one user see another user's data?</h3>
+<p>Make two accounts, A and B. Add something as A. Sign in as B and look for it. Then open A's page address while signed in as B, and again while signed out. B and the stranger should see nothing.</p>
+<h3>2. Are the database rules open?</h3>
+<p>If your app uses Firestore, look for a file of security rules. This one lets anybody on the internet read and change everything:</p>
+<pre><code>allow read, write: if true;</code></pre>
+<p>This one looks safer, but lets any signed-in person read everyone's data:</p>
+<pre><code>allow read, write: if request.auth != null;</code></pre>
+<p>For private data, the rule should compare the person to the owner:</p>
+<pre><code>match /users/{userId}/{document=**} {
+  allow read, write: if request.auth != null
+    &amp;&amp; request.auth.uid == userId;
+}</code></pre>
+<h3>3. Are any secret keys visible?</h3>
+<p>AI Studio now <a href="https://ai.google.dev/gemini-api/docs/aistudio-build-mode">keeps your Gemini key on the server</a>, in its Secrets panel. Apps built before 14 May 2026 may still use the older way until you change their AI features. Other keys, for payments or email, are up to you. Never paste them in the chat or the code. Put them in Secrets.</p>
+<h3>4. Who pays when others use it?</h3>
+<p>When other people use your app's AI features, it counts against your limits, or your bill if you use a paid key. If you move to a paid account, set a budget alert first and limit how often one person can use the AI.</p>
+<h3>5. What happens to what people type?</h3>
+<p>On the unpaid service, Google <a href="https://ai.google.dev/gemini-api/terms">may use the content to improve its products, and human reviewers may read it</a>. Its terms say not to send personal or confidential information. Use the free setup for made-up data and the paid one for real customers.</p>
+<h3>6. Are you ready for personal data?</h3>
+<p>If you store names, emails or phone numbers of people in India, the DPDP Act matters to you. Most duties start in May 2027. Here is a <a href="/blog/dpdp-act-checklist-startups">DPDP Act checklist for startups</a> with a free PDF.</p>
+<h3>7. Who can see your code?</h3>
+<p>People you share the app with <em>inside AI Studio</em> can see its code and copy it. To let people just use the app, publish it and send the published address instead.</p>
+
+<h2>Ask the AI to check itself, then check the AI</h2>
+<p>Paste this into the builder before you publish:</p>
+<pre><code>Before I publish, check this app like an attacker would.
+List every place where data is read or saved.
+For each one, tell me who is allowed to do it and which line enforces that.
+Then list any secret in the code and any page that works without signing in.
+Do not change anything yet. Show me the list first.</code></pre>
+<p>It will catch some mistakes. It can also be confidently wrong about its own work, so still do the two-account test by hand.</p>
+<p>If your code is on GitHub, LiveMap's <a href="/docs/breach-check">Breach Check</a> gives you a second opinion. It looks for open database tables, routes anyone can call and leaked secrets, tries the attack on a safe copy, and suggests a fix for you to review.</p>
+
+<h2>Google AI Studio's limits you will notice first</h2>
+<ul>
+<li><strong>One small server for each free app.</strong> Fine for a test group, not for a big launch.</li>
+<li><strong>Files saved on the server disappear.</strong> Keep anything important in the database.</li>
+<li><strong>Android needs more steps.</strong> You can send an app to the Play Store for internal testing. A public launch means going through Google Play's own process.</li>
+<li><strong>Two people cannot edit together live.</strong> Teams share the work through GitHub.</li>
+</ul>
+
+<h2>When to move on from AI Studio</h2>
+<p>Stay while you are testing an idea. Move when you have paying users, need more than one person on the code, or keep asking for the same fix. Because your code is on GitHub, you can carry on with another tool. Compare the <a href="/blog/best-free-ai-for-coding">best free AI tools for coding</a>, or see what <a href="/blog/claude-code-price-india">Claude Code costs in India</a>.</p>
+
+<h2>Common questions</h2>
+<h3>Can I build an Android app without coding?</h3>
+<p>Yes. AI Studio can create a native Android app and show it in an emulator in your browser. You still have to test it on a real phone.</p>
+<h3>Is there a Google AI Studio app to download?</h3>
+<p>You do not need one to build. It runs in your browser. Be careful with unofficial "Google AI Studio APK" downloads.</p>
+<h3>Do I own the app?</h3>
+<p>You can export the code and run it elsewhere. You are also responsible for what it does, including following the law. Read Google's terms before you sell it.</p>
+<p><em>Limits checked on 25 December 2026. They change often. LiveMap is not part of Google.</em></p>

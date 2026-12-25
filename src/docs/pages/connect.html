@@ -1,10 +1,10 @@
 <!--
-title: Connect Claude and other AI apps
-description: Add LiveMap as a connector in claude.ai, Claude Code, Cursor, VS Code, Codex and Gemini CLI, so your AI knows your project's map, notes and work in flight.
+title: MCP server for Claude Code, Cursor, VS Code and Codex
+description: Add the LiveMap MCP server to claude.ai, Claude Code, Cursor, VS Code, Codex or Gemini CLI, so your AI knows your codebase and the work in flight.
 -->
 <span class="eyebrow">Connect your AI tools</span>
-<h1>Connect Claude and other AI apps</h1>
-<p class="lead">Connect LiveMap to the AI app you already use and it can read your project's map, notes and the work your team has in flight before it starts. Your team also sees the app's sessions live. It takes about two minutes and you only paste one address.</p>
+<h1>Connect Claude Code, Cursor and other AI apps</h1>
+<p class="lead">LiveMap has an MCP server. Connect it to the AI app you already use, and that app can read your project's map, notes and the work your team has in flight before it starts. Your team also sees the app's sessions live. It takes about two minutes and you only paste one address.</p>
 
 <h2>What you need</h2>
 <ul>
@@ -95,7 +95,7 @@ url = "https://app.livemap.in/api/mcp"</code></pre>
 <p>Use <code>httpUrl</code>, not <code>url</code>. Then start Gemini CLI and run <code>/mcp auth livemap</code> to sign in. It needs a browser on the same computer.</p>
 
 <h2>Other apps</h2>
-<p>Any app that supports remote MCP servers with OAuth sign-in can use the same address. GitHub Copilot CLI's setup does not describe signing in to remote servers yet, so for Copilot use <a href="/docs/command-line">LiveMap on your computer</a> instead. For agents that run in the cloud, such as Claude Code on the web, see <a href="/docs/cloud-agents">Cloud agents</a>.</p>
+<p>Any app that supports remote MCP servers with OAuth sign-in can use the same address. GitHub Copilot CLI's setup does not describe signing in to remote servers yet, so Copilot CLI connects through the next version of <a href="/docs/command-line">LiveMap on your computer</a> instead. For agents that run in the cloud, such as Claude Code on the web, see <a href="/docs/cloud-agents">Cloud agents</a>.</p>
 
 <h2>Use it</h2>
 <p>Name the repository in your first message, as <code>owner/name</code>, so the AI knows which one you mean. For example:</p>

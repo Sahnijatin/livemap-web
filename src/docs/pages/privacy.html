@@ -1,6 +1,6 @@
 <!--
-title: Privacy and security
-description: What LiveMap reads, stores and sends, in the web app and on your computer, and how to remove its access and delete your data.
+title: Privacy and security: what LiveMap reads and keeps
+description: What LiveMap reads, keeps and sends, in the web app and on your computer, and how to remove its access and delete your data.
 -->
 <span class="eyebrow">Account and help</span>
 <h1>Privacy and security</h1>
@@ -8,18 +8,31 @@ description: What LiveMap reads, stores and sends, in the web app and on your co
 
 <h2>In the web app</h2>
 <ul>
-  <li><strong>You choose what it reads,</strong> per repository: <em>Map and code</em>, <em>Map, no code</em> or <em>Sessions only</em>. You can change it any time on the Code page.</li>
+  <li><strong>You choose what it reads,</strong> per repository: <em>Map and code</em>, <em>Map, no code</em> or <em>Sessions only</em>. You can change it any time on the Repositories page.</li>
   <li><strong>LiveMap keeps no copy of your code.</strong> The map keeps names and how things connect: folders, files, functions, routes, tables and links between them. At <em>Map and code</em>, a file's code is fetched from GitHub when someone opens it and is not saved.</li>
   <li><strong>GitHub decides who sees what.</strong> Each person signs in with their own GitHub account, and sees a repository only if GitHub lets that account read it.</li>
   <li><strong>Questions in Ask are not stored.</strong></li>
   <li><strong>Read-only links</strong> show the map only, never code, sessions, notes or Breach Check results, and they expire after 1, 7 or 30 days.</li>
+  <li><strong>Page views are counted</strong> with Vercel Web Analytics, on this site and in the web app, with no cookies. On the home page, clicks on the main buttons are counted too, with the button's name and its place on the page. On the offer page (<code>/missing</code>), clicks on its two buttons are counted, with the name of the poster or ad in the page address. In the web app only the kind of page is sent, for example "Repositories" or "a map", never a repository, branch, invite or link.</li>
 </ul>
 
-<h2>Breach Check and AI</h2>
+<h2>Cookies on this site</h2>
 <ul>
-  <li>To scan, Breach Check downloads the repository's code for the length of the scan. It saves the results: up to 10 lines around each finding, with secrets masked, and the fix. Attacks run against a test copy, never your real app or data.</li>
-  <li>The AI review sends code to an AI provider: LiveMap's model, or your team's own Anthropic or OpenAI key. Choose <em>Off</em> in the settings and no code is sent to an AI provider.</li>
-  <li>Keys you save for Breach Check belong to the team. Keys you paste in Arena stay in your browser.</li>
+  <li>www.livemap.in uses <strong>Google Analytics</strong>, loaded through Google Tag Manager, to see which pages and posts bring people here. It sets cookies and sends Google the pages you visit, what you do on them (such as scrolling, downloads and clicks to other sites), and details such as your device, browser and rough location.</li>
+  <li>In Europe and the UK, nothing is loaded from Google unless you choose <em>Allow</em>. Elsewhere it is on until you turn it off.</li>
+  <li><strong>The web app does not run Google's code.</strong> When you make an account, it opens a small page of this site that tells Google Analytics one thing: that a sign-up happened. Your name, email, GitHub account and repositories are never sent.</li>
+  <li>You can change your choice any time: <a href="#cookie-settings">Cookie settings</a>. Choosing <em>No thanks</em> also removes the Google Analytics cookies.</li>
+</ul>
+
+<h2>The checks and AI</h2>
+<ul>
+  <li>Claim Check sends the pull request's description and the code it reads to an AI provider: LiveMap's AI, by Anthropic, for your free checks and on a Team plan, or your team's own OpenAI or Anthropic key. It runs only on repositories where an owner or admin turned it on.</li>
+  <li>In the web app, Breach Check downloads the repository's code for the length of the scan. Attacks run against a test copy, never your real app or data.</li>
+  <li>Breach Check's AI review, Ask and file summaries send code to an AI provider: LiveMap's AI, by Anthropic, or your team's own Anthropic or OpenAI key. Choose <em>Off</em> in the settings and these three send no code to an AI provider.</li>
+  <li>Breach Check saves only the lines around each hole it finds, and the fix.</li>
+  <li>Proof is not open to everyone yet. It runs on your team's own OpenAI key. OpenAI gets the code Proof reads, the text of the pages it opens and a picture of the screen. LiveMap keeps the pictures of the last 10 checks each of your code, your live app and your pull requests, and every result, which can quote text from a page.</li>
+  <li>Proof opens your live app only if you save its address. Its pages can show real people's data, which then goes to OpenAI and into the pictures and results too.</li>
+  <li>Keys you save in LiveMap belong to the team. The key of an agent you connected earlier is kept only in your browser.</li>
 </ul>
 
 <h2>Connectors and cloud agents</h2>
@@ -32,20 +45,25 @@ description: What LiveMap reads, stores and sends, in the web app and on your co
 <h2>On your computer</h2>
 <ul>
   <li>LiveMap runs only on your computer and listens only to your own machine. It has no telemetry.</li>
-  <li>Nothing leaves your computer unless you turn it on: AI summaries send code to the provider you choose, sharing with your team sends sessions and file paths (never code), and <code>--pull</code> contacts your git remote.</li>
+  <li>Nothing leaves your computer until you use a feature that sends it. AI summaries and Ask are off until you turn them on, and send code to the provider you choose. <code>--pull</code> contacts your git remote.</li>
+  <li>With the next version: a Breach Check scan sends the names and versions of your packages to a public database of known holes. If you have an AI key, or Claude Code, Codex or Gemini CLI installed, its AI review also sends source files to that AI. LiveMap says so before it starts, and <code>--no-ai</code> turns it off.</li>
+  <li>With the next version: sharing with your team sends your branches, the names of changed files and functions, file claims, accepted notes, session titles (the first 80 characters of your first prompt) and hand-offs with up to 600 characters each of your last prompt and of the agent's last message. LiveMap masks what looks like a key. Turn off <span class="ui">Share session titles</span> to leave out what was asked and said. It sends no files and no diffs.</li>
   <li>History is kept in <code>~/.livemap</code>, readable only by you, up to 200 MB per project.</li>
   <li>From <code>.env</code> files LiveMap keeps the key names only, never the values.</li>
 </ul>
 
 <h2>Open source</h2>
-<p>The core of LiveMap is open source under the MIT license, so you can read exactly what runs on your computer on <a href="https://github.com/Sahnijatin/livemap">GitHub</a>. The web app and team features are not open source.</p>
+<p>The <a href="https://github.com/Sahnijatin/livemap">livemap repository on GitHub</a> is open source under the MIT license. The package you install with <code>npx livemap</code> is not: it is free to use, under its own license. The web app is not open source either.</p>
 
 <h2>Remove access and delete data</h2>
 <ul>
-  <li><strong>GitHub:</strong> uninstall the LiveMap for GitHub app, or remove repositories from it, in your GitHub settings under Applications. Access closes at once and LiveMap deletes the data after 30 days, or sooner if an owner or admin chooses <em>Delete the data now</em>.</li>
+  <li><strong>GitHub:</strong> uninstall the LiveMap for GitHub app, or remove repositories from it, in your GitHub settings under Applications. Those repositories close in LiveMap at once, and their data is deleted after 30 days, in case it was a mistake. To delete it at once, click <span class="ui">Delete the data now</span> on the Repositories page.</li>
+  <li><strong>Your account:</strong> on the Account page, click <span class="ui">Delete my account</span>. This also deletes your own team.</li>
+  <li><strong>A team:</strong> on the Team page, the owner clicks <span class="ui">Delete team</span>.</li>
   <li><strong>AI apps:</strong> remove the LiveMap connector in each app.</li>
   <li><strong>Your computer:</strong> run <code>npx livemap init --remove</code> in each project, then delete <code>~/.livemap</code>. See <a href="/docs/command-line#remove-everything">Remove everything</a>.</li>
 </ul>
+<p>LiveMap shows what goes and what stays before it deletes an account or a team. After an account is deleted, this stays: what you wrote in other people's teams, without your name; how much free AI you used, under a code without your name, for up to 12 months; if a team removed you, that it did, under the same code, until that team is gone; the log of sign-ins, which our database service keeps for security; and, if you ever opened a payment page, your name, email address and payment records at the payment company, Dodo Payments.</p>
 
 <h2>Report a security problem</h2>
 <p>If you find a security problem in LiveMap itself, please do not post the details in public. Open an <a href="https://github.com/Sahnijatin/livemap/issues">issue on GitHub</a> that only asks for a private way to send them.</p>

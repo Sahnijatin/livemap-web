@@ -100,11 +100,20 @@ for (const [i, [slug, label]] of order.entries()) {
   const tocHtml = toc.length > 1 ? `<h3>On this page</h3>${toc.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join('')}` : '';
   const prev = order[i - 1], next = order[i + 1];
   const pager = `<nav class="pager" aria-label="Previous and next page">${prev ? `<a class="prev" href="${href(prev[0])}"><small>Previous</small><b>${esc(prev[1])}</b></a>` : ''}${next ? `<a class="next" href="${href(next[0])}"><small>Next</small><b>${esc(next[1])}</b></a>` : ''}</nav>`;
-  const title = slug === 'index' ? 'LiveMap docs' : `${meta.title} · LiveMap docs`;
+  const title = slug === 'index' ? 'LiveMap docs' : meta.title.includes('LiveMap') ? meta.title : `${meta.title} · LiveMap`;
+
+  // What the page is and where it sits, for search engines
+  const SITE = 'https://www.livemap.in', url = SITE + href(slug), org = { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'LiveMap', url: `${SITE}/` };
+  const trail = [['LiveMap', `${SITE}/`], ['Docs', `${SITE}/docs`], ...(slug === 'index' ? [] : [[label, url]])];
+  const data = [
+    { '@context': 'https://schema.org', '@type': slug === 'index' ? 'CollectionPage' : 'TechArticle', [slug === 'index' ? 'name' : 'headline']: meta.title, description: meta.description, url, ...(slug === 'index' ? {} : { author: org }), publisher: org },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: trail.map(([name, item], n) => ({ '@type': 'ListItem', position: n + 1, name, item })) },
+  ].map(d => `<script type="application/ld+json">${JSON.stringify(d).replace(/</g, '\\u003c')}</script>`).join('\n');
 
   const html = layout
     .replaceAll('%TITLE%', () => esc(title))
     .replaceAll('%DESC%', () => esc(meta.description))
+    .replace('%DATA%', () => data)
     .replaceAll('%PATH%', href(slug))
     .replaceAll('%VERSION%', version)
     .replaceAll('%SLUG%', encodeURIComponent(label))

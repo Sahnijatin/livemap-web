@@ -5,7 +5,34 @@
   "outputDirectory": "public",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/pricing",
+      "destination": "/#pricing",
+      "permanent": false
+    },
+    {
+      "source": "/demo",
+      "destination": "https://app.livemap.in/?demo",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/missing/:place([a-z0-9-]+)",
+      "destination": "/missing"
+    }
+  ],
   "headers": [
+    {
+      "source": "/signed-up",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors https://app.livemap.in"
+        }
+      ]
+    },
     {
       "source": "/assets/(.*)",
       "headers": [
@@ -16,7 +43,7 @@
       ]
     },
     {
-      "source": "/demo/fonts/(.*)",
+      "source": "/replay/fonts/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

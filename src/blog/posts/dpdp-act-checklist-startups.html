@@ -1,0 +1,97 @@
+<!--
+title: DPDP Act compliance checklist for startups using AI
+description: A plain DPDP Act checklist for Indian startups that build with AI: the May 2027 date, 12 steps, the fines, and a free PDF to print.
+date: 2026-12-25
+author: Jatin Sahni
+-->
+<p class="lead">If your app stores a name, phone number or email of someone in India, the DPDP Act will apply to you, even if you are one person. Most of its duties start in May 2027. This checklist covers what to do before then, including the parts that matter when AI writes your code.</p>
+<p><a href="/assets/files/dpdp-act-checklist-livemap.pdf">Download the DPDP Act compliance checklist (PDF, 2 pages, no sign-up)</a></p>
+<div class="callout warn"><span class="t">Not legal advice</span><p>This is a plain summary to help you prepare. Ask a lawyer about your own case, above all if you handle health data, money or children's data.</p></div>
+
+<h2>What is the DPDP Act?</h2>
+<p>The full form is the Digital Personal Data Protection Act, 2023. It is India's law on how organisations collect, use, keep and delete people's personal data in digital form. The DPDP Rules, 2025 explain how to follow it.</p>
+<p>The law uses three terms you will see everywhere:</p>
+<ul>
+<li><strong>Data Principal:</strong> the person the data is about, such as your user.</li>
+<li><strong>Data Fiduciary:</strong> whoever decides why and how the data is used. That is you.</li>
+<li><strong>Data Processor:</strong> a company that handles the data for you, such as your hosting, email or AI provider.</li>
+</ul>
+
+<h2>When does the DPDP Act start?</h2>
+<div class="tbl"><table>
+<thead><tr><th>Date</th><th>What starts</th></tr></thead>
+<tbody>
+<tr><td>November 2025</td><td>The Rules are announced and the Data Protection Board can be set up</td></tr>
+<tr><td>November 2026</td><td>Registration of Consent Managers, the companies that help people manage consent</td></tr>
+<tr><td><strong>May 2027</strong></td><td><strong>The main duties: notice, consent, security, breach reports, deletion and people's rights</strong></td></tr>
+</tbody></table></div>
+<p>The government's <a href="https://www.dpdpa.in/dpdpa_rules_2025/Press%20Release_Press%20Information%20Bureau.pdf">press note</a> describes an eighteen-month period. Most trackers <a href="https://dpdprules.org/blog/dpdp-18-months-to-12-months-proposal">count that to 13 May 2027</a>. A shorter window for very large companies was reported in January 2026, but we found no notice that changes the date.</p>
+
+<h2>Are startups exempt?</h2>
+<p>Not today. Section 17(3) of <a href="https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf">the Act</a> lets the government free some startups from certain duties. <a href="https://dpdprules.org/industries/startups">We found no such notice so far</a>. Even that section leaves the duty to keep data safe in place, so prepare as if you are covered.</p>
+
+<h2>The 12-step DPDP checklist for startups</h2>
+<h3>Know your data</h3>
+<ol class="steps">
+<li><p><strong>List every piece of personal data.</strong> For each one, write where it sits, why you need it and who can see it. Include logs, backups, spreadsheets and WhatsApp chats.</p></li>
+<li><p><strong>Drop what you do not need.</strong> Data you never collected cannot leak. If you do not use date of birth, remove the field.</p></li>
+<li><p><strong>List every company that touches it.</strong> Think of hosting, database, email, payments, analytics and AI. The Act keeps you responsible for what they do for you, and asks for a valid contract with each.</p></li>
+</ol>
+<h3>Ask properly</h3>
+<ol class="steps" start="4" style="--from:3">
+<li><p><strong>Write a clear notice.</strong> Say what you collect, why, how to withdraw consent and how to complain to the Board. It must make sense on its own, not hidden inside long terms. People must be able to read it in English or any of the 22 languages in the Eighth Schedule of the Constitution.</p></li>
+<li><p><strong>Get a clear yes.</strong> No boxes ticked in advance. Keep a record of who agreed, when, and to which wording, because you may have to prove it.</p></li>
+<li><p><strong>Make "no" as easy as "yes".</strong> If joining takes one tap, withdrawing consent should not take three emails.</p></li>
+<li><p><strong>Decide about under-18s.</strong> The law treats everyone under 18 as a child. You need a parent's consent that you can verify, and tracking or targeted ads aimed at children are barred, with a few exceptions.</p></li>
+</ol>
+<h3>Keep it safe</h3>
+<ol class="steps" start="8" style="--from:7">
+<li><p><strong>Put basic security in place.</strong> The Rules name encryption or similar protection, control over who has access, logs and backups.</p></li>
+<li><p><strong>Test that one user cannot see another's data.</strong> Make two accounts and try. This is a common hole in AI-built apps.</p></li>
+<li><p><strong>Write a one-page plan for a leak.</strong> You must tell the affected people and the Board without delay, and give the Board full details within 72 hours of finding out. Write down now who does what.</p></li>
+</ol>
+<h3>Let people leave</h3>
+<ol class="steps" start="11" style="--from:10">
+<li><p><strong>Show how to see, correct and delete data.</strong> Publish a contact for questions. Complaints must be answered within 90 days.</p></li>
+<li><p><strong>Delete on time.</strong> Remove data when its purpose is over or consent is withdrawn. There is a catch: the Rules also ask you to keep certain data and logs for at least one year. Ask your lawyer which records that covers for you.</p></li>
+</ol>
+
+<h2>What changes when you build with AI</h2>
+<p>Most DPDP checklists stop there. If AI writes your code or runs inside your product, add these four.</p>
+<h3>1. Do not put real user data in free AI tools</h3>
+<p>Many free plans may use what you type to improve their products. Google's <a href="https://ai.google.dev/gemini-api/terms">terms for its unpaid Gemini services</a> say so, mention that human reviewers may read it, and tell you not to submit personal information. Build and test with made-up names and numbers.</p>
+<h3>2. Treat your AI provider as a company that touches the data</h3>
+<p>If your app sends a customer's message to an AI, that provider belongs in step 3. Use a paid plan with written data terms, send only the words the AI needs, and mention it in your notice.</p>
+<h3>3. Check who can read the database</h3>
+<p>AI tools aim for an app that works. An app with an open database works perfectly, for everyone, including strangers. Our <a href="/blog/google-ai-studio-app-builder#check-these-7-things-before-you-launch">launch checks</a> show how to test this.</p>
+<h3>4. Limit what an AI agent can reach</h3>
+<p>An agent that reads customer emails can be tricked by one of those emails. See <a href="/blog/make-ai-agent-free#how-ai-agents-get-tricked">how AI agents get tricked</a>.</p>
+
+<h2>What are the fines?</h2>
+<div class="tbl"><table>
+<thead><tr><th>Failure</th><th>Fine, up to</th></tr></thead>
+<tbody>
+<tr><td>Not keeping personal data reasonably safe</td><td>₹250 crore</td></tr>
+<tr><td>Not reporting a leak to the Board and the people affected</td><td>₹200 crore</td></tr>
+<tr><td>Breaking the rules on children's data</td><td>₹200 crore</td></tr>
+<tr><td>Most other failures</td><td>₹50 crore</td></tr>
+</tbody></table></div>
+<p>These are the highest amounts in the Act's Schedule, not standard fines. The Board has to look at how serious the failure was and what you did to reduce the harm. For a small startup, losing customers' trust may hurt sooner than a fine.</p>
+
+<h2>If you only have one afternoon</h2>
+<ol class="steps">
+<li><p>Make the list of data and companies (steps 1 and 3).</p></li>
+<li><p>Delete the fields you do not use (step 2).</p></li>
+<li><p>Run the two-account test (step 9).</p></li>
+<li><p>Write the one-page leak plan (step 10).</p></li>
+</ol>
+<p>For the security part, LiveMap's <a href="/docs/breach-check">Breach Check</a> looks through your code for open database tables, routes anyone can call and leaked secrets, and tests what it finds on a safe copy. It helps with steps 8 and 9. It does not make you DPDP compliant, and no single tool can.</p>
+
+<h2>Common questions</h2>
+<h3>Does the DPDP Act apply to a free app or a side project?</h3>
+<p>Yes, if it handles other people's personal data in digital form. The exception is for purely personal or home use. Price does not matter.</p>
+<h3>Can I store data outside India?</h3>
+<p>In general yes, though the government can restrict transfers to countries it names and can set conditions. Other laws, such as RBI's rules on payment data, may be stricter.</p>
+<h3>Do I need a Data Protection Officer?</h3>
+<p>Only organisations the government names as Significant Data Fiduciaries must appoint one. Everyone else still has to publish a contact who can answer questions.</p>
+<p><em>Checked on 25 December 2026 against <a href="https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf">the DPDP Act, 2023</a> and <a href="https://cadp.in/resources/official-texts/dpdp-rules-2025/">a copy of the DPDP Rules, 2025</a>. The official Gazette text always wins.</em></p>

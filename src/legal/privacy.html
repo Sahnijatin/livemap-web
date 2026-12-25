@@ -25,7 +25,8 @@
 </ul>
 
 <h2>Cookies and analytics</h2>
-<p>livemap.in counts page views with Vercel Web Analytics, which uses no cookies. The app keeps your sign-in and display settings in your browser's local storage. We use no advertising trackers.</p>
+<p>www.livemap.in uses Google Analytics, loaded through Google Tag Manager, to see which pages and posts bring people here. It sets cookies and sends Google the pages you visit, what you do on them (such as scrolling, downloads and clicks to other sites), and details such as your device, browser and rough location. In Europe and the UK nothing is loaded from Google unless you choose Allow. Elsewhere it is on until you turn it off. You can change your choice any time with <a href="#cookie-settings">Cookie settings</a>, and choosing No thanks also removes the Google Analytics cookies.</p>
+<p>Page views on the site and in the web app are also counted with Vercel Web Analytics, which uses no cookies. On the home page and the offer page, clicks on the main buttons are counted with the button's name and its place. The web app does not run Google's code: when you make an account, it only tells Google Analytics that a sign-up happened, never your name, email, GitHub account or repositories. The app keeps your sign-in and display settings in your browser's local storage. We use no advertising trackers.</p>
 
 <h2>How we use it</h2>
 <p>To run LiveMap for you and your team, to bill paid plans, to keep the service secure, and to answer support requests. We do not sell personal data and do not use it for advertising.</p>
@@ -39,7 +40,10 @@
   <li><strong>Vercel:</strong> hosting of livemap.in and app.livemap.in, and the isolated sandboxes where Breach Check tests fixes and runs attacks on a copy of your code.</li>
   <li><strong>GitHub:</strong> sign-in and the repository access you grant.</li>
   <li><strong>Dodo Payments:</strong> payments, as merchant of record. It receives your name and email address when you buy a plan.</li>
-  <li><strong>AI providers:</strong> Breach Check's AI review, Ask and file summaries send the relevant code and your question to Anthropic, or to Anthropic or OpenAI under your team's own key. If you turn on scans for every push, this happens on each push. A team owner can turn AI off in Settings, and then no code is sent to an AI provider.</li>
+  <li><strong>AI providers:</strong> Breach Check's AI review, Ask and file summaries send the relevant code and your question to Anthropic, or to Anthropic or OpenAI under your team's own key. If you turn on scans for every push, this happens on each push. A team owner can turn these off in Settings, and then they send no code to an AI provider.</li>
+  <li><strong>Claim Check:</strong> where an owner or admin turned it on, it sends the pull request's description and the code it reads to Anthropic, for your free checks and on a Team plan, or to your team's own OpenAI or Anthropic key.</li>
+  <li><strong>Proof</strong> (not open to everyone yet): it runs on your team's own OpenAI key. OpenAI receives the code Proof reads, the text of the pages it opens and a picture of the screen. Proof opens your live app only after you save its address and show it is yours. LiveMap keeps the pictures of the last 10 checks of each kind and every result, which can quote text from a page.</li>
+  <li><strong>Google:</strong> Analytics and Tag Manager on www.livemap.in, as described under Cookies and analytics.</li>
   <li><strong>Agents you start from Arena:</strong> GitHub Copilot, Google Jules or Claude receive the task you write, under your own account with them.</li>
 </ul>
 <p>Some of these companies process data outside India and outside your country.</p>
@@ -48,7 +52,8 @@
 <ul>
   <li>We keep your data while your account is active.</li>
   <li>When the LiveMap GitHub app is removed, or a repository is taken out of it, access to that repository's data closes at once and we delete the data after 30 days. Connecting again within that time brings it back. A team owner or admin can delete it sooner in the app.</li>
-  <li>To delete your account, write to us. We delete your personal data within 30 days, except records we must keep for tax and legal reasons. Deleting a team owner's account also deletes that team and its data.</li>
+  <li>To delete your account, open the Account page in app.livemap.in and click Delete my account. This also deletes your own team. A team owner deletes another team with Delete team on the Team page. LiveMap shows what goes and what stays before it deletes anything.</li>
+  <li>After an account is deleted, a few records stay: what you wrote in other people's teams, without your name; how much free AI you used, under a code without your name, for up to 12 months; if a team removed you, that it did, under the same code, until that team is gone; the sign-in log our database service keeps for security; and, if you ever opened a payment page, your name, email address and payment records at Dodo Payments.</li>
 </ul>
 
 <h2>Your rights</h2>
