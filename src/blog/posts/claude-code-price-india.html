@@ -1,0 +1,87 @@
+<!--
+title: Claude Code price in India: plans in rupees and setup
+description: What Claude Code costs in India in December 2026, with GST, how you can pay, whether it is free, and a safe first project for beginners.
+date: 2026-12-25
+-->
+<p class="lead">The cheapest plan with Claude Code in India is Claude Pro, at about ₹2,399 a month with GST. Claude's free plan does not include it. Here is every plan in rupees, how to pay, and how to use your first month without breaking anything.</p>
+
+<h2>Claude Code price in India, plan by plan</h2>
+<p>Claude Code is not sold on its own. It comes with a paid Claude plan.</p>
+<div class="tbl"><table>
+<thead><tr><th>Plan</th><th>Price in India, with GST</th><th>Claude Code</th><th>Good for</th></tr></thead>
+<tbody>
+<tr><td>Free</td><td>₹0</td><td>No</td><td>Trying Claude's chat</td></tr>
+<tr><td>Pro, monthly</td><td>₹2,399 a month</td><td>Yes</td><td>Learning, or a side project</td></tr>
+<tr><td>Pro, yearly</td><td>About ₹24,000 a year, near ₹2,000 a month</td><td>Yes</td><td>Once you know you will keep using it</td></tr>
+<tr><td>Max</td><td>₹11,999 a month</td><td>Yes</td><td>Building with it most of the day</td></tr>
+<tr><td>Ultra</td><td>₹23,999 a month</td><td>Yes</td><td>Running several big jobs at once</td></tr>
+</tbody></table></div>
+<p><strong>Where these numbers come from.</strong> Claude's <a href="https://claude.com/pricing">pricing page</a> shows a different currency depending on where you open it. We saw dollars: $20 a month for Pro and $100 for Max, before tax. The rupee prices are from Indian sites that opened the same page from India in December 2026: <a href="https://aiproducts.in/blog/claude-price-in-india/">AIproducts.in</a> and <a href="https://productgrowth.in/tools/ai-llm/claude-code/">ProductGrowth.in</a>. They agree with each other. The checkout page has the final word, so look at the total before you pay.</p>
+<p>Many older pages still quote Pro at ₹1,700 to ₹1,800. That is the dollar price converted, with no GST.</p>
+
+<h2>Can you pay with UPI?</h2>
+<ul>
+<li><strong>On the website:</strong> cards only, according to the same Indian price checks. Your card must allow online and international payments.</li>
+<li><strong>In the Android or iPhone app:</strong> Google or Apple takes the payment, so the methods in your Play Store or App Store account apply. That can include UPI. The price in the app can differ from the website.</li>
+<li><strong>Above ₹15,000:</strong> under <a href="https://www.outlookmoney.com/personal-finance/rbi-issues-digital-payments-e-mandate-framework-to-simplify-and-secure-recurring-transactions">RBI's rules for repeat payments</a>, most automatic payments over ₹15,000 need an extra approval each time. Ultra is above that line, so watch for the message from your bank.</li>
+</ul>
+
+<h2>Is Claude Code free?</h2>
+<p>No. <a href="https://code.claude.com/docs/en/setup">Claude's own setup page</a> says the free plan does not include Claude Code. You need a paid plan or a Claude Console account, where you pay for what you use.</p>
+<p>Be careful with pages offering "Claude Code free unlimited" or shared accounts. You would be giving a stranger's tool access to your computer and your code. If you have no budget yet, start with one of the <a href="/blog/best-free-ai-for-coding">free AI tools for coding</a> instead.</p>
+
+<h2>Which plan should you pick?</h2>
+<ol class="steps">
+<li><p><strong>Start with Pro for one month.</strong> Do not buy the yearly plan first.</p></li>
+<li><p><strong>Count how often you hit the limit.</strong> Once a week is fine. Every working day means it is slowing you down.</p></li>
+<li><p><strong>Then compare Max.</strong> It costs five times as much as Pro, so the hours it saves have to be worth about ₹9,600 a month to you.</p></li>
+</ol>
+
+<h2>Claude Code kya hai?</h2>
+<p>Claude Code ek AI coding tool hai. Aap simple language mein likhte ho ki kya banana hai, aur woh aapke project ki files padhkar code likhta hai, badalta hai aur chalata hai.</p>
+<p>In English: a normal chatbot gives you code to copy. Claude Code works inside your project. It opens files, edits them and runs commands. That makes it quicker, and it is also why you should watch what it changes.</p>
+
+<h2>How to install Claude Code</h2>
+<p>You need Windows 10 or newer (version 1809 onwards), macOS 13 or newer, or a recent Linux, with at least 4 GB of memory. India is on <a href="https://www.anthropic.com/supported-countries">the list of supported countries</a>.</p>
+<p><strong>Not comfortable with a terminal?</strong> Use the <a href="https://code.claude.com/docs/en/desktop-quickstart">Claude desktop app</a>. Claude Code is inside it.</p>
+<p><strong>Windows,</strong> in PowerShell:</p>
+<pre><code>irm https://claude.ai/install.ps1 | iex</code></pre>
+<p><strong>Mac or Linux,</strong> in Terminal:</p>
+<pre><code>curl -fsSL https://claude.ai/install.sh | bash</code></pre>
+<p>Close the window, open a new one, and check that it worked:</p>
+<pre><code>claude --version</code></pre>
+<p>Then go to your project's folder, type <code>claude</code>, and sign in through the browser.</p>
+
+<h2>A safe first project for beginners</h2>
+<p>Pick something small that holds nobody's private data, such as a page that works out GST on an invoice.</p>
+<ol class="steps">
+<li><p><strong>Use a new, empty folder.</strong> Never start with your only copy of something important.</p></li>
+<li><p><strong>Ask for a plan first.</strong> Type <code>/plan</code> before your request. Claude then explains what it wants to do before it edits files.</p></li>
+</ol>
+<pre><code>/plan Build a one-page GST calculator for an invoice.
+It should take an amount and a GST rate and show the tax and the total.
+Keep it to plain HTML, CSS and JavaScript. No sign-in and no database.</code></pre>
+<ol class="steps" start="3" style="--from:2">
+<li><p><strong>Approve edits yourself at the start.</strong> Press Shift+Tab to change how much Claude may do alone. In <a href="https://code.claude.com/docs/en/permission-modes">Manual mode</a> it asks before it edits a file or runs a command.</p></li>
+<li><p><strong>Save often.</strong> After each part works, say "commit my changes". Git then keeps a copy you can go back to.</p></li>
+<li><p><strong>Try to break it.</strong> Enter 0, a negative number and some letters. Do not take "done" as proof.</p></li>
+</ol>
+
+<h2>Five mistakes that cost beginners money or data</h2>
+<ul>
+<li><strong>Pasting real passwords or keys into the chat.</strong> Keep them in your hosting service's secret settings.</li>
+<li><strong>Turning off every approval.</strong> The "bypass permissions" mode is meant for sealed-off test machines, not your laptop.</li>
+<li><strong>Giving it one huge task.</strong> Small tasks use less of your limit and are easier to check.</li>
+<li><strong>Running two AIs on the same files.</strong> They can overwrite each other's work. LiveMap <a href="/docs/dashboard">shows each AI session and warns you when two overlap</a>.</li>
+<li><strong>Launching without a security check.</strong> An app can look perfect and still let anyone read its data. Our <a href="/blog/google-ai-studio-app-builder#check-these-7-things-before-you-launch">seven launch checks</a> work for apps built with Claude Code too.</li>
+</ul>
+<figure class="shot"><img class="l" src="/assets/docs/sessions-page-light.webp" width="1600" height="1000" alt="LiveMap showing several AI coding sessions side by side and where they overlap" loading="lazy" decoding="async"><img class="d" src="/assets/docs/sessions-page-dark.webp" width="1600" height="1000" alt="LiveMap showing several AI coding sessions side by side and where they overlap" loading="lazy" decoding="async"><figcaption>LiveMap showing several AI sessions at once, with sample data.</figcaption></figure>
+
+<h2>Common questions</h2>
+<h3>Is there a student price in India?</h3>
+<p>Claude's pricing page does not list one for individuals. Students can get GitHub Copilot free after GitHub confirms they are students. See <a href="/blog/best-free-ai-for-coding#free-for-students">free for students</a>.</p>
+<h3>Does Claude Pro include both chat and Claude Code?</h3>
+<p>Yes. One plan covers both.</p>
+<h3>Do I need to know coding?</h3>
+<p>Not to begin. You do need to test what it builds, and get help before you store customers' personal data. If you plan to do that, read the <a href="/blog/dpdp-act-checklist-startups">DPDP Act checklist for startups</a>.</p>
+<p><em>Prices checked on 25 December 2026. LiveMap is not part of Anthropic, and nobody paid for this post.</em></p>
