@@ -1,10 +1,10 @@
 <!--
-title: Breach Check
-description: How Breach Check finds security holes in your repository, tests them on a safe copy, and opens pull requests that fix them.
+title: Security scan for AI-generated code: Breach Check
+description: Scan a GitHub repository for open database tables, routes anyone can call and leaked secrets. Breach Check tests them on a safe copy and writes the fix.
 -->
 <span class="eyebrow">The web app</span>
-<h1>Breach Check</h1>
-<p class="lead">Breach Check looks for the security holes that AI-written apps often ship with: open database tables, routes anyone can call, leaked secrets and old packages. It tests what it finds on a safe copy, then writes the fix for you to review.</p>
+<h1>Breach Check: a security scan for AI-generated code</h1>
+<p class="lead">Breach Check looks for the security holes that AI-written apps often ship with: open database tables, missing row level security, routes anyone can call, leaked secrets and old packages. It tests what it finds on a safe copy, then writes the fix for you to review.</p>
 
 <h2>Before you start</h2>
 <ul>
@@ -79,3 +79,13 @@ description: How Breach Check finds security holes in your repository, tests the
 <h2>On your computer</h2>
 <p>This comes with the next version. LiveMap on your computer then has Breach Check too, run from the Breach tab or with <code>npx livemap breach scan</code>. On the free plan it lists every finding and shows the first one in full. Pro shows the attack and the fix for every finding, applies fixes or hands them to your agent, and checks fixed holes again. See <a href="/docs/plans">Plans and billing</a>.</p>
 <p>If you have an AI key in Settings, or Claude Code, Codex or Gemini CLI installed, the scan's AI review sends source files to that AI. LiveMap says so before it starts, and <code>--no-ai</code> turns it off.</p>
+
+<h2>Common questions</h2>
+<h3>Is AI-generated code safe to launch?</h3>
+<p>Not until someone has checked it. AI-written apps can look finished and still let one user read another user's data. Before real people use yours, check who can read each database table, which routes work without signing in, and whether any secret is in the code. Breach Check looks for all three.</p>
+<h3>Does Breach Check find missing row level security in Supabase?</h3>
+<p>Yes, from the SQL migrations in your repository. It flags tables with row level security turned off and policies that let everyone in, and tests them on a copy built from those migrations. It does not connect to your live database, so a change made only in the Supabase dashboard is not seen.</p>
+<h3>Can I paste my website's address and scan it?</h3>
+<p>No. Breach Check reads a GitHub repository and attacks a safe copy. To attack a running app, such as a staging site, run it in your own CI as described in <a href="#attack-a-running-app">Attack a running app</a>.</p>
+<h3>Does it replace a penetration test?</h3>
+<p>No. It catches common holes early and often. It is not a certified security audit, and it can miss things. If a customer or a law asks for an audit, hire a qualified tester.</p>
