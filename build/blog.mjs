@@ -104,7 +104,7 @@ for (const p of posts) {
   const others = posts.filter(o => o !== p).slice(0, 3);
   fs.writeFileSync(path.join(out, `${p.slug}.html`), page({
     title: p.title, desc: p.description, url,
-    head: `<meta property="og:type" content="article">\n<meta property="article:published_time" content="${p.date}">\n${[data, crumbs].map(d => `<script type="application/ld+json">${JSON.stringify(d).replace(/</g, '\\u003c')}</script>`).join('\n')}`,
+    head: `<meta name="author" content="${esc(p.author)}">\n<meta property="og:type" content="article">\n<meta property="article:published_time" content="${p.date}">\n${[data, crumbs].map(d => `<script type="application/ld+json">${JSON.stringify(d).replace(/</g, '\\u003c')}</script>`).join('\n')}`,
     main: `<div class="post">
   <main id="main" class="doc">
     <p class="crumbs"><a href="/blog">All posts</a></p>
@@ -113,7 +113,7 @@ for (const p of posts) {
     <article>
 ${p.body.trim()}
     </article>
-    <section class="try"><h2>See what your AI is changing</h2><p>LiveMap shows what each AI is doing to your code and warns you when two of them change the same thing. It’s free to start and works best on a laptop.</p><a class="btn solid" href="https://app.livemap.in">Sign up free with GitHub</a></section>
+    <section class="try"><h2>See what your AI is changing</h2><p>LiveMap shows what your AI coding agents are changing in your code, live, and checks it for security holes before you launch. It’s free to start and works best on a laptop.</p><a class="btn solid" href="https://app.livemap.in">Sign up free with GitHub</a></section>
     ${others.length ? `<nav class="more" aria-label="More posts"><h2>More posts</h2>${others.map(o => `<a href="/blog/${o.slug}">${esc(o.title)}</a>`).join('')}</nav>` : ''}
   </main>
   <aside class="toc" aria-label="On this page">${p.toc.length > 1 ? `<h3>On this page</h3>${p.toc.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join('')}` : ''}</aside>
@@ -121,10 +121,10 @@ ${p.body.trim()}
   }));
 }
 
-// The sitemap: home, demo, every docs page, and the blog once it has posts.
+// The sitemap: home, every docs page, and the blog once it has posts.
 const docs = fs.readdirSync(path.join(pub, 'docs')).filter(f => f.endsWith('.html')).sort().map(f => (f === 'index.html' ? '/docs' : `/docs/${f.slice(0, -5)}`));
 const latest = posts.map(p => p.updated ?? p.date).sort().at(-1);
-const urls = [['/'], ['/demo'], ...docs.map(d => [d]), ...(posts.length ? [['/blog', latest]] : []), ...posts.map(p => [`/blog/${p.slug}`, p.updated ?? p.date])];
+const urls = [['/'], ...docs.map(d => [d]), ...(posts.length ? [['/blog', latest]] : []), ...posts.map(p => [`/blog/${p.slug}`, p.updated ?? p.date])];
 fs.writeFileSync(path.join(pub, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, d]) => `  <url><loc>${SITE}${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
 // llms.txt: a short guide to the site for AI tools (llmstxt.org). It lists the same pages as the sitemap.
 const meta = file => Object.fromEntries((/^<!--([\s\S]*?)-->/.exec(fs.readFileSync(file, 'utf8'))?.[1] ?? '').split('\n').map(l => /^\s*(\w+):\s*(.+?)\s*$/.exec(l)).filter(Boolean).map(m => [m[1], m[2]]));

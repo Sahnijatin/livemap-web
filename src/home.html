@@ -3,15 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LiveMap: mission control for your AI coding agents</title>
-<meta name="description" content="See every coding agent your team runs, live. LiveMap shows who is building what, in which files, and warns you before agents collide. Open it in your browser at app.livemap.in or run it on your machine.">
+<title>LiveMap: see and check what your AI coding agents build</title>
+<meta name="description" content="LiveMap shows what your AI coding agents are changing in your code, live, and checks it for security holes before you launch. Free to start with GitHub.">
 <link rel="canonical" href="https://www.livemap.in/">
-<meta property="og:title" content="LiveMap: mission control for your AI coding agents">
-<meta property="og:description" content="LiveMap checks that your AI did what it said it did, and warns you when two AIs change the same code. Free to start.">
+<meta property="og:title" content="LiveMap: see and check what your AI coding agents build">
+<meta property="og:description" content="LiveMap shows what your AI coding agents are changing in your code, live, and checks it for security holes before you launch. Free to start.">
 <meta property="og:image" content="https://www.livemap.in/images/og.jpg">
-<meta property="og:url" content="https://www.livemap.in">
+<meta property="og:url" content="https://www.livemap.in/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LiveMap">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.livemap.in/#org", "name": "LiveMap", "url": "https://www.livemap.in/", "sameAs": ["https://github.com/Sahnijatin/livemap"]}, {"@type": "WebSite", "name": "LiveMap", "url": "https://www.livemap.in/", "publisher": {"@id": "https://www.livemap.in/#org"}}, {"@type": "SoftwareApplication", "name": "LiveMap", "url": "https://app.livemap.in", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "description": "Shows what AI coding agents are changing in a project, live, and warns you when two of them change the same code.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free plan"}, "publisher": {"@id": "https://www.livemap.in/#org"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.livemap.in/#org", "name": "LiveMap", "url": "https://www.livemap.in/", "sameAs": ["https://github.com/Sahnijatin/livemap"]}, {"@type": "WebSite", "name": "LiveMap", "url": "https://www.livemap.in/", "publisher": {"@id": "https://www.livemap.in/#org"}}, {"@type": "SoftwareApplication", "name": "LiveMap", "url": "https://app.livemap.in", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "description": "LiveMap shows what your AI coding agents are changing in your code, live, and checks it for security holes before you launch.", "featureList": ["Live view of every branch and AI agent session", "Warnings when two agents change the same function or file", "A map of a GitHub repository: files, functions, database tables and API routes", "Breach Check: a security scan for AI-generated code, tested on a safe copy"], "softwareHelp": "https://www.livemap.in/docs", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free plan"}, "publisher": {"@id": "https://www.livemap.in/#org"}}]}</script>
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0d13" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230a7cff'/%3E%3Cstop offset='.5' stop-color='%23a64df0'/%3E%3Cstop offset='1' stop-color='%23ff8a00'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='10' fill='url(%23g)'/%3E%3C/svg%3E">
@@ -287,7 +289,7 @@ footer .legal{margin-top:48px;font-size:13px;color:var(--ink3)}
   </div>
   <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
     <div><h3>One view of every agent, across every repo.</h3><p>See what your team and its agents are working on today, without reading a single diff.</p>
-      <ul><li>Agents working, teammates online and overlaps at a glance</li><li>A plain-English change story on each pull request</li><li>The web app never stores your source code</li></ul>
+      <ul><li>Agents working, teammates online and overlaps at a glance</li><li>A plain-English change story on each pull request</li><li>The web app keeps no copy of your source code</li></ul>
       <a class="go" href="https://app.livemap.in">Sign up free &rarr;</a></div>
     <div class="shot"><img src="/assets/img/crop_live.jpg" width="1400" height="620" loading="lazy" alt="Agents working, teammates online and overlaps in one view"></div>
   </div>
@@ -310,7 +312,7 @@ footer .legal{margin-top:48px;font-size:13px;color:var(--ink3)}
 
 <section class="sec wrap" id="product">
   <div class="center rv"><span class="eyebrow">How it works</span><h2>Everything your agents do, in one live view.</h2></div>
-  <div class="ch rv" id="features"><div class="txt"><div class="k">Code</div><h3>Map your GitHub repos. Store no code.</h3><p>Open the map, schema, API and stack of your team's repositories in the browser. Choose per repository how much LiveMap reads, and your source code is never stored.</p></div>
+  <div class="ch rv" id="features"><div class="txt"><div class="k">Code</div><h3>Map your GitHub repos. Keep no copy of the code.</h3><p>Open the map, schema, API and stack of your team's repositories in the browser. Choose per repository how much LiveMap reads, and it keeps no copy of your source code.</p></div>
     <div class="vis"><div class="shot"><img src="/assets/img/crop_code.jpg" width="1400" height="730" loading="lazy" alt="The Code tab listing repositories and how much LiveMap reads from each"></div></div></div>
   <div class="ch flip rv"><div class="txt"><div class="k">On your machine</div><h3>Follow the build, then rewind it.</h3><p>Run LiveMap next to your agent and watch every file, function, route and table it touches, with the prompt behind each change. Drag the timeline back to see the project as it was at any moment.</p></div>
     <div class="vis"><div class="shot"><img src="/images/hero.png" width="1734" height="816" loading="lazy" alt="The LiveMap map following an agent as it writes a page, with a plain-English summary of the file"></div></div></div>
@@ -334,7 +336,7 @@ footer .legal{margin-top:48px;font-size:13px;color:var(--ink3)}
       <ul><li>Live activity, map and timeline</li><li>Schema, API and stack views</li><li>Steering, guardrails and export</li><li>A taste of Breach Check</li></ul>
       <div class="bot"><a class="btn line" href="https://app.livemap.in">Sign up free</a></div></div>
     <div class="pc"><h3>Pro</h3><div class="amt">$9<small>per month</small></div><p>Everything LiveMap does on your machine.</p>
-      <ul><li>Breach Check, with fixes handed to your agent</li><li>Agent Arena</li><li>Safety checks and cost tracking</li><li>Parallel sessions</li></ul>
+      <ul><li>Breach Check, with fixes handed to your agent</li><li>Safety checks and cost tracking</li><li>Parallel sessions</li></ul>
       <div class="bot"><a class="btn line" href="https://app.livemap.in/billing">Get Pro</a></div></div>
     <div class="pc hl"><h3>Team</h3><div class="amt">$15<small>per developer per month</small></div><p>Pro for everyone on the team, plus the team view.</p>
       <ul><li>Teammates' live sessions and overlaps</li><li>The team dashboard at app.livemap.in</li><li>Breach Check gates on pull requests</li><li>Viewers are free</li></ul>
@@ -346,7 +348,7 @@ footer .legal{margin-top:48px;font-size:13px;color:var(--ink3)}
 <section class="wrap rv"><div class="band">
   <div><span class="eyebrow">Open source</span><h2>Open at the core. Private by default.</h2><p class="sub">The core of LiveMap is open source under the MIT license. Read the code on GitHub.</p><div class="ctas" style="justify-content:flex-start"><a class="btn lg" href="https://github.com/Sahnijatin/livemap">View on GitHub</a></div></div>
   <ul>
-    <li><b>Your code stays yours</b>On your machine, LiveMap listens only on your own computer and nothing leaves it unless you turn on AI summaries. The web app never stores source code.</li>
+    <li><b>Your code stays yours</b>On your machine, LiveMap listens only on your own computer and nothing leaves it unless you turn on AI summaries. The web app keeps no copy of your code. Breach Check saves only the lines around each hole it finds, and the fix.</li>
     <li><b>Secrets stay secret</b>From .env files LiveMap keeps key names only, never values.</li>
     <li><b>You choose what it reads</b>In the web app, pick map and code, map only, or sessions only, for each repository.</li>
   </ul>
@@ -357,9 +359,9 @@ footer .legal{margin-top:48px;font-size:13px;color:var(--ink3)}
   <div class="faq rv">
     <details><summary>Do I need to install anything?</summary><div class="a">No. Open <a href="https://app.livemap.in">app.livemap.in</a> and sign in with GitHub to see your team's agents in the browser. To follow an agent on your own machine, run <code>npx livemap init</code> and then <code>npx livemap</code> in your project.</div></details>
     <details><summary>Which coding agents does it work with?</summary><div class="a">LiveMap sets up hooks for Claude Code, Codex, Cursor, Gemini CLI and Copilot CLI. Branches and pull requests from cloud agents such as Claude Code on the web, Copilot, Codex and Jules show up as lanes in the web app. Any other tool still shows up through the file changes it makes.</div></details>
-    <details><summary>Does my code leave my machine?</summary><div class="a">Not on its own. Locally, LiveMap runs on your computer and keeps its history in <code>~/.livemap</code>. Code goes to an AI provider only if you turn on AI summaries, and only to the provider you choose. The web app shows names, files and links between them, and never stores your source code.</div></details>
+    <details><summary>Does my code leave my machine?</summary><div class="a">Not on its own. Locally, LiveMap runs on your computer and keeps its history in <code>~/.livemap</code>. Code goes to an AI provider only if you turn on AI summaries, and only to the provider you choose. The web app shows names, files and links between them, and keeps no copy of your source code. Breach Check saves only the lines around each hole it finds, and the fix.</div></details>
     <details><summary>Is LiveMap open source?</summary><div class="a">The core is open source under the MIT license, on <a href="https://github.com/Sahnijatin/livemap">GitHub</a>. The web app and team features are not.</div></details>
-    <details><summary>Can I try it without signing in?</summary><div class="a">Yes. The <a href="/demo">live demo</a> replays a real agent session in your browser, and the web app has a <a href="https://app.livemap.in/?demo">sample data mode</a>.</div></details>
+    <details><summary>Can I try it without signing in?</summary><div class="a">Yes. The <a href="/demo">live demo</a> replays a sample agent session in your browser, and the web app has a <a href="https://app.livemap.in/?demo">sample data mode</a>.</div></details>
   </div>
 </section>
 
@@ -371,7 +373,7 @@ footer .legal{margin-top:48px;font-size:13px;color:var(--ink3)}
 
 <footer><div class="wrap">
   <div class="cols">
-    <div><a class="brand" href="/"><span class="mark" aria-hidden="true"></span>LiveMap</a><p class="lede">Mission control for your AI coding agents.</p></div>
+    <div><a class="brand" href="/"><span class="mark" aria-hidden="true"></span>LiveMap</a><p class="lede">LiveMap shows what your AI coding agents are changing in your code, live, and checks it for security holes before you launch.</p></div>
     <div><h4>Product</h4><a href="https://app.livemap.in">Web app</a><a href="https://www.npmjs.com/package/livemap">Command line</a><a href="#breach">Breach Check</a><a href="#pricing">Pricing</a></div>
     <div><h4>Try it</h4><a href="/demo">Live demo</a><a href="https://app.livemap.in/?demo">Sample data</a><a href="#faq">FAQ</a></div>
     <div><h4>Developers</h4><a href="/docs">Docs</a><a href="/blog">Blog</a><a href="/docs/connect">Connect your AI</a><a href="https://github.com/Sahnijatin/livemap">GitHub</a><a href="https://www.npmjs.com/package/livemap">npm</a></div>
