@@ -27,13 +27,14 @@ description: Scan a GitHub repository for open database tables, routes anyone ca
   <li><strong>Confirmed.</strong> LiveMap proved it: an attack on the safe copy got through.</li>
   <li><strong>Suspected.</strong> The code looks risky, but LiveMap could not prove it. Worth a look, and sometimes a false alarm.</li>
 </ul>
-<p>Open a finding to see what is wrong in plain words, where it is in the code, how it was tested and how to fix it. Accepting a finding as a known risk, with a reason and an end date, is done in LiveMap on your computer. On app.livemap.in, a finding stays open until it is fixed.</p>
+<p>Open a finding to see what is wrong in plain words, where it is in the code, how it was tested and how to fix it. Accepting a finding as a known risk, with a reason and an end date, comes with Pro, in the next version of LiveMap on your computer. On app.livemap.in, a finding stays open until it is fixed.</p>
 
 <h2>Fix what it finds</h2>
 <p>Each finding offers the ways to fix it that fit:</p>
 <ul>
   <li><span class="ui">Open fix PR</span> opens a pull request with a fix that was already tested.</li>
   <li><span class="ui">Write a fix</span> has LiveMap write a fix now, test it in a sandbox, then offer the pull request.</li>
+  <li><span class="ui">Send to agent</span> hands the finding to a coding agent. It shows only if you connected an agent in this browser earlier. New agents cannot be connected for now.</li>
   <li><span class="ui">Copy patch</span> copies the change so you can apply it yourself.</li>
 </ul>
 <p><span class="ui">Fix all</span> puts every available fix into one pull request. Nothing changes in your repository until you review and merge a pull request.</p>
@@ -48,7 +49,7 @@ description: Scan a GitHub repository for open database tables, routes anyone ca
 <p>A short checklist of what a well-built app of your kind has, and how much of it yours has done. LiveMap knows websites, iOS, Android, Expo and React Native apps, and AI apps.</p>
 
 <h2>Automatic scans and pull request checks</h2>
-<p>In the map's settings, under <span class="ui">AI and Breach Check</span>:</p>
+<p>In the map's settings, under <span class="ui">Breach Check</span>:</p>
 <ul>
   <li><strong>Scan every push.</strong> Scans again after each push.</li>
   <li><strong>Fix pull requests.</strong> Lets LiveMap open fix pull requests for this repository.</li>
@@ -56,27 +57,28 @@ description: Scan a GitHub repository for open database tables, routes anyone ca
 <p>With scans on, every pull request gets a status check named <strong>LiveMap Breach Check</strong>. It fails when the pull request adds a confirmed critical or high finding, so you can require it to pass before merging in GitHub's branch protection settings. For this the LiveMap for GitHub app needs <em>Commit statuses: read and write</em>.</p>
 
 <h2>AI and cost</h2>
-<p>Breach Check uses AI to review code and write fixes. Pick one in <span class="ui">AI and Breach Check</span>:</p>
+<p>Breach Check uses AI to review code and write fixes. The owner or an admin picks one in the map's settings, under <span class="ui">Your AI key</span>:</p>
 <div class="tbl"><table>
   <thead><tr><th>Choice</th><th>What it means</th></tr></thead>
   <tbody>
-    <tr><td><strong>LiveMap's model</strong></td><td>LiveMap runs the AI for you. Each team gets an allowance to try it ($3 a month, or $40 on the Team plan). Each scan is capped at $3.</td></tr>
+    <tr><td><strong>LiveMap's AI, by Anthropic</strong></td><td>LiveMap pays for it, and the code it reads goes to Anthropic. Each person gets $3 a month to try it, shared by all the free teams they own. On the Team plan it is $6 a month for each paid developer. Each scan is capped at $3.</td></tr>
     <tr><td><strong>The team's own key</strong></td><td>Paste an Anthropic or OpenAI API key. Your provider bills you directly. Each scan is capped at $5.</td></tr>
     <tr><td><strong>Off</strong></td><td>Code rules, secrets and packages only. No code is sent to an AI provider. Writing fixes needs an AI, so it is not available.</td></tr>
   </tbody>
 </table></div>
 
 <h2>Attack a running app</h2>
-<p>To attack a deployed app, such as a staging site, Breach Check runs in your own CI, where the app and its test accounts live.</p>
+<p>This comes with the next version of LiveMap on your computer, and needs the Team plan. To attack a deployed app, such as a staging site, Breach Check runs in your own CI, where the app and its test accounts live.</p>
 <ol class="steps">
   <li><p>On your computer, in the repository, add the Breach Check workflow:</p><pre><code>npx livemap breach init --ci</code></pre></li>
-  <li><p>On the Code page, turn on <span class="ui">Change story on each pull request</span> for the repository.</p></li>
-  <li><p>Make a hook token in the <span class="ui">Cloud agents</span> box on the Code page, and add it to your CI as a secret named <code>LIVEMAP_HOOK_TOKEN</code>.</p></li>
+  <li><p>On the Repositories page, turn on <span class="ui">Change story on each pull request</span> for the repository.</p></li>
+  <li><p>Make a hook token in the <span class="ui">Cloud agents</span> box on the Repositories page, and add it to your CI as a secret named <code>LIVEMAP_HOOK_TOKEN</code>.</p></li>
 </ol>
 <p>Each pull request's change story then shows what Breach Check found. Never point it at a production app with real users' data.</p>
 
 <h2>On your computer</h2>
-<p>LiveMap on your computer has Breach Check too, run from the Breach tab or with <code>npx livemap breach scan</code>. On the free plan it shows the full proof and fix for the first finding. Pro shows them for every finding. See <a href="/docs/plans">Plans and billing</a>.</p>
+<p>This comes with the next version. LiveMap on your computer then has Breach Check too, run from the Breach tab or with <code>npx livemap breach scan</code>. On the free plan it lists every finding and shows the first one in full. Pro shows the attack and the fix for every finding, applies fixes or hands them to your agent, and checks fixed holes again. See <a href="/docs/plans">Plans and billing</a>.</p>
+<p>If you have an AI key in Settings, or Claude Code, Codex or Gemini CLI installed, the scan's AI review sends source files to that AI. LiveMap says so before it starts, and <code>--no-ai</code> turns it off.</p>
 
 <h2>Common questions</h2>
 <h3>Is AI-generated code safe to launch?</h3>

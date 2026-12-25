@@ -1,11 +1,19 @@
 # livemap.in
 
-The LiveMap website and live demo.
+The LiveMap website.
 
 - `src/` holds the pages and the Vercel config. The docs at livemap.in/docs are in `src/docs/`: one file per page in `pages/`, with `layout.html` and `docs.css` around them.
-- `build/` holds the demo data and the scripts that assemble the site.
+- `build/` holds the sample session for the replay page and the scripts that assemble the site.
 
-On Vercel, `build/vercel-build.sh` builds LiveMap from source, embeds the demo session into its replay page, copies the pages and fonts, builds the docs with `build/docs.mjs`, takes the screenshots and writes everything to `public/`.
+On Vercel, `build/vercel-build.sh` builds LiveMap from source, embeds the sample session into the replay page, copies the pages and fonts, builds the docs with `build/docs.mjs`, takes the screenshots and writes everything to `public/`.
+
+The sentence that says what LiveMap is stands word for word in the home page's headline, description and footer, in the docs' footer and first page, and in the picture for shared links, `src/og.jpg`. After a change, draw that picture again with `node build/og.mjs <picture of the app>`.
+
+`livemap.in/demo` sends people to the web app's sample, `livemap.in/pricing` to the prices on the home page (`redirects` in `vercel.json`). `livemap.in/replay` plays a sample session in LiveMap for your computer. That session is scripted (`scripts/demo.mjs` in the LiveMap repository), so do not call it a real one.
+
+The home page's pictures of the web app are photographs of the app itself, with sample data. To take them again, build the app (`web` in the LiveMap cloud repository), serve its `web/dist` on your computer with `view/index.html` answering every `/view/…` address, and run `node build/app-shots.mjs <that address>`. It also puts each picture's size in the page. The sample has no page for Proof, so for that picture the script opens the app's own Proof page and gives it a made-up result.
+
+The docs' pictures come from the same script: `node build/app-shots.mjs <address> docs-` takes them all again, light and dark. Two of them leave out the app's line about which AI key Claim Check uses, because the pages say it in words.
 
 To preview the docs, run `node build/docs.mjs public` and open `public/docs/index.html` through any static server. The script stops with an error on a broken docs link, an em dash, or a page missing from the sidebar.
 

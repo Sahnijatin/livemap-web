@@ -5,6 +5,18 @@
   "outputDirectory": "public",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/pricing",
+      "destination": "/#pricing",
+      "permanent": false
+    },
+    {
+      "source": "/demo",
+      "destination": "https://app.livemap.in/?demo",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/missing/:place([a-z0-9-]+)",
@@ -31,7 +43,7 @@
       ]
     },
     {
-      "source": "/demo/fonts/(.*)",
+      "source": "/replay/fonts/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

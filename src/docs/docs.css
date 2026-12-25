@@ -8,7 +8,7 @@
   --grad:linear-gradient(90deg,var(--blue),var(--purple) 40%,var(--pink) 72%,var(--orange));
   --display:'Inter Display','Inter',system-ui,-apple-system,sans-serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JB',ui-monospace,Menlo,Consolas,monospace;
   --ease:cubic-bezier(.32,.72,0,1);--top:64px}
-[data-theme=light]{--bg:#ffffff;--soft:#f5f6f9;--surface:#ffffff;--line:rgba(17,20,28,.09);--ink:#0f1115;--ink2:#4c515b;--ink3:#636873;--btn:#0f1115;--btnink:#fff;
+:root:not([data-theme=dark]){--bg:#ffffff;--soft:#f5f6f9;--surface:#ffffff;--line:rgba(17,20,28,.09);--ink:#0f1115;--ink2:#4c515b;--ink3:#636873;--btn:#0f1115;--btnink:#fff;
   --link:#0069eb;--t-blue:#0069eb;--t-green:#00812a;--t-orange:#bc4d00;--t-red:#d9271c;--t-purple:#9a3fe3;color-scheme:light}
 [data-theme=dark]{--bg:#0b0d13;--soft:#12151d;--surface:#161a24;--line:rgba(255,255,255,.1);--ink:#f2f3f7;--ink2:#b4b9c4;--ink3:#8d93a0;--btn:#f2f3f7;--btnink:#0b0d13;
   --link:#5aa8ff;--t-blue:#5aa8ff;--t-green:#4cd07d;--t-orange:#ffa94d;--t-red:#ff6b61;--t-purple:#c79bff;color-scheme:dark}
@@ -34,7 +34,9 @@ nav.main a[aria-current=true]{font-weight:500}
 .tog:hover,.menu:hover{background:var(--soft);color:var(--ink)}
 .tog svg,.menu svg{width:18px;height:18px}
 .menu{display:none;margin-left:-8px}
-[data-theme=light] .sun,[data-theme=dark] .moon{display:none}
+/* Without scripts the page is light, and what only a script can do is left out. */
+:root:not([data-theme]) :is(.tog,.menu,#menu){display:none}
+:root:not([data-theme=dark]) .sun,[data-theme=dark] .moon{display:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;font:500 14.5px var(--sans);padding:9px 18px;white-space:nowrap;border:0;cursor:pointer;transition:transform .25s var(--ease)}
 .btn:hover{transform:translateY(-1px)}
 .btn.solid{background:var(--btn);color:var(--btnink)}
@@ -128,6 +130,7 @@ footer .cols{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:32px;font-
 footer .lede{color:var(--ink3);margin-top:14px;max-width:280px;line-height:1.5}
 footer h4{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px}
 footer .cols a{display:block;color:var(--ink2);margin-top:10px}
+footer .cols .brand{display:flex;margin-top:0;color:var(--ink)}
 footer .cols a:hover{color:var(--ink)}
 footer .legal{margin-top:48px;font-size:13px;color:var(--ink3)}
 
@@ -160,5 +163,5 @@ footer .legal{margin-top:48px;font-size:13px;color:var(--ink3)}
 /* Screenshots: one per theme, the other is hidden (and, being lazy, never fetched). */
 .shot{margin:22px 0 26px}
 .shot img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:var(--soft)}
-[data-theme=light] .shot .d,[data-theme=dark] .shot .l{display:none}
+:root:not([data-theme=dark]) .shot .d,[data-theme=dark] .shot .l{display:none}
 .shot figcaption{margin-top:8px;font-size:13px;color:var(--ink3)}

@@ -121,10 +121,10 @@ ${p.body.trim()}
   }));
 }
 
-// The sitemap: home, every docs page, and the blog once it has posts.
+// The sitemap: home, the replay (/demo only leads to the app), every docs page, and the blog once it has posts.
 const docs = fs.readdirSync(path.join(pub, 'docs')).filter(f => f.endsWith('.html')).sort().map(f => (f === 'index.html' ? '/docs' : `/docs/${f.slice(0, -5)}`));
 const latest = posts.map(p => p.updated ?? p.date).sort().at(-1);
-const urls = [['/'], ...docs.map(d => [d]), ...(posts.length ? [['/blog', latest]] : []), ...posts.map(p => [`/blog/${p.slug}`, p.updated ?? p.date])];
+const urls = [['/'], ['/replay'], ...docs.map(d => [d]), ...(posts.length ? [['/blog', latest]] : []), ...posts.map(p => [`/blog/${p.slug}`, p.updated ?? p.date])];
 fs.writeFileSync(path.join(pub, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, d]) => `  <url><loc>${SITE}${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
 // llms.txt: a short guide to the site for AI tools (llmstxt.org). It lists the same pages as the sitemap.
 const meta = file => Object.fromEntries((/^<!--([\s\S]*?)-->/.exec(fs.readFileSync(file, 'utf8'))?.[1] ?? '').split('\n').map(l => /^\s*(\w+):\s*(.+?)\s*$/.exec(l)).filter(Boolean).map(m => [m[1], m[2]]));
