@@ -11,13 +11,14 @@ node build/compose.mjs lm/dist build public/demo/replay.html
 cp src/home.html public/index.html
 cp src/demo.html public/demo/index.html
 cp src/missing.html public/missing.html
+cp src/signed-up.html public/signed-up.html
 cp -r src/assets public/assets
 cp src/robots.txt public/robots.txt
 node build/docs.mjs public
 node build/blog.mjs public
 # Vercel Web Analytics (cookieless page views) on the pages people land on.
 node -e 'const fs=require("fs");const tag="<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src=\"/_vercel/insights/script.js\"></script>";for(const f of ["public/index.html","public/missing.html","public/demo/index.html",...fs.readdirSync("public/docs").filter(n=>n.endsWith(".html")).map(n=>"public/docs/"+n),...fs.readdirSync("public/blog").filter(n=>n.endsWith(".html")).map(n=>"public/blog/"+n)]){const h=fs.readFileSync(f,"utf8");if(!h.includes("</head>"))throw new Error(f+": no </head>");fs.writeFileSync(f,h.replace("</head>",tag+"</head>"))}'
-# The Google tag (Tag Manager, which loads Google Analytics) on every page.
+# The Google tag (Tag Manager, which loads Google Analytics) and the cookie banner on every page.
 node build/google-tag.mjs public
 for w in 400 500 600 700; do cp "lm/ui/node_modules/@fontsource/geist-sans/files/geist-sans-latin-$w-normal.woff2" public/demo/fonts/; done
 cp lm/ui/node_modules/@fontsource/geist-mono/files/geist-mono-latin-500-normal.woff2 public/demo/fonts/
