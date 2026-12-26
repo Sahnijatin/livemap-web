@@ -27,7 +27,7 @@ description: Scan a GitHub repository for open database tables, routes anyone ca
   <li><strong>Confirmed.</strong> LiveMap proved it: an attack on the safe copy got through.</li>
   <li><strong>Suspected.</strong> The code looks risky, but LiveMap could not prove it. Worth a look, and sometimes a false alarm.</li>
 </ul>
-<p>Open a finding to see what is wrong in plain words, where it is in the code, how it was tested and how to fix it. Accepting a finding as a known risk, with a reason and an end date, comes with Pro, in the next version of LiveMap on your computer. On app.livemap.in, a finding stays open until it is fixed.</p>
+<p>Open a finding to see what is wrong in plain words, where it is in the code, how it was tested and how to fix it. Accepting a finding as a known risk, with a reason and an end date, comes with Pro, in LiveMap on your computer. On app.livemap.in, a finding stays open until it is fixed.</p>
 
 <h2>Fix what it finds</h2>
 <p>Each finding offers the ways to fix it that fit:</p>
@@ -68,7 +68,7 @@ description: Scan a GitHub repository for open database tables, routes anyone ca
 </table></div>
 
 <h2>Attack a running app</h2>
-<p>This comes with the next version of LiveMap on your computer, and needs the Team plan. To attack a deployed app, such as a staging site, Breach Check runs in your own CI, where the app and its test accounts live.</p>
+<p>This comes with LiveMap on your computer, and needs the Team plan. To attack a deployed app, such as a staging site, Breach Check runs in your own CI, where the app and its test accounts live.</p>
 <ol class="steps">
   <li><p>On your computer, in the repository, add the Breach Check workflow:</p><pre><code>npx livemap breach init --ci</code></pre></li>
   <li><p>On the Repositories page, turn on <span class="ui">Change story on each pull request</span> for the repository.</p></li>
@@ -77,7 +77,7 @@ description: Scan a GitHub repository for open database tables, routes anyone ca
 <p>Each pull request's change story then shows what Breach Check found. Never point it at a production app with real users' data.</p>
 
 <h2>On your computer</h2>
-<p>This comes with the next version. LiveMap on your computer then has Breach Check too, run from the Breach tab or with <code>npx livemap breach scan</code>. On the free plan it lists every finding and shows the first one in full. Pro shows the attack and the fix for every finding, applies fixes or hands them to your agent, and checks fixed holes again. See <a href="/docs/plans">Plans and billing</a>.</p>
+<p>LiveMap on your computer has Breach Check too, run from the Breach tab or with <code>npx livemap breach scan</code>. On the free plan it lists every finding and shows the first one in full. Pro shows the attack and the fix for every finding, applies fixes or hands them to your agent, and checks fixed holes again. See <a href="/docs/plans">Plans and billing</a>.</p>
 <p>If you have an AI key in Settings, or Claude Code, Codex or Gemini CLI installed, the scan's AI review sends source files to that AI. LiveMap says so before it starts, and <code>--no-ai</code> turns it off.</p>
 
 <h2>Common questions</h2>
