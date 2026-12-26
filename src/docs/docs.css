@@ -133,6 +133,7 @@ footer .cols a{display:block;color:var(--ink2);margin-top:10px}
 footer .cols .brand{display:flex;margin-top:0;color:var(--ink)}
 footer .cols a:hover{color:var(--ink)}
 footer .legal{margin-top:48px;font-size:13px;color:var(--ink3)}
+footer .legal a{color:var(--ink2)}
 
 @media (max-width:1180px){
   .layout{grid-template-columns:220px minmax(0,1fr);gap:44px}
