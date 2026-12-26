@@ -46,8 +46,8 @@ description: What LiveMap reads, keeps and sends, in the web app and on your com
 <ul>
   <li>LiveMap runs only on your computer and listens only to your own machine. It has no telemetry.</li>
   <li>Nothing leaves your computer until you use a feature that sends it. AI summaries and Ask are off until you turn them on, and send code to the provider you choose. <code>--pull</code> contacts your git remote.</li>
-  <li>With the next version: a Breach Check scan sends the names and versions of your packages to a public database of known holes. If you have an AI key, or Claude Code, Codex or Gemini CLI installed, its AI review also sends source files to that AI. LiveMap says so before it starts, and <code>--no-ai</code> turns it off.</li>
-  <li>With the next version: sharing with your team sends your branches, the names of changed files and functions, file claims, accepted notes, session titles (the first 80 characters of your first prompt) and hand-offs with up to 600 characters each of your last prompt and of the agent's last message. LiveMap masks what looks like a key. Turn off <span class="ui">Share session titles</span> to leave out what was asked and said. It sends no files and no diffs.</li>
+  <li>A Breach Check scan sends the names and versions of your packages to a public database of known holes. If you have an AI key, or Claude Code, Codex or Gemini CLI installed, its AI review also sends source files to that AI. LiveMap says so before it starts, and <code>--no-ai</code> turns it off.</li>
+  <li>Sharing with your team sends your branches, the names of changed files and functions, file claims, accepted notes, session titles (the first 80 characters of your first prompt) and hand-offs with up to 600 characters each of your last prompt and of the agent's last message. LiveMap masks what looks like a key. Turn off <span class="ui">Share session titles</span> to leave out what was asked and said. It sends no files and no diffs.</li>
   <li>History is kept in <code>~/.livemap</code>, readable only by you, up to 200 MB per project.</li>
   <li>From <code>.env</code> files LiveMap keeps the key names only, never the values.</li>
 </ul>

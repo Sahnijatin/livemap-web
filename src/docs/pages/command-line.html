@@ -6,13 +6,13 @@ description: Run npx livemap to watch AI coding agents edit your project live, r
 <h1>Watch AI coding agents work on your computer</h1>
 <p class="lead">LiveMap also runs on your own computer, next to your coding agents. It sees every edit the moment it happens, before anything is committed, and lets you rewind, steer or pause the agent. Nothing leaves your computer unless you ask for it.</p>
 
-<div class="callout"><span class="t">What "next version" means</span><p>These pages also describe the next version of the <code>livemap</code> package. Anything marked <em>next version</em> is not in the one that <code>npx livemap</code> gives you today.</p></div>
+<div class="callout"><span class="t">Version 0.3.0 or newer</span><p>These pages describe LiveMap 0.3.0. <code>npx livemap@latest</code> gives you the newest version.</p></div>
 
 <h2>What you need</h2>
 <ul>
   <li>Node.js 20 or later. Check with <code>node --version</code>.</li>
   <li>A project folder, ideally a git repository.</li>
-  <li>A coding agent: Claude Code, Codex or Cursor. Gemini CLI and GitHub Copilot CLI <em>(next version)</em>.</li>
+  <li>A coding agent: Claude Code, Codex or Cursor. Gemini CLI and GitHub Copilot CLI.</li>
 </ul>
 
 <h2>Start it</h2>
@@ -26,14 +26,14 @@ description: Run npx livemap to watch AI coding agents edit your project live, r
 <div class="tbl"><table>
   <thead><tr><th>Agent</th><th>What <code>init</code> changes</th><th>Anything else?</th></tr></thead>
   <tbody>
-    <tr><td>Claude Code</td><td><code>.claude/settings.local.json</code><br><code>.mcp.json</code> <em>(next version)</em></td><td>No</td></tr>
-    <tr><td>Codex</td><td><code>.codex/hooks.json</code><br><code>.codex/config.toml</code> <em>(next version)</em></td><td>Run <code>/hooks</code> in Codex once to turn the hooks on</td></tr>
-    <tr><td>Cursor</td><td><code>.cursor/hooks.json</code><br><code>.cursor/mcp.json</code> <em>(next version)</em></td><td>No</td></tr>
-    <tr><td>Gemini CLI <em>(next version)</em></td><td><code>.gemini/settings.json</code></td><td>Approve the hooks when Gemini asks</td></tr>
-    <tr><td>GitHub Copilot CLI <em>(next version)</em></td><td>Uses the Claude Code hooks and <code>.mcp.json</code></td><td>No</td></tr>
+    <tr><td>Claude Code</td><td><code>.claude/settings.local.json</code><br><code>.mcp.json</code></td><td>No</td></tr>
+    <tr><td>Codex</td><td><code>.codex/hooks.json</code><br><code>.codex/config.toml</code></td><td>Run <code>/hooks</code> in Codex once to turn the hooks on</td></tr>
+    <tr><td>Cursor</td><td><code>.cursor/hooks.json</code><br><code>.cursor/mcp.json</code></td><td>No</td></tr>
+    <tr><td>Gemini CLI</td><td><code>.gemini/settings.json</code></td><td>Approve the hooks when Gemini asks</td></tr>
+    <tr><td>GitHub Copilot CLI</td><td>Uses the Claude Code hooks and <code>.mcp.json</code></td><td>No</td></tr>
   </tbody>
 </table></div>
-<p>The second file for each agent gives it LiveMap's tools, so it can look things up in the map. A project with a <code>.vscode</code> folder gets <code>.vscode/mcp.json</code> for the same reason. To leave those out, add <code>--no-mcp</code> <em>(next version)</em>.</p>
+<p>The second file for each agent gives it LiveMap's tools, so it can look things up in the map. A project with a <code>.vscode</code> folder gets <code>.vscode/mcp.json</code> for the same reason. To leave those out, add <code>--no-mcp</code>.</p>
 <p>To take the hooks out again, run <code>npx livemap init --remove</code>. It puts back what it changed.</p>
 
 <h2>What you can do here</h2>
@@ -44,7 +44,7 @@ description: Run npx livemap to watch AI coding agents edit your project live, r
   <li><strong>AI summaries.</strong> Optional one-line explanations of each change. Off by default. Turn them on in Settings with your own AI key. LiveMap then sends the code they need to that AI provider.</li>
 </ul>
 
-<h3>With the next version</h3>
+<h3>Guardrails, parallel sessions, security and cost</h3>
 <ul>
   <li><strong>Guardrails.</strong> Rules that stop an agent before it changes certain files or runs certain commands, and a checkpoint when a session spends past an amount you set. They live in <code>.livemap/guardrails.json</code>, so you can commit them for the whole team.</li>
   <li><strong>Parallel sessions.</strong> Run agents in separate git worktrees and the Sessions tab shows each one as a lane, with overlaps, file claims, hand-offs and a suggested merge order.</li>
@@ -54,7 +54,7 @@ description: Run npx livemap to watch AI coding agents edit your project live, r
 <p>All of these are free, except parts of Breach Check. See <a href="/docs/plans">Plans and billing</a>.</p>
 
 <h2>Share with your team</h2>
-<p>This comes with the next version. Your teammates then see your agents live on app.livemap.in, and you see theirs. It works on every plan.</p>
+<p>Your teammates see your agents live on app.livemap.in, and you see theirs. It works on every plan.</p>
 <ol class="steps">
   <li><p>In LiveMap, open <span class="ui">Settings</span> and click <span class="ui">Share with team</span>.</p></li>
   <li><p>If asked, sign in with GitHub. Your browser opens; come back to LiveMap when it says you are signed in.</p></li>
@@ -71,10 +71,10 @@ description: Run npx livemap to watch AI coding agents edit your project live, r
     <tr><td><code>npx livemap --port 5000</code></td><td>Use another port. The default is 4317</td></tr>
     <tr><td><code>npx livemap --pull</code></td><td>Pull from the remote every 15 seconds, for agents that push from elsewhere</td></tr>
     <tr><td><code>npx livemap --no-history</code></td><td>Do not record history this time</td></tr>
-    <tr><td><code>npx livemap story</code> <em>(next version)</em></td><td>Write the change story of the current branch</td></tr>
+    <tr><td><code>npx livemap story</code></td><td>Write the change story of the current branch</td></tr>
     <tr><td><code>npx livemap export</code></td><td>Save the history as one HTML file you can share as a replay</td></tr>
-    <tr><td><code>npx livemap breach scan</code> <em>(next version)</em></td><td>Run Breach Check from the terminal</td></tr>
-    <tr><td><code>npx livemap team status</code> <em>(next version)</em></td><td>Show which team you share with</td></tr>
+    <tr><td><code>npx livemap breach scan</code></td><td>Run Breach Check from the terminal</td></tr>
+    <tr><td><code>npx livemap team status</code></td><td>Show which team you share with</td></tr>
     <tr><td><code>npx livemap --help</code></td><td>List every command</td></tr>
   </tbody>
 </table></div>
