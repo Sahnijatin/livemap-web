@@ -12,4 +12,5 @@
 ## Start here
 
 - [Home page](https://www.livemap.in/): what LiveMap does, prices and common questions
-- [Live demo](https://www.livemap.in/demo): a replay of a sample agent session
+- [Live demo](https://www.livemap.in/demo): the real app with a made-up team, no sign-in
+- [Replay](https://www.livemap.in/replay): a sample agent session in LiveMap on a computer

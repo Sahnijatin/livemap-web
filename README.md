@@ -1,11 +1,19 @@
 # livemap.in
 
-The LiveMap website and live demo.
+The LiveMap website.
 
 - `src/` holds the pages and the Vercel config. The docs at livemap.in/docs are in `src/docs/`: one file per page in `pages/`, with `layout.html` and `docs.css` around them.
-- `build/` holds the demo data and the scripts that assemble the site.
+- `build/` holds the sample session for the replay page and the scripts that assemble the site.
 
-On Vercel, `build/vercel-build.sh` builds LiveMap from source, embeds the demo session into its replay page, copies the pages and fonts, builds the docs with `build/docs.mjs`, takes the screenshots and writes everything to `public/`.
+On Vercel, `build/vercel-build.sh` builds LiveMap from source, embeds the sample session into the replay page, copies the pages and fonts, builds the docs with `build/docs.mjs`, takes the screenshots and writes everything to `public/`.
+
+The sentence that says what LiveMap is stands word for word in the home page's headline, description and footer, in the docs' footer and first page, and in the picture for shared links, `src/og.jpg`. After a change, draw that picture again with `node build/og.mjs <picture of the app>`.
+
+`livemap.in/demo` sends people to the web app's sample, `livemap.in/pricing` to the prices on the home page (`redirects` in `vercel.json`). `livemap.in/replay` plays a sample session in LiveMap for your computer. That session is scripted (`scripts/demo.mjs` in the LiveMap repository), so do not call it a real one.
+
+The home page's pictures of the web app are photographs of the app itself, with sample data. To take them again, build the app (`web` in the LiveMap cloud repository), serve its `web/dist` on your computer with `view/index.html` answering every `/view/…` address, and run `node build/app-shots.mjs <that address>`. It also puts each picture's size in the page. The sample has no page for Proof, so for that picture the script opens the app's own Proof page and gives it a made-up result.
+
+The docs' pictures come from the same script: `node build/app-shots.mjs <address> docs-` takes them all again, light and dark. Two of them leave out the app's line about which AI key Claim Check uses, because the pages say it in words.
 
 To preview the docs, run `node build/docs.mjs public` and open `public/docs/index.html` through any static server. The script stops with an error on a broken docs link, an em dash, or a page missing from the sidebar.
 
@@ -17,4 +25,4 @@ The blog at livemap.in/blog is in `src/blog/`: one file per post in `posts/`, na
 
 `src/signed-up.html` counts sign-ups (the `sign_up` event). The web app (livemap-cloud, `web/src/signUp.ts`) opens it in a hidden frame once per new account, so Google's code never runs in the web app.
 
-Free tools at livemap.in/tools are in `src/tools/`, one file each, built by `build/tools.mjs` after the blog. The security headers check posts the typed address to `api/site-check.mjs`, a Vercel function. `lib/safe-fetch.mjs` decides what it may connect to: read its first lines before changing it, because it fetches addresses typed by strangers. Test with `node --test test/*.test.mjs`. The limits in the function are per instance; a firewall rule on the Vercel project (rate limit on `/api/site-check`, by visitor address) is what holds across instances. When what it reads or keeps changes, update `src/docs/pages/privacy.html`.
+Landing pages are in `src/landing/`, one file each, built by `build/landing.mjs` after the blog: `src/landing/breach-check.html` becomes livemap.in/breach-check. That page posts the typed address to `https://app.livemap.in/api/breach/site` (livemap-cloud, `src/hosted/siteReport.ts`), which answers livemap.in with the counts only. The report needs an account. When what it reads or keeps changes, update `src/docs/pages/privacy.html` and `src/legal/privacy.html`.

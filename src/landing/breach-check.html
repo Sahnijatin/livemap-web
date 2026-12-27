@@ -1,0 +1,150 @@
+<!--
+title: Breach Check: Free Website Security Check
+description: Type your website and see what it shows to anyone from the outside. Then connect GitHub to have the code behind it checked for security holes.
+name: Breach Check
+updated: 2026-12-27
+-->
+<main id="main" class="doc land">
+  <section class="hero">
+    <span class="eyebrow">Breach Check</span>
+    <h1>Is your website safe from the outside?</h1>
+    <p class="lead">Type your address for a free website security check. Breach Check looks at what your site shows to anyone, and prepares a report on what to fix.</p>
+    <form id="check" class="ask" novalidate>
+      <label class="hide" for="address">Your website address</label>
+      <input id="address" type="text" inputmode="url" autocomplete="url" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="yourwebsite.com" maxlength="300">
+      <button class="btn solid" type="submit">Check my website</button>
+    </form>
+    <p class="fine">Takes a few seconds. We only read your front page, like any visitor, and don’t save the address. <a href="/privacy#website-check">What we keep</a></p>
+    <noscript><p class="fine">The check needs JavaScript. You can also <a href="https://app.livemap.in/breach-report">sign up and check there</a>.</p></noscript>
+    <div id="message" class="message" role="status" hidden></div>
+  </section>
+
+  <section id="result" class="result" aria-labelledby="score" tabindex="-1" hidden>
+    <div class="sum">
+      <p class="for" id="for"></p>
+      <h2 id="score"></h2>
+      <p id="says"></p>
+      <button class="btn solid" type="button" id="open">Sign up free to see the report</button>
+      <p class="fine">The free account uses your GitHub sign-in. No card.</p>
+    </div>
+    <div class="locked">
+      <h3>In your report</h3>
+      <ul id="names"></ul>
+    </div>
+  </section>
+
+  <section class="two" aria-labelledby="two">
+    <h2 id="two">Two ways to check</h2>
+    <div class="cards">
+      <div class="way">
+        <h3>From the outside</h3>
+        <p>What any visitor, or attacker, can see without signing in. All it needs is your address.</p>
+        <ul><li>Whether visitors’ connections are protected</li><li>Whether cookies can be stolen</li><li>Whether others can send email in your name</li><li>What to fix first, written for your AI</li></ul>
+        <button class="btn line" type="button" id="up">Check my website</button>
+      </div>
+      <div class="way full">
+        <h3>The full report</h3>
+        <p>Reads the code behind your website, where the serious holes are. Then it attacks a safe copy, never your live app.</p>
+        <ul><li>Database tables anyone can read</li><li>Pages that never ask who you are</li><li>Leaked keys and old packages</li><li>Fixes to review and merge</li></ul>
+        <a class="btn solid" id="code" href="https://app.livemap.in/breach-report#code">Connect GitHub</a>
+        <p class="fine">Prefer your own computer? Run <code>npx livemap breach scan</code> in your project. If you have Claude Code, Codex or Gemini CLI, it uses that for the AI review.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="see">
+    <div>
+      <h2>Each hole, with proof and a fix</h2>
+      <p>The full report says what is wrong in plain words, where it is, and how it was tested. Confirmed means an attack on the safe copy got through.</p>
+      <p><a href="/docs/breach-check">How Breach Check works</a></p>
+    </div>
+    <picture><source media="(max-width:520px)" srcset="/assets/img/finding_phone.jpg" data-dark="/assets/img/finding_dark_phone.jpg" width="740" height="978"><img src="/assets/img/finding.jpg" data-dark="/assets/img/finding_dark.jpg" width="1200" height="957" loading="lazy" alt="A Breach Check finding in LiveMap with sample data: any customer can read another customer's invoice"></picture>
+  </section>
+
+  <article class="read">
+    <h2 id="what-we-check">What the outside check looks at</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Check</th><th>What can go wrong without it</th></tr></thead>
+      <tbody>
+        <tr><td><strong>HTTPS</strong></td><td>Someone on the same network reads or changes what your visitors see and type</td></tr>
+        <tr><td><strong>Security headers</strong></td><td>Another site frames your page to steal clicks, or a sneaked-in script runs</td></tr>
+        <tr><td><strong>Cookies</strong></td><td>A sign-in cookie is stolen</td></tr>
+        <tr><td><strong>Email protection</strong></td><td>Someone sends email that looks like it came from you</td></tr>
+        <tr><td><strong>Files loaded over http://</strong></td><td>A script or frame is swapped on its way to your visitor</td></tr>
+        <tr><td><strong>Software versions</strong></td><td>Your site tells attackers which known holes to try</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="limits">What it can’t see from the outside</h2>
+    <p>A website can pass every outside check and still let one customer read another customer’s orders. That hole is in the code, so it takes the full report to find it. Neither one is a certified security audit, and both can miss things.</p>
+
+    <h2 id="questions">Common questions</h2>
+    <h3>Is it free?</h3>
+    <p>Yes. The outside report is free with a LiveMap account. The free plan also includes $3 of AI a month for checking your code. <a href="/#pricing">See the plans</a>.</p>
+    <h3>Will it harm my website?</h3>
+    <p>No. The outside check loads your front page and follows its redirects, like a browser. It doesn’t attack the site, guess passwords or look for hidden pages. The full report attacks a copy, not your live app.</p>
+    <h3>Can I check a website that isn’t mine?</h3>
+    <p>The outside check only shows what the site already sends to every visitor, so yes. The full report needs access to the code on GitHub.</p>
+    <h3>Why couldn’t you check my site?</h3>
+    <p>Some sites turn away automatic visitors, or show a “prove you’re human” page. We don’t try to get around that.</p>
+    <h3>I built my app with AI. Where do I start?</h3>
+    <p>With the full report. Apps built with AI often work well and still leave a database table open. LiveMap shows what your AI coding agents are changing in your code, live, and checks it for security holes before you launch.</p>
+    <p class="fine">Updated <time datetime="%UPDATED%">%UPDATED_HUMAN%</time></p>
+  </article>
+</main>
+<script>
+(function () {
+  var APP = 'https://app.livemap.in';
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('check'), box = $('address'), button = form.querySelector('button'), message = $('message'), result = $('result');
+  var NAMES = ['HTTPS', 'Strict-Transport-Security', 'Content-Security-Policy', 'Framing by other sites', 'File type guessing', 'Cookies', 'Email protection', 'Files over http://', 'Referrer-Policy', 'Permissions-Policy', 'Software versions'];
+  var REASON = /^(empty|invalid|port|private)$/;
+  var host = '';
+  var smooth = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
+  // Counts that a check ran and what was clicked. Never the address.
+  function count(name, data) { if (window.va) window.va('event', data ? { name: name, data: data } : { name: name }); }
+  function say(text, bad) { message.textContent = text; message.className = 'message' + (bad ? ' bad' : ''); message.hidden = !text; }
+  function things(n) { return n + (n === 1 ? ' thing' : ' things'); }
+
+  NAMES.forEach(function (n) { var li = document.createElement('li'); li.textContent = n; $('names').appendChild(li); });
+
+  function show(r) {
+    host = r.host;
+    $('for').textContent = r.host;
+    $('score').textContent = r.fail ? 'We found ' + things(r.fail) + ' to fix' : r.warn ? 'We found ' + things(r.warn) + ' to improve' : 'All ' + r.total + ' outside checks passed';
+    $('says').textContent = r.fail || r.warn
+      ? r.pass + ' of ' + r.total + ' checks passed' + (r.fail && r.warn ? ', and ' + r.warn + ' could be better' : '') + '. Your report says what each one is and how to fix it.'
+      : 'Your report has the details. The holes that hurt most are in the code, and those don’t show from here.';
+    result.hidden = false; say('');
+    result.focus({ preventScroll: true });
+    result.scrollIntoView({ block: 'center', behavior: smooth });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (button.disabled) return;
+    result.hidden = true; box.removeAttribute('aria-invalid');
+    button.disabled = true; button.textContent = 'Checking…'; say('Looking at your front page. This takes a few seconds.');
+    fetch(APP + '/api/breach/site', { method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ url: box.value }) })
+      .then(function (res) { return res.json().then(function (r) { return { ok: res.ok, r: r }; }); })
+      .then(function (a) {
+        if (a.ok) { show(a.r); count('Breach Check', { result: 'shown' }); return; }
+        say(a.r.error || 'Something went wrong. Try again in a minute.', true); count('Breach Check', { result: 'not shown' });
+        if (REASON.test(a.r.code)) { box.setAttribute('aria-invalid', 'true'); box.focus(); }
+      })
+      .catch(function () { say('We couldn’t reach our checker. Check your connection and try again.', true); })
+      .then(function () { button.disabled = false; button.textContent = 'Check my website'; });
+  });
+
+  // A button, not a link: Google Analytics records the links people follow, and this one holds the address.
+  $('open').addEventListener('click', function () { count('Breach Check: see report'); location.assign(APP + '/breach-report#site=' + encodeURIComponent(host)); });
+  $('code').addEventListener('click', function () { count('Breach Check: connect GitHub'); });
+  $('up').addEventListener('click', function () { form.scrollIntoView({ block: 'center', behavior: smooth }); box.focus({ preventScroll: true }); });
+
+  // The picture follows the light or dark switch.
+  var pics = [].slice.call(document.querySelectorAll('.see [data-dark]')).map(function (el) { var a = el.tagName === 'SOURCE' ? 'srcset' : 'src'; return { el: el, a: a, light: el.getAttribute(a), dark: el.dataset.dark }; });
+  function paint() { var d = document.documentElement.dataset.theme === 'dark'; pics.forEach(function (p) { p.el.setAttribute(p.a, d ? p.dark : p.light); }); }
+  paint(); new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+})();
+</script>
