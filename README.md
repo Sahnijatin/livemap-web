@@ -26,3 +26,5 @@ The blog at livemap.in/blog is in `src/blog/`: one file per post in `posts/`, na
 `src/signed-up.html` counts sign-ups (the `sign_up` event). The web app (livemap-cloud, `web/src/signUp.ts`) opens it in a hidden frame once per new account, so Google's code never runs in the web app.
 
 Landing pages are in `src/landing/`, one file each, built by `build/landing.mjs` after the blog: `src/landing/<name>.html` becomes livemap.in/<name>.
+
+livemap.in/claude-skills lists skills from `src/landing/claude-skills.json`, with our own words for each. After a change to that list, run `node build/skills.mjs check`: it downloads every repository in the list, stops if a skill is gone, dates the check and writes the list into the page. `node build/skills.mjs` alone only writes the page. "Add to project" opens app.livemap.in/add-skill (livemap-cloud, `web/src/addSkill.tsx`), which takes skills from repositories of up to 20 MB.

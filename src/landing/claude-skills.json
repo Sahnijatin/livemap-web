@@ -1,0 +1,137 @@
+{
+  "checked": "2026-12-27",
+  "topics": [
+    {
+      "id": "design",
+      "name": "Design"
+    },
+    {
+      "id": "plan",
+      "name": "Planning and coding"
+    },
+    {
+      "id": "test",
+      "name": "Testing and fixing"
+    },
+    {
+      "id": "security",
+      "name": "Security"
+    },
+    {
+      "id": "web",
+      "name": "Web apps"
+    },
+    {
+      "id": "data",
+      "name": "Databases and sign-in"
+    },
+    {
+      "id": "mobile",
+      "name": "Mobile apps"
+    },
+    {
+      "id": "documents",
+      "name": "Documents"
+    },
+    {
+      "id": "marketing",
+      "name": "Marketing"
+    },
+    {
+      "id": "ai",
+      "name": "AI and agents"
+    }
+  ],
+  "makers": {
+    "anthropics/skills": "Anthropic",
+    "vercel-labs/agent-skills": "Vercel",
+    "supabase/agent-skills": "Supabase",
+    "stripe/ai": "Stripe",
+    "cloudflare/skills": "Cloudflare",
+    "expo/skills": "Expo",
+    "flutter/skills": "Flutter team",
+    "firebase/agent-skills": "Firebase",
+    "neondatabase/agent-skills": "Neon",
+    "prisma/skills": "Prisma",
+    "better-auth/skills": "Better Auth",
+    "huggingface/skills": "Hugging Face",
+    "hashicorp/agent-skills": "HashiCorp",
+    "microsoft/playwright-cli": "Microsoft",
+    "remotion-dev/skills": "Remotion",
+    "getsentry/skills": "Sentry",
+    "trailofbits/skills": "Trail of Bits",
+    "obra/superpowers": "Jesse Vincent",
+    "mattpocock/skills": "Matt Pocock",
+    "coreyhaines31/marketingskills": "Corey Haines",
+    "twostraws/SwiftUI-Agent-Skill": "Paul Hudson",
+    "Dimillian/Skills": "Thomas Ricouard"
+  },
+  "skills": [
+    {"topic":"design","repo":"anthropics/skills","path":"skills/frontend-design","title":"Frontend design","text":"Helps the agent choose type, color and layout on purpose, so pages look less like a template.","name":"frontend-design","branch":"main","files":2,"scripts":false,"license":"Apache 2.0"},
+    {"topic":"design","repo":"vercel-labs/agent-skills","path":"skills/web-design-guidelines","title":"Web design guidelines","text":"Checks your screens against Vercel’s interface rules, accessibility included.","name":"web-design-guidelines","branch":"main","files":2,"scripts":false,"license":null},
+    {"topic":"design","repo":"anthropics/skills","path":"skills/theme-factory","title":"Theme factory","text":"Ten ready themes of colors and fonts for slides, documents and web pages.","name":"theme-factory","branch":"main","files":13,"scripts":false,"license":"Apache 2.0"},
+    {"topic":"design","repo":"anthropics/skills","path":"skills/canvas-design","title":"Canvas design","text":"Makes posters and other still artwork as PNG or PDF files.","name":"canvas-design","branch":"main","files":83,"scripts":false,"license":"Apache 2.0"},
+    {"topic":"design","repo":"remotion-dev/skills","path":"skills/remotion-best-practices","title":"Remotion","text":"Makes videos from code: captions, maps, sound and the final export.","name":"remotion-best-practices","branch":"main","files":130,"scripts":true,"license":null},
+    {"topic":"plan","repo":"obra/superpowers","path":"skills/brainstorming","title":"Brainstorming","text":"Asks what you really want, and agrees on a design with you, before any code is written.","name":"brainstorming","branch":"main","files":8,"scripts":true,"license":"MIT"},
+    {"topic":"plan","repo":"obra/superpowers","path":"skills/writing-plans","title":"Writing plans","text":"Turns a finished idea into a step-by-step plan the agent can follow.","name":"writing-plans","branch":"main","files":1,"scripts":false,"license":"MIT"},
+    {"topic":"plan","repo":"mattpocock/skills","path":"skills/productivity/grilling","title":"Grilling","text":"Questions your plan one point at a time until the weak spots show.","name":"grilling","branch":"main","files":2,"scripts":false,"license":"MIT"},
+    {"topic":"plan","repo":"mattpocock/skills","path":"skills/engineering/prototype","title":"Prototype","text":"Builds a quick throwaway version to answer one design question.","name":"prototype","branch":"main","files":4,"scripts":false,"license":"MIT"},
+    {"topic":"plan","repo":"getsentry/skills","path":"skills/agents-md","title":"AGENTS.md writer","text":"Writes a short AGENTS.md or CLAUDE.md, so every agent starts with your project’s rules.","name":"agents-md","branch":"main","files":3,"scripts":false,"license":"Apache 2.0"},
+    {"topic":"plan","repo":"getsentry/skills","path":"skills/code-simplifier","title":"Code simplifier","text":"Tidies code that was just written, without changing what it does.","name":"code-simplifier","branch":"main","files":1,"scripts":false,"license":"Apache 2.0"},
+    {"topic":"plan","repo":"trailofbits/skills","path":"plugins/modern-python/skills/modern-python","title":"Modern Python","text":"Sets up Python projects with uv, ruff and ty in place of older tools.","name":"modern-python","branch":"main","files":14,"scripts":false,"license":"CC BY-SA 4.0"},
+    {"topic":"plan","repo":"mattpocock/skills","path":"skills/misc/git-guardrails-claude-code","title":"Git guardrails","text":"Stops Claude Code from running dangerous git commands, such as a hard reset or a push.","name":"git-guardrails-claude-code","branch":"main","files":3,"scripts":true,"license":"MIT"},
+    {"topic":"test","repo":"obra/superpowers","path":"skills/systematic-debugging","title":"Systematic debugging","text":"Makes the agent find the cause of a bug before it tries a fix.","name":"systematic-debugging","branch":"main","files":6,"scripts":true,"license":"MIT"},
+    {"topic":"test","repo":"obra/superpowers","path":"skills/test-driven-development","title":"Test-driven development","text":"Writes a failing test first, then the code that makes it pass.","name":"test-driven-development","branch":"main","files":2,"scripts":false,"license":"MIT"},
+    {"topic":"test","repo":"obra/superpowers","path":"skills/verification-before-completion","title":"Verification before completion","text":"The agent has to run the checks and read the result before it says “done”.","name":"verification-before-completion","branch":"main","files":1,"scripts":false,"license":"MIT"},
+    {"topic":"test","repo":"anthropics/skills","path":"skills/webapp-testing","title":"Web app testing","text":"Opens your local web app in a real browser with Playwright, clicks through it and takes screenshots.","name":"webapp-testing","branch":"main","files":6,"scripts":true,"license":"Apache 2.0"},
+    {"topic":"test","repo":"microsoft/playwright-cli","path":"skills/playwright-cli","title":"Playwright CLI","text":"Drives a browser from the command line and works with your Playwright tests.","name":"playwright-cli","branch":"main","files":11,"scripts":false,"license":"Apache 2.0"},
+    {"topic":"test","repo":"getsentry/skills","path":"skills/find-bugs","title":"Find bugs","text":"Looks through the changes on your branch for bugs and security holes.","name":"find-bugs","branch":"main","files":1,"scripts":false,"license":"Apache 2.0"},
+    {"topic":"security","repo":"getsentry/skills","path":"skills/security-review","title":"Security review","text":"Reviews code for common holes such as injection and missing sign-in checks, and says how sure it is.","name":"security-review","branch":"main","files":23,"scripts":false,"license":"CC BY-SA 4.0"},
+    {"topic":"security","repo":"getsentry/skills","path":"skills/skill-scanner","title":"Skill scanner","text":"Checks another skill for hidden instructions, harmful scripts and too many permissions.","name":"skill-scanner","branch":"main","files":5,"scripts":true,"license":"Apache 2.0"},
+    {"topic":"security","repo":"getsentry/skills","path":"skills/gha-security-review","title":"GitHub Actions security review","text":"Looks for ways an outsider could abuse your GitHub workflows.","name":"gha-security-review","branch":"main","files":10,"scripts":false,"license":"Apache 2.0"},
+    {"topic":"security","repo":"trailofbits/skills","path":"plugins/differential-review/skills/differential-review","title":"Differential review","text":"Reviews only what changed in a pull request, and what that change could break.","name":"differential-review","branch":"main","files":7,"scripts":false,"license":"CC BY-SA 4.0"},
+    {"topic":"security","repo":"trailofbits/skills","path":"plugins/supply-chain-risk-auditor/skills/supply-chain-risk-auditor","title":"Supply chain risk auditor","text":"Finds packages in your project with known holes, or that nobody looks after any more.","name":"supply-chain-risk-auditor","branch":"main","files":13,"scripts":true,"license":"CC BY-SA 4.0"},
+    {"topic":"security","repo":"trailofbits/skills","path":"plugins/static-analysis/skills/semgrep","title":"Semgrep scan","text":"Picks the right Semgrep rules for your languages, runs the scan and gathers the results.","name":"semgrep","branch":"main","files":9,"scripts":true,"license":"CC BY-SA 4.0"},
+    {"topic":"security","repo":"firebase/agent-skills","path":"skills/firebase-security-rules-auditor","title":"Firebase rules auditor","text":"Checks your Firestore and Storage rules for ways around them.","name":"firebase-security-rules-auditor","branch":"main","files":1,"scripts":false,"license":"Apache 2.0"},
+    {"topic":"web","repo":"vercel-labs/agent-skills","path":"skills/react-best-practices","title":"React best practices","text":"Vercel’s rules for fast React and Next.js apps.","name":"vercel-react-best-practices","branch":"main","files":76,"scripts":false,"license":"MIT"},
+    {"topic":"web","repo":"vercel-labs/agent-skills","path":"skills/composition-patterns","title":"React composition patterns","text":"Keeps React components easy to reuse as an app grows.","name":"vercel-composition-patterns","branch":"main","files":14,"scripts":false,"license":"MIT"},
+    {"topic":"web","repo":"stripe/ai","path":"skills/stripe-best-practices","title":"Stripe best practices","text":"Helps the agent choose the right Stripe parts for payments, subscriptions and tax.","name":"stripe-best-practices","branch":"main","files":8,"scripts":false,"license":"MIT"},
+    {"topic":"web","repo":"cloudflare/skills","path":"skills/web-perf","title":"Web performance","text":"Finds out why a website is slow and what to fix first.","name":"web-perf","branch":"main","files":2,"scripts":false,"license":"Apache 2.0"},
+    {"topic":"web","repo":"cloudflare/skills","path":"skills/workers-best-practices","title":"Cloudflare Workers","text":"Cloudflare’s own advice for Workers that run in production.","name":"workers-best-practices","branch":"main","files":5,"scripts":false,"license":"Apache 2.0"},
+    {"topic":"web","repo":"vercel-labs/agent-skills","path":"skills/deploy-to-vercel","title":"Deploy to Vercel","text":"Puts your app online on Vercel and gives you the link.","name":"deploy-to-vercel","branch":"main","files":1,"scripts":false,"license":null},
+    {"topic":"web","repo":"vercel-labs/agent-skills","path":"skills/vercel-optimize","title":"Vercel optimize","text":"Uses your Vercel numbers to find what makes a site slow or expensive.","name":"vercel-optimize","branch":"main","files":156,"scripts":true,"license":null},
+    {"topic":"web","repo":"hashicorp/agent-skills","path":"plugins/terraform/skills/terraform-style-guide","title":"Terraform style guide","text":"Writes Terraform the way HashiCorp’s own guide asks for.","name":"terraform-style-guide","branch":"main","files":2,"scripts":false,"license":"MPL 2.0"},
+    {"topic":"data","repo":"supabase/agent-skills","path":"skills/supabase","title":"Supabase","text":"Covers Supabase sign-in, storage, functions and the rules that decide who can read a table.","name":"supabase","branch":"main","files":4,"scripts":false,"license":"MIT"},
+    {"topic":"data","repo":"supabase/agent-skills","path":"skills/supabase-postgres-best-practices","title":"Postgres best practices","text":"Rules for tables, indexes and queries in any Postgres database, from Supabase.","name":"supabase-postgres-best-practices","branch":"main","files":36,"scripts":false,"license":"MIT"},
+    {"topic":"data","repo":"neondatabase/agent-skills","path":"skills/neon-postgres","title":"Neon Postgres","text":"Connections, branches and restores for a Postgres database on Neon.","name":"neon-postgres","branch":"main","files":8,"scripts":false,"license":"Apache 2.0"},
+    {"topic":"data","repo":"prisma/skills","path":"prisma-client-api","title":"Prisma Client","text":"A reference for writing database queries with Prisma Client.","name":"prisma-client-api","branch":"main","files":9,"scripts":false,"license":"MIT"},
+    {"topic":"data","repo":"firebase/agent-skills","path":"skills/firebase-firestore","title":"Firestore","text":"Sets up a Firestore database, its data model, rules and indexes.","name":"firebase-firestore","branch":"main","files":15,"scripts":false,"license":"Apache 2.0"},
+    {"topic":"data","repo":"better-auth/skills","path":"better-auth/create-auth","title":"Better Auth setup","text":"Adds sign-up and sign-in to a TypeScript app with Better Auth.","name":"create-auth","branch":"main","files":1,"scripts":false,"license":null},
+    {"topic":"data","repo":"better-auth/skills","path":"security","title":"Better Auth security","text":"Adds rate limits, safe cookies and trusted origins to a Better Auth setup.","name":"better-auth-security-best-practices","branch":"main","files":1,"scripts":false,"license":null},
+    {"topic":"mobile","repo":"twostraws/SwiftUI-Agent-Skill","path":"swiftui-pro","title":"SwiftUI Pro","text":"Reviews SwiftUI code for old habits, slow spots and code that is hard to look after.","name":"swiftui-pro","branch":"main","files":16,"scripts":false,"license":"MIT"},
+    {"topic":"mobile","repo":"Dimillian/Skills","path":"swiftui-ui-patterns","title":"SwiftUI UI patterns","text":"Examples for building SwiftUI screens, tabs and navigation.","name":"swiftui-ui-patterns","branch":"main","files":32,"scripts":false,"license":"MIT"},
+    {"topic":"mobile","repo":"Dimillian/Skills","path":"app-store-changelog","title":"App Store changelog","text":"Writes “What’s New” text for the App Store from your git history.","name":"app-store-changelog","branch":"main","files":4,"scripts":true,"license":"MIT"},
+    {"topic":"mobile","repo":"expo/skills","path":"plugins/expo/skills/expo-native-ui","title":"Expo native UI","text":"Builds Expo screens that feel at home on a phone.","name":"expo-native-ui","branch":"main","files":9,"scripts":false,"license":"MIT"},
+    {"topic":"mobile","repo":"expo/skills","path":"plugins/expo/skills/expo-web-to-native","title":"Expo web to native","text":"Moves a React website to an iPhone and Android app, step by step.","name":"expo-web-to-native","branch":"main","files":6,"scripts":false,"license":"MIT"},
+    {"topic":"mobile","repo":"expo/skills","path":"plugins/expo/skills/eas-app-stores","title":"Expo app stores","text":"Builds your app and sends it to TestFlight, the App Store or Google Play.","name":"eas-app-stores","branch":"main","files":9,"scripts":true,"license":"MIT"},
+    {"topic":"mobile","repo":"vercel-labs/agent-skills","path":"skills/react-native-skills","title":"React Native","text":"Vercel’s rules for smooth lists, animations and native modules in React Native.","name":"vercel-react-native-skills","branch":"main","files":42,"scripts":false,"license":"MIT"},
+    {"topic":"mobile","repo":"flutter/skills","path":"skills/flutter-apply-architecture-best-practices","title":"Flutter architecture","text":"Lays out a Flutter app in the layers the Flutter team recommends.","name":"flutter-apply-architecture-best-practices","branch":"main","files":1,"scripts":false,"license":"BSD"},
+    {"topic":"mobile","repo":"flutter/skills","path":"skills/flutter-fix-layout-issues","title":"Flutter layout fixes","text":"Fixes Flutter layout errors such as “RenderFlex overflowed”.","name":"flutter-fix-layout-issues","branch":"main","files":1,"scripts":false,"license":"BSD"},
+    {"topic":"documents","repo":"anthropics/skills","path":"skills/pdf","title":"PDF","text":"Reads, joins, splits and makes PDF files, and fills in PDF forms.","name":"pdf","branch":"main","files":12,"scripts":true,"license":"Apache 2.0"},
+    {"topic":"documents","repo":"anthropics/skills","path":"skills/docx","title":"Word documents","text":"Makes and edits Word files, with headings, tables and page numbers.","name":"docx","branch":"main","files":61,"scripts":true,"license":"Apache 2.0"},
+    {"topic":"documents","repo":"anthropics/skills","path":"skills/xlsx","title":"Spreadsheets","text":"Opens, cleans and builds Excel and CSV files, formulas included.","name":"xlsx","branch":"main","files":53,"scripts":true,"license":"Apache 2.0"},
+    {"topic":"documents","repo":"anthropics/skills","path":"skills/pptx","title":"PowerPoint","text":"Makes slide decks and edits the ones you have.","name":"pptx","branch":"main","files":58,"scripts":true,"license":"Apache 2.0"},
+    {"topic":"documents","repo":"anthropics/skills","path":"skills/doc-coauthoring","title":"Doc co-authoring","text":"Writes a proposal or spec with you, one section at a time, then tests it on a fresh reader.","name":"doc-coauthoring","branch":"main","files":1,"scripts":false,"license":null},
+    {"topic":"marketing","repo":"coreyhaines31/marketingskills","path":"skills/seo-audit","title":"SEO audit","text":"Finds out why a page doesn’t rank or why traffic dropped.","name":"seo-audit","branch":"main","files":11,"scripts":false,"license":"MIT"},
+    {"topic":"marketing","repo":"coreyhaines31/marketingskills","path":"skills/copywriting","title":"Copywriting","text":"Writes or rewrites home, landing and pricing pages, and only makes claims you can back up.","name":"copywriting","branch":"main","files":5,"scripts":false,"license":"MIT"},
+    {"topic":"marketing","repo":"coreyhaines31/marketingskills","path":"skills/launch","title":"Launch","text":"Plans a launch: waitlist, Product Hunt, release notes and what comes first.","name":"launch","branch":"main","files":5,"scripts":false,"license":"MIT"},
+    {"topic":"marketing","repo":"coreyhaines31/marketingskills","path":"skills/pricing","title":"Pricing","text":"Helps you decide what to charge, how to split plans and how to raise a price.","name":"pricing","branch":"main","files":6,"scripts":false,"license":"MIT"},
+    {"topic":"marketing","repo":"coreyhaines31/marketingskills","path":"skills/cro","title":"Page conversion","text":"Says why visitors leave a page and what to change first.","name":"cro","branch":"main","files":6,"scripts":true,"license":"MIT"},
+    {"topic":"marketing","repo":"coreyhaines31/marketingskills","path":"skills/customer-research","title":"Customer research","text":"Plans interviews, and works out what reviews and feedback really tell you.","name":"customer-research","branch":"main","files":4,"scripts":false,"license":"MIT"},
+    {"topic":"ai","repo":"anthropics/skills","path":"skills/skill-creator","title":"Skill creator","text":"Writes a new skill with you and tests whether it helps.","name":"skill-creator","branch":"main","files":18,"scripts":true,"license":"Apache 2.0"},
+    {"topic":"ai","repo":"anthropics/skills","path":"skills/mcp-builder","title":"MCP builder","text":"Builds an MCP server, so Claude can use another app or service.","name":"mcp-builder","branch":"main","files":11,"scripts":true,"license":"Apache 2.0"},
+    {"topic":"ai","repo":"anthropics/skills","path":"skills/claude-api","title":"Claude API","text":"A reference for building your own product on the Claude API.","name":"claude-api","branch":"main","files":132,"scripts":true,"license":"Apache 2.0"},
+    {"topic":"ai","repo":"cloudflare/skills","path":"skills/agents-sdk","title":"Cloudflare Agents SDK","text":"Builds and fixes AI agents that run on Cloudflare.","name":"agents-sdk","branch":"main","files":21,"scripts":false,"license":"Apache 2.0"},
+    {"topic":"ai","repo":"huggingface/skills","path":"skills/transformers-js","title":"Transformers.js","text":"Runs AI models right in the browser or in Node.js, with no server.","name":"transformers-js","branch":"main","files":8,"scripts":false,"license":"Apache 2.0"}
+  ]
+}

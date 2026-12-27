@@ -1,0 +1,686 @@
+<!--
+title: Claude Skills Library: Free Skills for Claude Code
+description: Browse free Claude skills from Anthropic, Vercel, Supabase, Stripe and others. Copy the install command, or add a skill to your GitHub project with LiveMap.
+name: Claude skills library
+category: DeveloperApplication
+updated: 2026-12-27
+-->
+<style>
+.find{display:flex;flex-direction:column;gap:18px;margin-top:32px}
+.find input{width:100%;max-width:680px;height:56px;border-radius:999px;border:1px solid var(--ink3);background:var(--surface);color:var(--ink);font:400 17px var(--sans);padding:0 24px;-webkit-appearance:none;appearance:none}
+.find input::placeholder{color:var(--ink3)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:0;box-shadow:inset 0 0 0 1px var(--line);background:none;color:var(--ink2);border-radius:999px;font:500 14.5px var(--sans);padding:0 16px;height:40px;white-space:nowrap;cursor:pointer}
+.chip:hover{color:var(--ink);background:var(--soft)}
+.chip[aria-pressed=true]{background:var(--btn);color:var(--btnink);box-shadow:none}
+.doc .topic h3{font:600 25px/1.2 var(--display);letter-spacing:-.03em;margin:0}
+.topic{margin-top:56px;scroll-margin-top:calc(var(--top) + 16px)}
+.doc .topic ul{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.doc .skill{margin:0;display:flex;flex-direction:column;padding:22px;border:1px solid var(--line);border-radius:16px}
+.doc .skill h4{color:var(--ink);font:600 17px/1.3 var(--sans);letter-spacing:-.01em;margin:0}
+.doc .skill p{margin:0}
+.doc .skill .by{font-size:14px;line-height:1.5;color:var(--ink3)}
+.doc .skill .what{font-size:15.5px;line-height:1.5;margin-top:10px}
+.doc .skill .facts{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;line-height:1.5;color:var(--ink3);margin-top:auto;padding-top:14px}
+.skill .facts a{color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
+.skill .do{display:flex;flex-wrap:wrap;gap:4px;margin-top:14px}
+.skill .btn{height:40px;padding:0 16px}
+.skill .btn.quiet{background:none;color:var(--ink2);padding:0 10px;min-width:118px}
+.skill .btn.quiet:hover{color:var(--ink)}
+.land .read pre{white-space:pre-wrap;padding-right:84px}
+.more{margin-top:16px;height:44px}
+.land .none{margin-top:40px}
+.skill[hidden],.topic[hidden],.more[hidden],.none[hidden]{display:none}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:32px}
+.doc .steps h3{margin:0;font-size:19px}
+.doc .steps p{margin-top:8px}
+.two .start{margin-top:32px;font-size:16px;padding:14px 24px}
+@media (max-width:1000px){.doc .topic ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.steps{grid-template-columns:minmax(0,1fr);gap:24px}}
+@media (max-width:640px){.doc .topic ul{grid-template-columns:minmax(0,1fr);gap:12px}.topic{margin-top:44px}.doc .skill{padding:20px 18px}.chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px;padding:2px 20px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{height:44px;flex:none}.skill .btn{height:44px}.more,.two .start{width:100%}}
+</style>
+<main id="main" class="doc land">
+  <section class="hero">
+    <span class="eyebrow">Claude skills library</span>
+    <h1>Find a Claude skill for the job</h1>
+    <p class="lead">A skill teaches Claude how to do one kind of work well. Here are <!-- count -->66<!-- /count --> free ones for Claude Code, from Anthropic, Vercel, Supabase, Stripe and others.</p>
+  </section>
+
+  <section aria-labelledby="all">
+    <h2 id="all" class="hide">All skills</h2>
+    <div class="find" id="find" hidden>
+      <label class="hide" for="q">Search skills</label>
+      <input id="q" type="search" placeholder="Search, for example React or PDF" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
+      <div class="chips" role="group" aria-label="Topics"><!-- topics --><button type="button" class="chip" aria-pressed="true" data-topic="">All</button><button type="button" class="chip" aria-pressed="false" data-topic="design">Design</button><button type="button" class="chip" aria-pressed="false" data-topic="plan">Planning and coding</button><button type="button" class="chip" aria-pressed="false" data-topic="test">Testing and fixing</button><button type="button" class="chip" aria-pressed="false" data-topic="security">Security</button><button type="button" class="chip" aria-pressed="false" data-topic="web">Web apps</button><button type="button" class="chip" aria-pressed="false" data-topic="data">Databases and sign-in</button><button type="button" class="chip" aria-pressed="false" data-topic="mobile">Mobile apps</button><button type="button" class="chip" aria-pressed="false" data-topic="documents">Documents</button><button type="button" class="chip" aria-pressed="false" data-topic="marketing">Marketing</button><button type="button" class="chip" aria-pressed="false" data-topic="ai">AI and agents</button><!-- /topics --></div>
+    </div>
+    <p class="hide" id="said" role="status"></p>
+    <div id="list"><!-- list -->
+      <section class="topic" id="design" aria-labelledby="t-design">
+        <h3 id="t-design">Design</h3>
+        <ul>
+        <li class="skill" data-find="frontend design frontend-design anthropic helps the agent choose type, color and layout on purpose, so pages look less like a template.">
+          <h4>Frontend design</h4>
+          <p class="by">by Anthropic</p>
+          <p class="what">Helps the agent choose type, color and layout on purpose, so pages look less like a template.</p>
+          <p class="facts"><a href="https://github.com/anthropics/skills/tree/main/skills/frontend-design">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fanthropics%2Fskills%2Ftree%2Fmain%2Fskills%2Ffrontend-design" aria-label="Add to project: Frontend design">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add anthropics/skills --skill frontend-design" aria-label="Copy command: Frontend design">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="web design guidelines web-design-guidelines vercel checks your screens against vercel’s interface rules, accessibility included.">
+          <h4>Web design guidelines</h4>
+          <p class="by">by Vercel</p>
+          <p class="what">Checks your screens against Vercel’s interface rules, accessibility included.</p>
+          <p class="facts"><a href="https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fvercel-labs%2Fagent-skills%2Ftree%2Fmain%2Fskills%2Fweb-design-guidelines" aria-label="Add to project: Web design guidelines">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add vercel-labs/agent-skills --skill web-design-guidelines" aria-label="Copy command: Web design guidelines">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="theme factory theme-factory anthropic ten ready themes of colors and fonts for slides, documents and web pages.">
+          <h4>Theme factory</h4>
+          <p class="by">by Anthropic</p>
+          <p class="what">Ten ready themes of colors and fonts for slides, documents and web pages.</p>
+          <p class="facts"><a href="https://github.com/anthropics/skills/tree/main/skills/theme-factory">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fanthropics%2Fskills%2Ftree%2Fmain%2Fskills%2Ftheme-factory" aria-label="Add to project: Theme factory">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add anthropics/skills --skill theme-factory" aria-label="Copy command: Theme factory">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="canvas design canvas-design anthropic makes posters and other still artwork as png or pdf files.">
+          <h4>Canvas design</h4>
+          <p class="by">by Anthropic</p>
+          <p class="what">Makes posters and other still artwork as PNG or PDF files.</p>
+          <p class="facts"><a href="https://github.com/anthropics/skills/tree/main/skills/canvas-design">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fanthropics%2Fskills%2Ftree%2Fmain%2Fskills%2Fcanvas-design" aria-label="Add to project: Canvas design">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add anthropics/skills --skill canvas-design" aria-label="Copy command: Canvas design">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="remotion remotion-best-practices remotion makes videos from code: captions, maps, sound and the final export.">
+          <h4>Remotion</h4>
+          <p class="by">by Remotion</p>
+          <p class="what">Makes videos from code: captions, maps, sound and the final export.</p>
+          <p class="facts"><a href="https://github.com/remotion-dev/skills/tree/main/skills/remotion-best-practices">Read it on GitHub</a><span>Includes scripts</span></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fremotion-dev%2Fskills%2Ftree%2Fmain%2Fskills%2Fremotion-best-practices" aria-label="Add to project: Remotion">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add remotion-dev/skills --skill remotion-best-practices" aria-label="Copy command: Remotion">Copy command</button></div>
+        </li>
+        </ul>
+      </section>
+      <section class="topic" id="plan" aria-labelledby="t-plan">
+        <h3 id="t-plan">Planning and coding</h3>
+        <ul>
+        <li class="skill" data-find="brainstorming brainstorming jesse vincent asks what you really want, and agrees on a design with you, before any code is written.">
+          <h4>Brainstorming</h4>
+          <p class="by">by Jesse Vincent</p>
+          <p class="what">Asks what you really want, and agrees on a design with you, before any code is written.</p>
+          <p class="facts"><a href="https://github.com/obra/superpowers/tree/main/skills/brainstorming">Read it on GitHub</a><span>Includes scripts</span></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fobra%2Fsuperpowers%2Ftree%2Fmain%2Fskills%2Fbrainstorming" aria-label="Add to project: Brainstorming">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add obra/superpowers --skill brainstorming" aria-label="Copy command: Brainstorming">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="writing plans writing-plans jesse vincent turns a finished idea into a step-by-step plan the agent can follow.">
+          <h4>Writing plans</h4>
+          <p class="by">by Jesse Vincent</p>
+          <p class="what">Turns a finished idea into a step-by-step plan the agent can follow.</p>
+          <p class="facts"><a href="https://github.com/obra/superpowers/tree/main/skills/writing-plans">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fobra%2Fsuperpowers%2Ftree%2Fmain%2Fskills%2Fwriting-plans" aria-label="Add to project: Writing plans">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add obra/superpowers --skill writing-plans" aria-label="Copy command: Writing plans">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="grilling grilling matt pocock questions your plan one point at a time until the weak spots show.">
+          <h4>Grilling</h4>
+          <p class="by">by Matt Pocock</p>
+          <p class="what">Questions your plan one point at a time until the weak spots show.</p>
+          <p class="facts"><a href="https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fmattpocock%2Fskills%2Ftree%2Fmain%2Fskills%2Fproductivity%2Fgrilling" aria-label="Add to project: Grilling">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add mattpocock/skills --skill grilling" aria-label="Copy command: Grilling">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="prototype prototype matt pocock builds a quick throwaway version to answer one design question.">
+          <h4>Prototype</h4>
+          <p class="by">by Matt Pocock</p>
+          <p class="what">Builds a quick throwaway version to answer one design question.</p>
+          <p class="facts"><a href="https://github.com/mattpocock/skills/tree/main/skills/engineering/prototype">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fmattpocock%2Fskills%2Ftree%2Fmain%2Fskills%2Fengineering%2Fprototype" aria-label="Add to project: Prototype">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add mattpocock/skills --skill prototype" aria-label="Copy command: Prototype">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="agents.md writer agents-md sentry writes a short agents.md or claude.md, so every agent starts with your project’s rules.">
+          <h4>AGENTS.md writer</h4>
+          <p class="by">by Sentry</p>
+          <p class="what">Writes a short AGENTS.md or CLAUDE.md, so every agent starts with your project’s rules.</p>
+          <p class="facts"><a href="https://github.com/getsentry/skills/tree/main/skills/agents-md">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fgetsentry%2Fskills%2Ftree%2Fmain%2Fskills%2Fagents-md" aria-label="Add to project: AGENTS.md writer">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add getsentry/skills --skill agents-md" aria-label="Copy command: AGENTS.md writer">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="code simplifier code-simplifier sentry tidies code that was just written, without changing what it does.">
+          <h4>Code simplifier</h4>
+          <p class="by">by Sentry</p>
+          <p class="what">Tidies code that was just written, without changing what it does.</p>
+          <p class="facts"><a href="https://github.com/getsentry/skills/tree/main/skills/code-simplifier">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fgetsentry%2Fskills%2Ftree%2Fmain%2Fskills%2Fcode-simplifier" aria-label="Add to project: Code simplifier">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add getsentry/skills --skill code-simplifier" aria-label="Copy command: Code simplifier">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="modern python modern-python trail of bits sets up python projects with uv, ruff and ty in place of older tools.">
+          <h4>Modern Python</h4>
+          <p class="by">by Trail of Bits</p>
+          <p class="what">Sets up Python projects with uv, ruff and ty in place of older tools.</p>
+          <p class="facts"><a href="https://github.com/trailofbits/skills/tree/main/plugins/modern-python/skills/modern-python">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Ftrailofbits%2Fskills%2Ftree%2Fmain%2Fplugins%2Fmodern-python%2Fskills%2Fmodern-python" aria-label="Add to project: Modern Python">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add trailofbits/skills --skill modern-python" aria-label="Copy command: Modern Python">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="git guardrails git-guardrails-claude-code matt pocock stops claude code from running dangerous git commands, such as a hard reset or a push.">
+          <h4>Git guardrails</h4>
+          <p class="by">by Matt Pocock</p>
+          <p class="what">Stops Claude Code from running dangerous git commands, such as a hard reset or a push.</p>
+          <p class="facts"><a href="https://github.com/mattpocock/skills/tree/main/skills/misc/git-guardrails-claude-code">Read it on GitHub</a><span>Includes scripts</span></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fmattpocock%2Fskills%2Ftree%2Fmain%2Fskills%2Fmisc%2Fgit-guardrails-claude-code" aria-label="Add to project: Git guardrails">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add mattpocock/skills --skill git-guardrails-claude-code" aria-label="Copy command: Git guardrails">Copy command</button></div>
+        </li>
+        </ul>
+      </section>
+      <section class="topic" id="test" aria-labelledby="t-test">
+        <h3 id="t-test">Testing and fixing</h3>
+        <ul>
+        <li class="skill" data-find="systematic debugging systematic-debugging jesse vincent makes the agent find the cause of a bug before it tries a fix.">
+          <h4>Systematic debugging</h4>
+          <p class="by">by Jesse Vincent</p>
+          <p class="what">Makes the agent find the cause of a bug before it tries a fix.</p>
+          <p class="facts"><a href="https://github.com/obra/superpowers/tree/main/skills/systematic-debugging">Read it on GitHub</a><span>Includes scripts</span></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fobra%2Fsuperpowers%2Ftree%2Fmain%2Fskills%2Fsystematic-debugging" aria-label="Add to project: Systematic debugging">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add obra/superpowers --skill systematic-debugging" aria-label="Copy command: Systematic debugging">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="test-driven development test-driven-development jesse vincent writes a failing test first, then the code that makes it pass.">
+          <h4>Test-driven development</h4>
+          <p class="by">by Jesse Vincent</p>
+          <p class="what">Writes a failing test first, then the code that makes it pass.</p>
+          <p class="facts"><a href="https://github.com/obra/superpowers/tree/main/skills/test-driven-development">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fobra%2Fsuperpowers%2Ftree%2Fmain%2Fskills%2Ftest-driven-development" aria-label="Add to project: Test-driven development">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add obra/superpowers --skill test-driven-development" aria-label="Copy command: Test-driven development">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="verification before completion verification-before-completion jesse vincent the agent has to run the checks and read the result before it says “done”.">
+          <h4>Verification before completion</h4>
+          <p class="by">by Jesse Vincent</p>
+          <p class="what">The agent has to run the checks and read the result before it says “done”.</p>
+          <p class="facts"><a href="https://github.com/obra/superpowers/tree/main/skills/verification-before-completion">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fobra%2Fsuperpowers%2Ftree%2Fmain%2Fskills%2Fverification-before-completion" aria-label="Add to project: Verification before completion">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add obra/superpowers --skill verification-before-completion" aria-label="Copy command: Verification before completion">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="web app testing webapp-testing anthropic opens your local web app in a real browser with playwright, clicks through it and takes screenshots.">
+          <h4>Web app testing</h4>
+          <p class="by">by Anthropic</p>
+          <p class="what">Opens your local web app in a real browser with Playwright, clicks through it and takes screenshots.</p>
+          <p class="facts"><a href="https://github.com/anthropics/skills/tree/main/skills/webapp-testing">Read it on GitHub</a><span>Includes scripts</span></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fanthropics%2Fskills%2Ftree%2Fmain%2Fskills%2Fwebapp-testing" aria-label="Add to project: Web app testing">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add anthropics/skills --skill webapp-testing" aria-label="Copy command: Web app testing">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="playwright cli playwright-cli microsoft drives a browser from the command line and works with your playwright tests.">
+          <h4>Playwright CLI</h4>
+          <p class="by">by Microsoft</p>
+          <p class="what">Drives a browser from the command line and works with your Playwright tests.</p>
+          <p class="facts"><a href="https://github.com/microsoft/playwright-cli/tree/main/skills/playwright-cli">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fmicrosoft%2Fplaywright-cli%2Ftree%2Fmain%2Fskills%2Fplaywright-cli" aria-label="Add to project: Playwright CLI">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add microsoft/playwright-cli --skill playwright-cli" aria-label="Copy command: Playwright CLI">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="find bugs find-bugs sentry looks through the changes on your branch for bugs and security holes.">
+          <h4>Find bugs</h4>
+          <p class="by">by Sentry</p>
+          <p class="what">Looks through the changes on your branch for bugs and security holes.</p>
+          <p class="facts"><a href="https://github.com/getsentry/skills/tree/main/skills/find-bugs">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fgetsentry%2Fskills%2Ftree%2Fmain%2Fskills%2Ffind-bugs" aria-label="Add to project: Find bugs">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add getsentry/skills --skill find-bugs" aria-label="Copy command: Find bugs">Copy command</button></div>
+        </li>
+        </ul>
+      </section>
+      <section class="topic" id="security" aria-labelledby="t-security">
+        <h3 id="t-security">Security</h3>
+        <ul>
+        <li class="skill" data-find="security review security-review sentry reviews code for common holes such as injection and missing sign-in checks, and says how sure it is.">
+          <h4>Security review</h4>
+          <p class="by">by Sentry</p>
+          <p class="what">Reviews code for common holes such as injection and missing sign-in checks, and says how sure it is.</p>
+          <p class="facts"><a href="https://github.com/getsentry/skills/tree/main/skills/security-review">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fgetsentry%2Fskills%2Ftree%2Fmain%2Fskills%2Fsecurity-review" aria-label="Add to project: Security review">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add getsentry/skills --skill security-review" aria-label="Copy command: Security review">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="skill scanner skill-scanner sentry checks another skill for hidden instructions, harmful scripts and too many permissions.">
+          <h4>Skill scanner</h4>
+          <p class="by">by Sentry</p>
+          <p class="what">Checks another skill for hidden instructions, harmful scripts and too many permissions.</p>
+          <p class="facts"><a href="https://github.com/getsentry/skills/tree/main/skills/skill-scanner">Read it on GitHub</a><span>Includes scripts</span></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fgetsentry%2Fskills%2Ftree%2Fmain%2Fskills%2Fskill-scanner" aria-label="Add to project: Skill scanner">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add getsentry/skills --skill skill-scanner" aria-label="Copy command: Skill scanner">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="github actions security review gha-security-review sentry looks for ways an outsider could abuse your github workflows.">
+          <h4>GitHub Actions security review</h4>
+          <p class="by">by Sentry</p>
+          <p class="what">Looks for ways an outsider could abuse your GitHub workflows.</p>
+          <p class="facts"><a href="https://github.com/getsentry/skills/tree/main/skills/gha-security-review">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fgetsentry%2Fskills%2Ftree%2Fmain%2Fskills%2Fgha-security-review" aria-label="Add to project: GitHub Actions security review">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add getsentry/skills --skill gha-security-review" aria-label="Copy command: GitHub Actions security review">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="differential review differential-review trail of bits reviews only what changed in a pull request, and what that change could break.">
+          <h4>Differential review</h4>
+          <p class="by">by Trail of Bits</p>
+          <p class="what">Reviews only what changed in a pull request, and what that change could break.</p>
+          <p class="facts"><a href="https://github.com/trailofbits/skills/tree/main/plugins/differential-review/skills/differential-review">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Ftrailofbits%2Fskills%2Ftree%2Fmain%2Fplugins%2Fdifferential-review%2Fskills%2Fdifferential-review" aria-label="Add to project: Differential review">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add trailofbits/skills --skill differential-review" aria-label="Copy command: Differential review">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="supply chain risk auditor supply-chain-risk-auditor trail of bits finds packages in your project with known holes, or that nobody looks after any more.">
+          <h4>Supply chain risk auditor</h4>
+          <p class="by">by Trail of Bits</p>
+          <p class="what">Finds packages in your project with known holes, or that nobody looks after any more.</p>
+          <p class="facts"><a href="https://github.com/trailofbits/skills/tree/main/plugins/supply-chain-risk-auditor/skills/supply-chain-risk-auditor">Read it on GitHub</a><span>Includes scripts</span></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Ftrailofbits%2Fskills%2Ftree%2Fmain%2Fplugins%2Fsupply-chain-risk-auditor%2Fskills%2Fsupply-chain-risk-auditor" aria-label="Add to project: Supply chain risk auditor">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add trailofbits/skills --skill supply-chain-risk-auditor" aria-label="Copy command: Supply chain risk auditor">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="semgrep scan semgrep trail of bits picks the right semgrep rules for your languages, runs the scan and gathers the results.">
+          <h4>Semgrep scan</h4>
+          <p class="by">by Trail of Bits</p>
+          <p class="what">Picks the right Semgrep rules for your languages, runs the scan and gathers the results.</p>
+          <p class="facts"><a href="https://github.com/trailofbits/skills/tree/main/plugins/static-analysis/skills/semgrep">Read it on GitHub</a><span>Includes scripts</span></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Ftrailofbits%2Fskills%2Ftree%2Fmain%2Fplugins%2Fstatic-analysis%2Fskills%2Fsemgrep" aria-label="Add to project: Semgrep scan">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add trailofbits/skills --skill semgrep" aria-label="Copy command: Semgrep scan">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="firebase rules auditor firebase-security-rules-auditor firebase checks your firestore and storage rules for ways around them.">
+          <h4>Firebase rules auditor</h4>
+          <p class="by">by Firebase</p>
+          <p class="what">Checks your Firestore and Storage rules for ways around them.</p>
+          <p class="facts"><a href="https://github.com/firebase/agent-skills/tree/main/skills/firebase-security-rules-auditor">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Ffirebase%2Fagent-skills%2Ftree%2Fmain%2Fskills%2Ffirebase-security-rules-auditor" aria-label="Add to project: Firebase rules auditor">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add firebase/agent-skills --skill firebase-security-rules-auditor" aria-label="Copy command: Firebase rules auditor">Copy command</button></div>
+        </li>
+        </ul>
+      </section>
+      <section class="topic" id="web" aria-labelledby="t-web">
+        <h3 id="t-web">Web apps</h3>
+        <ul>
+        <li class="skill" data-find="react best practices vercel-react-best-practices vercel vercel’s rules for fast react and next.js apps.">
+          <h4>React best practices</h4>
+          <p class="by">by Vercel</p>
+          <p class="what">Vercel’s rules for fast React and Next.js apps.</p>
+          <p class="facts"><a href="https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fvercel-labs%2Fagent-skills%2Ftree%2Fmain%2Fskills%2Freact-best-practices" aria-label="Add to project: React best practices">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices" aria-label="Copy command: React best practices">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="react composition patterns vercel-composition-patterns vercel keeps react components easy to reuse as an app grows.">
+          <h4>React composition patterns</h4>
+          <p class="by">by Vercel</p>
+          <p class="what">Keeps React components easy to reuse as an app grows.</p>
+          <p class="facts"><a href="https://github.com/vercel-labs/agent-skills/tree/main/skills/composition-patterns">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fvercel-labs%2Fagent-skills%2Ftree%2Fmain%2Fskills%2Fcomposition-patterns" aria-label="Add to project: React composition patterns">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add vercel-labs/agent-skills --skill vercel-composition-patterns" aria-label="Copy command: React composition patterns">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="stripe best practices stripe-best-practices stripe helps the agent choose the right stripe parts for payments, subscriptions and tax.">
+          <h4>Stripe best practices</h4>
+          <p class="by">by Stripe</p>
+          <p class="what">Helps the agent choose the right Stripe parts for payments, subscriptions and tax.</p>
+          <p class="facts"><a href="https://github.com/stripe/ai/tree/main/skills/stripe-best-practices">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fstripe%2Fai%2Ftree%2Fmain%2Fskills%2Fstripe-best-practices" aria-label="Add to project: Stripe best practices">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add stripe/ai --skill stripe-best-practices" aria-label="Copy command: Stripe best practices">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="web performance web-perf cloudflare finds out why a website is slow and what to fix first.">
+          <h4>Web performance</h4>
+          <p class="by">by Cloudflare</p>
+          <p class="what">Finds out why a website is slow and what to fix first.</p>
+          <p class="facts"><a href="https://github.com/cloudflare/skills/tree/main/skills/web-perf">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fcloudflare%2Fskills%2Ftree%2Fmain%2Fskills%2Fweb-perf" aria-label="Add to project: Web performance">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add cloudflare/skills --skill web-perf" aria-label="Copy command: Web performance">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="cloudflare workers workers-best-practices cloudflare cloudflare’s own advice for workers that run in production.">
+          <h4>Cloudflare Workers</h4>
+          <p class="by">by Cloudflare</p>
+          <p class="what">Cloudflare’s own advice for Workers that run in production.</p>
+          <p class="facts"><a href="https://github.com/cloudflare/skills/tree/main/skills/workers-best-practices">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fcloudflare%2Fskills%2Ftree%2Fmain%2Fskills%2Fworkers-best-practices" aria-label="Add to project: Cloudflare Workers">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add cloudflare/skills --skill workers-best-practices" aria-label="Copy command: Cloudflare Workers">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="deploy to vercel deploy-to-vercel vercel puts your app online on vercel and gives you the link.">
+          <h4>Deploy to Vercel</h4>
+          <p class="by">by Vercel</p>
+          <p class="what">Puts your app online on Vercel and gives you the link.</p>
+          <p class="facts"><a href="https://github.com/vercel-labs/agent-skills/tree/main/skills/deploy-to-vercel">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fvercel-labs%2Fagent-skills%2Ftree%2Fmain%2Fskills%2Fdeploy-to-vercel" aria-label="Add to project: Deploy to Vercel">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add vercel-labs/agent-skills --skill deploy-to-vercel" aria-label="Copy command: Deploy to Vercel">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="vercel optimize vercel-optimize vercel uses your vercel numbers to find what makes a site slow or expensive.">
+          <h4>Vercel optimize</h4>
+          <p class="by">by Vercel</p>
+          <p class="what">Uses your Vercel numbers to find what makes a site slow or expensive.</p>
+          <p class="facts"><a href="https://github.com/vercel-labs/agent-skills/tree/main/skills/vercel-optimize">Read it on GitHub</a><span>Includes scripts</span></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fvercel-labs%2Fagent-skills%2Ftree%2Fmain%2Fskills%2Fvercel-optimize" aria-label="Add to project: Vercel optimize">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add vercel-labs/agent-skills --skill vercel-optimize" aria-label="Copy command: Vercel optimize">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="terraform style guide terraform-style-guide hashicorp writes terraform the way hashicorp’s own guide asks for.">
+          <h4>Terraform style guide</h4>
+          <p class="by">by HashiCorp</p>
+          <p class="what">Writes Terraform the way HashiCorp’s own guide asks for.</p>
+          <p class="facts"><a href="https://github.com/hashicorp/agent-skills/tree/main/plugins/terraform/skills/terraform-style-guide">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fhashicorp%2Fagent-skills%2Ftree%2Fmain%2Fplugins%2Fterraform%2Fskills%2Fterraform-style-guide" aria-label="Add to project: Terraform style guide">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add hashicorp/agent-skills --skill terraform-style-guide" aria-label="Copy command: Terraform style guide">Copy command</button></div>
+        </li>
+        </ul>
+      </section>
+      <section class="topic" id="data" aria-labelledby="t-data">
+        <h3 id="t-data">Databases and sign-in</h3>
+        <ul>
+        <li class="skill" data-find="supabase supabase supabase covers supabase sign-in, storage, functions and the rules that decide who can read a table.">
+          <h4>Supabase</h4>
+          <p class="by">by Supabase</p>
+          <p class="what">Covers Supabase sign-in, storage, functions and the rules that decide who can read a table.</p>
+          <p class="facts"><a href="https://github.com/supabase/agent-skills/tree/main/skills/supabase">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fsupabase%2Fagent-skills%2Ftree%2Fmain%2Fskills%2Fsupabase" aria-label="Add to project: Supabase">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add supabase/agent-skills --skill supabase" aria-label="Copy command: Supabase">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="postgres best practices supabase-postgres-best-practices supabase rules for tables, indexes and queries in any postgres database, from supabase.">
+          <h4>Postgres best practices</h4>
+          <p class="by">by Supabase</p>
+          <p class="what">Rules for tables, indexes and queries in any Postgres database, from Supabase.</p>
+          <p class="facts"><a href="https://github.com/supabase/agent-skills/tree/main/skills/supabase-postgres-best-practices">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fsupabase%2Fagent-skills%2Ftree%2Fmain%2Fskills%2Fsupabase-postgres-best-practices" aria-label="Add to project: Postgres best practices">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add supabase/agent-skills --skill supabase-postgres-best-practices" aria-label="Copy command: Postgres best practices">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="neon postgres neon-postgres neon connections, branches and restores for a postgres database on neon.">
+          <h4>Neon Postgres</h4>
+          <p class="by">by Neon</p>
+          <p class="what">Connections, branches and restores for a Postgres database on Neon.</p>
+          <p class="facts"><a href="https://github.com/neondatabase/agent-skills/tree/main/skills/neon-postgres">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fneondatabase%2Fagent-skills%2Ftree%2Fmain%2Fskills%2Fneon-postgres" aria-label="Add to project: Neon Postgres">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add neondatabase/agent-skills --skill neon-postgres" aria-label="Copy command: Neon Postgres">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="prisma client prisma-client-api prisma a reference for writing database queries with prisma client.">
+          <h4>Prisma Client</h4>
+          <p class="by">by Prisma</p>
+          <p class="what">A reference for writing database queries with Prisma Client.</p>
+          <p class="facts"><a href="https://github.com/prisma/skills/tree/main/prisma-client-api">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fprisma%2Fskills%2Ftree%2Fmain%2Fprisma-client-api" aria-label="Add to project: Prisma Client">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add prisma/skills --skill prisma-client-api" aria-label="Copy command: Prisma Client">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="firestore firebase-firestore firebase sets up a firestore database, its data model, rules and indexes.">
+          <h4>Firestore</h4>
+          <p class="by">by Firebase</p>
+          <p class="what">Sets up a Firestore database, its data model, rules and indexes.</p>
+          <p class="facts"><a href="https://github.com/firebase/agent-skills/tree/main/skills/firebase-firestore">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Ffirebase%2Fagent-skills%2Ftree%2Fmain%2Fskills%2Ffirebase-firestore" aria-label="Add to project: Firestore">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add firebase/agent-skills --skill firebase-firestore" aria-label="Copy command: Firestore">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="better auth setup create-auth better auth adds sign-up and sign-in to a typescript app with better auth.">
+          <h4>Better Auth setup</h4>
+          <p class="by">by Better Auth</p>
+          <p class="what">Adds sign-up and sign-in to a TypeScript app with Better Auth.</p>
+          <p class="facts"><a href="https://github.com/better-auth/skills/tree/main/better-auth/create-auth">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fbetter-auth%2Fskills%2Ftree%2Fmain%2Fbetter-auth%2Fcreate-auth" aria-label="Add to project: Better Auth setup">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add better-auth/skills --skill create-auth" aria-label="Copy command: Better Auth setup">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="better auth security better-auth-security-best-practices better auth adds rate limits, safe cookies and trusted origins to a better auth setup.">
+          <h4>Better Auth security</h4>
+          <p class="by">by Better Auth</p>
+          <p class="what">Adds rate limits, safe cookies and trusted origins to a Better Auth setup.</p>
+          <p class="facts"><a href="https://github.com/better-auth/skills/tree/main/security">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fbetter-auth%2Fskills%2Ftree%2Fmain%2Fsecurity" aria-label="Add to project: Better Auth security">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add better-auth/skills --skill better-auth-security-best-practices" aria-label="Copy command: Better Auth security">Copy command</button></div>
+        </li>
+        </ul>
+      </section>
+      <section class="topic" id="mobile" aria-labelledby="t-mobile">
+        <h3 id="t-mobile">Mobile apps</h3>
+        <ul>
+        <li class="skill" data-find="swiftui pro swiftui-pro paul hudson reviews swiftui code for old habits, slow spots and code that is hard to look after.">
+          <h4>SwiftUI Pro</h4>
+          <p class="by">by Paul Hudson</p>
+          <p class="what">Reviews SwiftUI code for old habits, slow spots and code that is hard to look after.</p>
+          <p class="facts"><a href="https://github.com/twostraws/SwiftUI-Agent-Skill/tree/main/swiftui-pro">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Ftwostraws%2FSwiftUI-Agent-Skill%2Ftree%2Fmain%2Fswiftui-pro" aria-label="Add to project: SwiftUI Pro">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add twostraws/SwiftUI-Agent-Skill --skill swiftui-pro" aria-label="Copy command: SwiftUI Pro">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="swiftui ui patterns swiftui-ui-patterns thomas ricouard examples for building swiftui screens, tabs and navigation.">
+          <h4>SwiftUI UI patterns</h4>
+          <p class="by">by Thomas Ricouard</p>
+          <p class="what">Examples for building SwiftUI screens, tabs and navigation.</p>
+          <p class="facts"><a href="https://github.com/Dimillian/Skills/tree/main/swiftui-ui-patterns">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2FDimillian%2FSkills%2Ftree%2Fmain%2Fswiftui-ui-patterns" aria-label="Add to project: SwiftUI UI patterns">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add Dimillian/Skills --skill swiftui-ui-patterns" aria-label="Copy command: SwiftUI UI patterns">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="app store changelog app-store-changelog thomas ricouard writes “what’s new” text for the app store from your git history.">
+          <h4>App Store changelog</h4>
+          <p class="by">by Thomas Ricouard</p>
+          <p class="what">Writes “What’s New” text for the App Store from your git history.</p>
+          <p class="facts"><a href="https://github.com/Dimillian/Skills/tree/main/app-store-changelog">Read it on GitHub</a><span>Includes scripts</span></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2FDimillian%2FSkills%2Ftree%2Fmain%2Fapp-store-changelog" aria-label="Add to project: App Store changelog">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add Dimillian/Skills --skill app-store-changelog" aria-label="Copy command: App Store changelog">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="expo native ui expo-native-ui expo builds expo screens that feel at home on a phone.">
+          <h4>Expo native UI</h4>
+          <p class="by">by Expo</p>
+          <p class="what">Builds Expo screens that feel at home on a phone.</p>
+          <p class="facts"><a href="https://github.com/expo/skills/tree/main/plugins/expo/skills/expo-native-ui">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fexpo%2Fskills%2Ftree%2Fmain%2Fplugins%2Fexpo%2Fskills%2Fexpo-native-ui" aria-label="Add to project: Expo native UI">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add expo/skills --skill expo-native-ui" aria-label="Copy command: Expo native UI">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="expo web to native expo-web-to-native expo moves a react website to an iphone and android app, step by step.">
+          <h4>Expo web to native</h4>
+          <p class="by">by Expo</p>
+          <p class="what">Moves a React website to an iPhone and Android app, step by step.</p>
+          <p class="facts"><a href="https://github.com/expo/skills/tree/main/plugins/expo/skills/expo-web-to-native">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fexpo%2Fskills%2Ftree%2Fmain%2Fplugins%2Fexpo%2Fskills%2Fexpo-web-to-native" aria-label="Add to project: Expo web to native">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add expo/skills --skill expo-web-to-native" aria-label="Copy command: Expo web to native">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="expo app stores eas-app-stores expo builds your app and sends it to testflight, the app store or google play.">
+          <h4>Expo app stores</h4>
+          <p class="by">by Expo</p>
+          <p class="what">Builds your app and sends it to TestFlight, the App Store or Google Play.</p>
+          <p class="facts"><a href="https://github.com/expo/skills/tree/main/plugins/expo/skills/eas-app-stores">Read it on GitHub</a><span>Includes scripts</span></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fexpo%2Fskills%2Ftree%2Fmain%2Fplugins%2Fexpo%2Fskills%2Feas-app-stores" aria-label="Add to project: Expo app stores">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add expo/skills --skill eas-app-stores" aria-label="Copy command: Expo app stores">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="react native vercel-react-native-skills vercel vercel’s rules for smooth lists, animations and native modules in react native.">
+          <h4>React Native</h4>
+          <p class="by">by Vercel</p>
+          <p class="what">Vercel’s rules for smooth lists, animations and native modules in React Native.</p>
+          <p class="facts"><a href="https://github.com/vercel-labs/agent-skills/tree/main/skills/react-native-skills">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fvercel-labs%2Fagent-skills%2Ftree%2Fmain%2Fskills%2Freact-native-skills" aria-label="Add to project: React Native">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add vercel-labs/agent-skills --skill vercel-react-native-skills" aria-label="Copy command: React Native">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="flutter architecture flutter-apply-architecture-best-practices flutter team lays out a flutter app in the layers the flutter team recommends.">
+          <h4>Flutter architecture</h4>
+          <p class="by">by Flutter team</p>
+          <p class="what">Lays out a Flutter app in the layers the Flutter team recommends.</p>
+          <p class="facts"><a href="https://github.com/flutter/skills/tree/main/skills/flutter-apply-architecture-best-practices">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fflutter%2Fskills%2Ftree%2Fmain%2Fskills%2Fflutter-apply-architecture-best-practices" aria-label="Add to project: Flutter architecture">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add flutter/skills --skill flutter-apply-architecture-best-practices" aria-label="Copy command: Flutter architecture">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="flutter layout fixes flutter-fix-layout-issues flutter team fixes flutter layout errors such as “renderflex overflowed”.">
+          <h4>Flutter layout fixes</h4>
+          <p class="by">by Flutter team</p>
+          <p class="what">Fixes Flutter layout errors such as “RenderFlex overflowed”.</p>
+          <p class="facts"><a href="https://github.com/flutter/skills/tree/main/skills/flutter-fix-layout-issues">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fflutter%2Fskills%2Ftree%2Fmain%2Fskills%2Fflutter-fix-layout-issues" aria-label="Add to project: Flutter layout fixes">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add flutter/skills --skill flutter-fix-layout-issues" aria-label="Copy command: Flutter layout fixes">Copy command</button></div>
+        </li>
+        </ul>
+      </section>
+      <section class="topic" id="documents" aria-labelledby="t-documents">
+        <h3 id="t-documents">Documents</h3>
+        <ul>
+        <li class="skill" data-find="pdf pdf anthropic reads, joins, splits and makes pdf files, and fills in pdf forms.">
+          <h4>PDF</h4>
+          <p class="by">by Anthropic</p>
+          <p class="what">Reads, joins, splits and makes PDF files, and fills in PDF forms.</p>
+          <p class="facts"><a href="https://github.com/anthropics/skills/tree/main/skills/pdf">Read it on GitHub</a><span>Includes scripts</span></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fanthropics%2Fskills%2Ftree%2Fmain%2Fskills%2Fpdf" aria-label="Add to project: PDF">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add anthropics/skills --skill pdf" aria-label="Copy command: PDF">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="word documents docx anthropic makes and edits word files, with headings, tables and page numbers.">
+          <h4>Word documents</h4>
+          <p class="by">by Anthropic</p>
+          <p class="what">Makes and edits Word files, with headings, tables and page numbers.</p>
+          <p class="facts"><a href="https://github.com/anthropics/skills/tree/main/skills/docx">Read it on GitHub</a><span>Includes scripts</span></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fanthropics%2Fskills%2Ftree%2Fmain%2Fskills%2Fdocx" aria-label="Add to project: Word documents">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add anthropics/skills --skill docx" aria-label="Copy command: Word documents">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="spreadsheets xlsx anthropic opens, cleans and builds excel and csv files, formulas included.">
+          <h4>Spreadsheets</h4>
+          <p class="by">by Anthropic</p>
+          <p class="what">Opens, cleans and builds Excel and CSV files, formulas included.</p>
+          <p class="facts"><a href="https://github.com/anthropics/skills/tree/main/skills/xlsx">Read it on GitHub</a><span>Includes scripts</span></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fanthropics%2Fskills%2Ftree%2Fmain%2Fskills%2Fxlsx" aria-label="Add to project: Spreadsheets">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add anthropics/skills --skill xlsx" aria-label="Copy command: Spreadsheets">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="powerpoint pptx anthropic makes slide decks and edits the ones you have.">
+          <h4>PowerPoint</h4>
+          <p class="by">by Anthropic</p>
+          <p class="what">Makes slide decks and edits the ones you have.</p>
+          <p class="facts"><a href="https://github.com/anthropics/skills/tree/main/skills/pptx">Read it on GitHub</a><span>Includes scripts</span></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fanthropics%2Fskills%2Ftree%2Fmain%2Fskills%2Fpptx" aria-label="Add to project: PowerPoint">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add anthropics/skills --skill pptx" aria-label="Copy command: PowerPoint">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="doc co-authoring doc-coauthoring anthropic writes a proposal or spec with you, one section at a time, then tests it on a fresh reader.">
+          <h4>Doc co-authoring</h4>
+          <p class="by">by Anthropic</p>
+          <p class="what">Writes a proposal or spec with you, one section at a time, then tests it on a fresh reader.</p>
+          <p class="facts"><a href="https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fanthropics%2Fskills%2Ftree%2Fmain%2Fskills%2Fdoc-coauthoring" aria-label="Add to project: Doc co-authoring">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add anthropics/skills --skill doc-coauthoring" aria-label="Copy command: Doc co-authoring">Copy command</button></div>
+        </li>
+        </ul>
+      </section>
+      <section class="topic" id="marketing" aria-labelledby="t-marketing">
+        <h3 id="t-marketing">Marketing</h3>
+        <ul>
+        <li class="skill" data-find="seo audit seo-audit corey haines finds out why a page doesn’t rank or why traffic dropped.">
+          <h4>SEO audit</h4>
+          <p class="by">by Corey Haines</p>
+          <p class="what">Finds out why a page doesn’t rank or why traffic dropped.</p>
+          <p class="facts"><a href="https://github.com/coreyhaines31/marketingskills/tree/main/skills/seo-audit">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fcoreyhaines31%2Fmarketingskills%2Ftree%2Fmain%2Fskills%2Fseo-audit" aria-label="Add to project: SEO audit">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add coreyhaines31/marketingskills --skill seo-audit" aria-label="Copy command: SEO audit">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="copywriting copywriting corey haines writes or rewrites home, landing and pricing pages, and only makes claims you can back up.">
+          <h4>Copywriting</h4>
+          <p class="by">by Corey Haines</p>
+          <p class="what">Writes or rewrites home, landing and pricing pages, and only makes claims you can back up.</p>
+          <p class="facts"><a href="https://github.com/coreyhaines31/marketingskills/tree/main/skills/copywriting">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fcoreyhaines31%2Fmarketingskills%2Ftree%2Fmain%2Fskills%2Fcopywriting" aria-label="Add to project: Copywriting">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add coreyhaines31/marketingskills --skill copywriting" aria-label="Copy command: Copywriting">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="launch launch corey haines plans a launch: waitlist, product hunt, release notes and what comes first.">
+          <h4>Launch</h4>
+          <p class="by">by Corey Haines</p>
+          <p class="what">Plans a launch: waitlist, Product Hunt, release notes and what comes first.</p>
+          <p class="facts"><a href="https://github.com/coreyhaines31/marketingskills/tree/main/skills/launch">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fcoreyhaines31%2Fmarketingskills%2Ftree%2Fmain%2Fskills%2Flaunch" aria-label="Add to project: Launch">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add coreyhaines31/marketingskills --skill launch" aria-label="Copy command: Launch">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="pricing pricing corey haines helps you decide what to charge, how to split plans and how to raise a price.">
+          <h4>Pricing</h4>
+          <p class="by">by Corey Haines</p>
+          <p class="what">Helps you decide what to charge, how to split plans and how to raise a price.</p>
+          <p class="facts"><a href="https://github.com/coreyhaines31/marketingskills/tree/main/skills/pricing">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fcoreyhaines31%2Fmarketingskills%2Ftree%2Fmain%2Fskills%2Fpricing" aria-label="Add to project: Pricing">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add coreyhaines31/marketingskills --skill pricing" aria-label="Copy command: Pricing">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="page conversion cro corey haines says why visitors leave a page and what to change first.">
+          <h4>Page conversion</h4>
+          <p class="by">by Corey Haines</p>
+          <p class="what">Says why visitors leave a page and what to change first.</p>
+          <p class="facts"><a href="https://github.com/coreyhaines31/marketingskills/tree/main/skills/cro">Read it on GitHub</a><span>Includes scripts</span></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fcoreyhaines31%2Fmarketingskills%2Ftree%2Fmain%2Fskills%2Fcro" aria-label="Add to project: Page conversion">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add coreyhaines31/marketingskills --skill cro" aria-label="Copy command: Page conversion">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="customer research customer-research corey haines plans interviews, and works out what reviews and feedback really tell you.">
+          <h4>Customer research</h4>
+          <p class="by">by Corey Haines</p>
+          <p class="what">Plans interviews, and works out what reviews and feedback really tell you.</p>
+          <p class="facts"><a href="https://github.com/coreyhaines31/marketingskills/tree/main/skills/customer-research">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fcoreyhaines31%2Fmarketingskills%2Ftree%2Fmain%2Fskills%2Fcustomer-research" aria-label="Add to project: Customer research">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add coreyhaines31/marketingskills --skill customer-research" aria-label="Copy command: Customer research">Copy command</button></div>
+        </li>
+        </ul>
+      </section>
+      <section class="topic" id="ai" aria-labelledby="t-ai">
+        <h3 id="t-ai">AI and agents</h3>
+        <ul>
+        <li class="skill" data-find="skill creator skill-creator anthropic writes a new skill with you and tests whether it helps.">
+          <h4>Skill creator</h4>
+          <p class="by">by Anthropic</p>
+          <p class="what">Writes a new skill with you and tests whether it helps.</p>
+          <p class="facts"><a href="https://github.com/anthropics/skills/tree/main/skills/skill-creator">Read it on GitHub</a><span>Includes scripts</span></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fanthropics%2Fskills%2Ftree%2Fmain%2Fskills%2Fskill-creator" aria-label="Add to project: Skill creator">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add anthropics/skills --skill skill-creator" aria-label="Copy command: Skill creator">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="mcp builder mcp-builder anthropic builds an mcp server, so claude can use another app or service.">
+          <h4>MCP builder</h4>
+          <p class="by">by Anthropic</p>
+          <p class="what">Builds an MCP server, so Claude can use another app or service.</p>
+          <p class="facts"><a href="https://github.com/anthropics/skills/tree/main/skills/mcp-builder">Read it on GitHub</a><span>Includes scripts</span></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fanthropics%2Fskills%2Ftree%2Fmain%2Fskills%2Fmcp-builder" aria-label="Add to project: MCP builder">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add anthropics/skills --skill mcp-builder" aria-label="Copy command: MCP builder">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="claude api claude-api anthropic a reference for building your own product on the claude api.">
+          <h4>Claude API</h4>
+          <p class="by">by Anthropic</p>
+          <p class="what">A reference for building your own product on the Claude API.</p>
+          <p class="facts"><a href="https://github.com/anthropics/skills/tree/main/skills/claude-api">Read it on GitHub</a><span>Includes scripts</span></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fanthropics%2Fskills%2Ftree%2Fmain%2Fskills%2Fclaude-api" aria-label="Add to project: Claude API">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add anthropics/skills --skill claude-api" aria-label="Copy command: Claude API">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="cloudflare agents sdk agents-sdk cloudflare builds and fixes ai agents that run on cloudflare.">
+          <h4>Cloudflare Agents SDK</h4>
+          <p class="by">by Cloudflare</p>
+          <p class="what">Builds and fixes AI agents that run on Cloudflare.</p>
+          <p class="facts"><a href="https://github.com/cloudflare/skills/tree/main/skills/agents-sdk">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fcloudflare%2Fskills%2Ftree%2Fmain%2Fskills%2Fagents-sdk" aria-label="Add to project: Cloudflare Agents SDK">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add cloudflare/skills --skill agents-sdk" aria-label="Copy command: Cloudflare Agents SDK">Copy command</button></div>
+        </li>
+        <li class="skill" data-find="transformers.js transformers-js hugging face runs ai models right in the browser or in node.js, with no server.">
+          <h4>Transformers.js</h4>
+          <p class="by">by Hugging Face</p>
+          <p class="what">Runs AI models right in the browser or in Node.js, with no server.</p>
+          <p class="facts"><a href="https://github.com/huggingface/skills/tree/main/skills/transformers-js">Read it on GitHub</a></p>
+          <div class="do"><a class="btn solid" href="https://app.livemap.in/add-skill?from=https%3A%2F%2Fgithub.com%2Fhuggingface%2Fskills%2Ftree%2Fmain%2Fskills%2Ftransformers-js" aria-label="Add to project: Transformers.js">Add to project</a><button class="btn quiet" type="button" data-copy="npx skills add huggingface/skills --skill transformers-js" aria-label="Copy command: Transformers.js">Copy command</button></div>
+        </li>
+        </ul>
+      </section>
+      <!-- /list --></div>
+    <p class="none" id="none" hidden>No skill here matches that. Try a shorter word, or <button type="button" class="btn line" id="clear">show all skills</button></p>
+  </section>
+
+  <section class="two" aria-labelledby="how">
+    <h2 id="how">Add a skill to your whole project</h2>
+    <div class="steps">
+      <div><h3>1. Pick a skill</h3><p>Choose “Add to project” and sign in to LiveMap with GitHub. It’s free, and there is nothing to install.</p></div>
+      <div><h3>2. Read what’s inside</h3><p>LiveMap lists the skill’s files and tells you if it includes scripts, before anything changes.</p></div>
+      <div><h3>3. Merge the pull request</h3><p>The skill arrives as a pull request. Once you merge it, everyone who works on the project has it.</p></div>
+    </div>
+    <a class="btn solid start" id="start" href="https://app.livemap.in">Sign up free with GitHub</a>
+  </section>
+
+  <article class="read">
+    <h2 id="other-ways">Other ways to add a skill</h2>
+    <h3>With a command</h3>
+    <p>“Copy command” gives you a line like the one below. Run it in your project’s folder. It uses <a href="https://github.com/vercel-labs/skills">Vercel’s free skills tool</a>, needs Node.js, and asks which AI tools to add the skill to.</p>
+    <pre><code>npx skills add anthropics/skills --skill pdf</code></pre>
+    <h3>In the Claude app</h3>
+    <p>Download the skill’s folder from GitHub and zip it. In Claude, open Customize, then Skills, choose the plus button and then “Create skill”, choose “Upload a skill” and pick the zip. Code execution has to be on in Settings. <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Claude’s own guide</a> has the details.</p>
+
+    <h2 id="safe">Check a skill before you add it</h2>
+    <p>A skill is a set of instructions your AI will follow, and it can carry scripts your AI can run. Of the <!-- count -->66<!-- /count --> skills on this page, <!-- scripts -->19<!-- /scripts --> include scripts, and those are marked.</p>
+    <p>On <time datetime="%UPDATED%">%UPDATED_HUMAN%</time> we downloaded every one of them from its maker’s own GitHub page and looked at its files. That is not a security review, and makers can change a skill at any time. So before you add one:</p>
+    <ul>
+      <li>Open it on GitHub and read SKILL.md. It’s plain English.</li>
+      <li>If it has scripts, ask your AI to explain what each one does.</li>
+      <li>Be careful when it sends your files or keys somewhere else.</li>
+    </ul>
+
+    <h2 id="questions">Common questions</h2>
+    <h3>What is a Claude skill?</h3>
+    <p>A folder with a file called SKILL.md. It tells Claude when to use the skill and how to do the work. Claude sees only the short description until a task needs the skill, and then it reads the rest.</p>
+    <h3>Are Claude skills free?</h3>
+    <p>Every skill on this page is free to download. Some work with a paid product, such as Vercel, Stripe or Remotion. Each maker sets the terms, so check the license on GitHub. A few don’t state one.</p>
+    <h3>Where do Claude Code skills go?</h3>
+    <p>In <code>.claude/skills</code> inside a project, for everyone who works on it. Or in <code>~/.claude/skills</code> on your computer, for you in every project.</p>
+    <h3>What is the difference between skills, plugins and MCP?</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>What</th><th>What it gives Claude</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Skill</strong></td><td>Know-how: instructions for one kind of work</td></tr>
+        <tr><td><strong>MCP server</strong></td><td>Access: a connection to another app, such as your database or calendar</td></tr>
+        <tr><td><strong>Claude plugin</strong></td><td>A bundle that can hold skills, MCP servers and more, installed in one go</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Do these skills work in Codex, Cursor or Gemini CLI?</h3>
+    <p>Most do, because they share the same SKILL.md format. A few are written for Claude, such as Git guardrails. When you add a skill with LiveMap, you can choose the folder those tools read, <code>.agents/skills</code>.</p>
+    <h3>What is LiveMap?</h3>
+    <p>LiveMap shows what your AI coding agents are changing in your code, live, and checks it for security holes before you launch. Adding skills is one part of it. <a href="/docs">Read how it works</a>.</p>
+    <p class="fine">LiveMap is not part of Anthropic, and the makers listed here don’t endorse it. Claude is Anthropic’s trademark. Updated <time datetime="%UPDATED%">%UPDATED_HUMAN%</time>.</p>
+  </article>
+</main>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var all = function (sel, el) { return [].slice.call((el || document).querySelectorAll(sel)); };
+  var q = $('q'), chips = all('.chip'), topic = '', open = {};
+  var narrow = matchMedia('(max-width:640px)');
+
+  // Counts which skill was chosen. What people type in the search box is not sent.
+  function count(name, data) { if (window.va) window.va('event', data ? { name: name, data: data } : { name: name }); }
+
+  var topics = all('.topic').map(function (el) {
+    var more = document.createElement('button');
+    more.type = 'button'; more.className = 'btn line more';
+    more.addEventListener('click', function () {
+      var first = all('.skill[hidden]', el)[0];
+      open[el.id] = true; draw();
+      var link = first && first.querySelector('a'); if (link) link.focus({ preventScroll: true });
+    });
+    el.appendChild(more);
+    return { el: el, more: more, name: el.querySelector('h3').textContent, skills: all('.skill', el) };
+  });
+
+  function draw() {
+    var words = q.value.toLowerCase().split(/\s+/).filter(Boolean), shown = 0;
+    topics.forEach(function (t) {
+      var fits = t.skills.filter(function (s) { return (!topic || topic === t.el.id) && words.every(function (w) { return s.dataset.find.indexOf(w) > -1; }); });
+      // Browsing everything starts with a few of each topic. A search or a topic shows all it has.
+      var most = words.length || topic || open[t.el.id] ? fits.length : narrow.matches ? 3 : 6;
+      if (fits.length - most === 1) most++;
+      t.skills.forEach(function (s) { s.hidden = fits.indexOf(s) < 0 || fits.indexOf(s) >= most; });
+      t.el.hidden = !fits.length;
+      t.more.hidden = fits.length <= most;
+      t.more.textContent = 'Show all ' + fits.length + ' for ' + t.name.charAt(0).toLowerCase() + t.name.slice(1);
+      if (/^AI/.test(t.name)) t.more.textContent = 'Show all ' + fits.length + ' for ' + t.name;
+      shown += fits.length;
+    });
+    $('none').hidden = shown > 0;
+    $('said').textContent = words.length || topic ? shown + (shown === 1 ? ' skill' : ' skills') : '';
+  }
+  function pick(id) { topic = id; chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.dataset.topic === id)); }); draw(); }
+
+  chips.forEach(function (c) { c.addEventListener('click', function () { pick(c.dataset.topic); }); });
+  // A search looks through every topic.
+  q.addEventListener('input', function () { if (q.value && topic) pick(''); else draw(); });
+  $('clear').addEventListener('click', function () { q.value = ''; pick(''); q.focus(); });
+  if (narrow.addEventListener) narrow.addEventListener('change', draw);
+  $('find').hidden = false;
+  if (topics.some(function (t) { return '#' + t.el.id === location.hash; })) pick(location.hash.slice(1)); else draw();
+
+  $('list').addEventListener('click', function (e) {
+    var card = e.target.closest('.skill'); if (!card) return;
+    var name = card.querySelector('h4').textContent, b = e.target.closest('[data-copy]');
+    if (e.target.closest('.do a')) count('Skills: add', { skill: name });
+    if (!b) return;
+    count('Skills: copy command', { skill: name });
+    (navigator.clipboard ? navigator.clipboard.writeText(b.dataset.copy) : Promise.reject()).then(function () {
+      b.textContent = 'Copied'; $('said').textContent = 'Command copied';
+      setTimeout(function () { b.textContent = 'Copy command'; }, 1600);
+    }, function () { window.prompt('Copy this command', b.dataset.copy); });
+  });
+  $('start').addEventListener('click', function () { count('Skills: sign up'); });
+})();
+</script>
