@@ -1,0 +1,177 @@
+<!--
+title: Free .gitignore Generator: Make a .gitignore File
+description: Pick what you build with, or type a public GitHub repository, and get a short .gitignore file to copy. It also spots passwords you already committed.
+name: .gitignore generator
+category: DeveloperApplication
+updated: 2026-12-27
+-->
+<link rel="stylesheet" href="/landing/files.css?v=%VERSION%">
+<main id="main" class="doc land files">
+  <section class="hero">
+    <h1>Free .gitignore generator</h1>
+    <p class="lead">Pick what you build with and copy the file. It keeps passwords, downloaded packages and other clutter out of GitHub.</p>
+  </section>
+
+  <form id="fill" class="fill" novalidate>
+    <label for="repo">Already on GitHub? We’ll pick for you.</label>
+    <div class="ask">
+      <input id="repo" type="text" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="github.com/you/your-app" maxlength="300">
+      <button class="btn line" type="submit">Read my repo</button>
+    </div>
+    <p class="fine">Public repositories only. Your browser asks GitHub directly, and we never see the name.</p>
+    <div id="message" class="message" role="status" hidden></div>
+  </form>
+
+  <section class="maker" aria-label="Make your .gitignore">
+    <div id="picks"><noscript><p>Picking needs JavaScript.</p></noscript></div>
+    <div class="out">
+      <div class="sheet">
+        <div class="top"><span class="file">.gitignore</span></div>
+        <pre id="text" tabindex="0" aria-label="Your .gitignore file"></pre>
+      </div>
+      <div class="acts">
+        <button class="btn line" type="button" data-do="download">Download</button>
+        <button class="btn line" type="button" data-do="send" hidden>Send</button>
+        <button class="btn solid" type="button" data-do="copy">Copy</button>
+      </div>
+    </div>
+  </section>
+  <div aria-live="polite"><div id="dot" class="note" hidden><h3>One more step: add the dot</h3><p>Your browser saves the file as <code>gitignore</code>. Rename it to <code>.gitignore</code>, or git won’t see it. On a Mac or Linux, run <code>mv gitignore .gitignore</code>.</p></div></div>
+  <div id="notes" class="notes" aria-live="polite"></div>
+
+  <section class="next" id="next">
+    <div>
+      <h2>Did a password already get in?</h2>
+      <p>A .gitignore only stops new files. LiveMap’s Breach Check reads your repository for keys already in the code, and for open database tables and pages that never ask who you are.</p>
+    </div>
+    <div class="go">
+      <a class="btn solid" id="open" href="https://app.livemap.in">Check my code free</a>
+      <p class="fine">Sign in with GitHub. No card.</p>
+    </div>
+  </section>
+
+  <article class="read">
+    <h2 id="where">Where do I put the .gitignore file?</h2>
+    <p>In the top folder of your project, next to <code>README.md</code> or <code>package.json</code>. The name is exactly <code>.gitignore</code>, with the dot and no <code>.txt</code> at the end. Then commit it like any other file:</p>
+    <pre><code>git add .gitignore
+git commit -m "Add .gitignore"</code></pre>
+    <p>On a phone, open your repository on GitHub, choose <strong>Add file</strong>, then <strong>Create new file</strong>, type <code>.gitignore</code> as the name and paste.</p>
+
+    <h2 id="what">What should go in a .gitignore?</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Leave out of git</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Passwords and keys</strong>, such as <code>.env</code></td><td>Anyone who can see the repository can use them, even after you delete the file</td></tr>
+        <tr><td><strong>Downloaded packages</strong>, such as <code>node_modules/</code></td><td>Thousands of files that one install command brings back</td></tr>
+        <tr><td><strong>Built files</strong>, such as <code>.next/</code> or <code>__pycache__/</code></td><td>They’re made again on every build, and cause conflicts</td></tr>
+        <tr><td><strong>Your own settings</strong>, such as <code>.DS_Store</code></td><td>They only matter on your computer</td></tr>
+      </tbody>
+    </table></div>
+    <p>Do commit your lock file (<code>package-lock.json</code>, <code>pnpm-lock.yaml</code>, <code>uv.lock</code> and so on) and a <code>.env.example</code> with the names of your settings but not their values.</p>
+
+    <h2 id="not-working">Why is my .gitignore not working?</h2>
+    <p>Almost always because the file was committed before the rule was added. Git keeps following a file it already knows. Tell it to stop, without deleting your copy:</p>
+    <pre><code>git rm -r --cached node_modules
+git commit -m "Stop tracking node_modules"</code></pre>
+    <p>To see which line ignores a file, run <code>git check-ignore -v path/to/file</code>.</p>
+
+    <h2 id="env">I already committed my .env file. What now?</h2>
+    <ol>
+      <li><strong>Change every password and key in it first.</strong> Removing the file doesn’t remove it from the repository’s history, and bots look for these.</li>
+      <li>Run <code>git rm --cached .env</code> and commit.</li>
+      <li>Add <code>.env</code> to your .gitignore. The file above has it.</li>
+    </ol>
+
+    <h2 id="ai">Which Claude Code and Cursor files should I commit?</h2>
+    <p>Commit the ones that teach the AI about your project: <code>CLAUDE.md</code>, <code>AGENTS.md</code>, <code>.claude/settings.json</code>, <code>.claude/skills/</code> and <code>.cursor/rules/</code>. Leave out the personal ones: <code>.claude/settings.local.json</code>, <code>CLAUDE.local.md</code> and <code>.claude/worktrees/</code>. Pick <strong>Claude Code</strong> above and they’re added for you.</p>
+
+    <h2 id="short">Why is this file shorter than others?</h2>
+    <p>Long ready-made files try to cover everything, and that can hide your own code. Many Python ones ignore every folder called <code>lib/</code>. Put one in a Next.js project and <code>lib/utils.ts</code> never reaches GitHub, so the app works on your computer and fails when you deploy. We keep only lines the tools really need, and test each choice with git itself to make sure it doesn’t hide common source files.</p>
+    <p>Making a repository people will visit? Add a front page with the <a href="/readme-generator">README generator</a>.</p>
+    <p class="fine">Updated <time datetime="%UPDATED%">%UPDATED_HUMAN%</time></p>
+  </article>
+</main>
+<script src="/landing/files.js?v=%VERSION%"></script>
+<script src="/landing/gitignore.js?v=%VERSION%"></script>
+<script>
+(function () {
+  var G = Gitignore, F = Files, TOOL = 'Gitignore generator';
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('fill'), box = $('repo'), button = form.querySelector('button'), message = $('message'), notes = $('notes');
+  var found = null; // what we read from GitHub: { files, existing, cut }
+  function el(tag, text, cls) { var e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; }
+  function say(text, bad) { message.textContent = text; message.className = 'message' + (bad ? ' bad' : ''); message.hidden = !text; }
+  function n(count, one, many) { return count + ' ' + (count === 1 ? one : many); }
+
+  // The choices
+  var boxes = {}, groups = {};
+  G.STACKS.forEach(function (s) {
+    var g = groups[s.group];
+    if (!g) { var f = el('fieldset'); f.appendChild(el('legend', s.group)); g = groups[s.group] = f.appendChild(el('div', '', 'picks')); $('picks').appendChild(f); }
+    var l = el('label', '', 'pick'), i = el('input'); i.type = 'checkbox'; i.value = s.id;
+    l.appendChild(i); l.appendChild(el('span', s.label)); g.appendChild(l); boxes[s.id] = i;
+  });
+  function pick(ids) { for (var id in boxes) boxes[id].checked = ids.indexOf(id) >= 0; }
+  function picked() { return Object.keys(boxes).filter(function (id) { return boxes[id].checked; }); }
+
+  var file = { text: '' };
+  function draw() {
+    file = G.build(picked(), found ? { files: found.files, existing: found.existing } : {});
+    var pre = $('text'); pre.textContent = '';
+    if (!file.text) pre.appendChild(el('span', 'Pick something and your file appears here.', 'c'));
+    file.text.replace(/\n$/, '').split('\n').forEach(function (l, i) { if (i) pre.appendChild(document.createTextNode('\n')); pre.appendChild(l[0] === '#' ? el('span', l, 'c') : document.createTextNode(l)); });
+    [].forEach.call(document.querySelectorAll('.acts button'), function (b) { b.disabled = !file.text; });
+    notes.textContent = '';
+    if (found) report();
+  }
+
+  function note(title, text, bad) { var d = el('div', '', 'note' + (bad ? ' bad' : '')); d.appendChild(el('h3', title)); d.appendChild(el('p', text)); notes.appendChild(d); return d; }
+  function names(list) { return list.slice(0, 4).join(', ') + (list.length > 4 ? ' and ' + (list.length - 4) + ' more' : ''); }
+  function report() {
+    var c = G.committed(file.text, found.files), all = c.secrets.concat(c.other);
+    if (c.secrets.length) note(n(c.secrets.length, 'file that may hold passwords is', 'files that may hold passwords are') + ' already on GitHub', names(c.secrets) + '. If there are real passwords or keys inside, change them now. Removing the file does not remove it from the repository’s history.', true);
+    if (all.length) note('Stop tracking what’s already there', 'Git keeps following files it already knows' + (c.other.length ? ', such as ' + names(c.other) : '') + '. Save the new .gitignore, then run this once in your project. Your own copies stay.').appendChild(el('pre', 'git add .gitignore\n' + G.untrack(all.slice(0, 20)) + '\ngit commit -m "Stop tracking ignored files"'));
+    if (file.left.length) note('Left out on purpose', file.left.map(function (l) { return l.pattern; }).join(', ') + '. Your repository keeps files that ' + (file.left.length === 1 ? 'this line' : 'these lines') + ' would hide.');
+  }
+
+  $('picks').addEventListener('change', function () {
+    draw();
+    try { history.replaceState(null, '', '#' + picked().join('+')); } catch (e) {}
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (button.disabled) return;
+    var r = G.repo(box.value);
+    box.removeAttribute('aria-invalid');
+    if (!r) { say('Type it as github.com/you/your-app.', true); box.setAttribute('aria-invalid', 'true'); box.focus(); return; }
+    button.disabled = true; button.textContent = 'Reading…'; say('');
+    F.tree(r).then(function (t) {
+      return Promise.all([t.files.indexOf('.gitignore') >= 0 ? F.file(r, '.gitignore') : null, t.files.indexOf('package.json') >= 0 ? F.file(r, 'package.json') : null]).then(function (x) {
+        found = { files: t.files, existing: x[0] || '' };
+        pick(G.detect(t.files, F.json(x[1]))); draw();
+        say((!found.existing ? 'You have no .gitignore yet. Here’s one that fits.'
+          : file.count ? 'You have a .gitignore. We added ' + n(file.count, 'line', 'lines') + ' above yours and kept the rest.' : 'Your .gitignore already has everything we’d add.')
+          + (t.cut ? ' The repository is very large, so we saw only part of it.' : ''));
+        F.count(TOOL, { result: 'read a repo' });
+      });
+    }).catch(function (x) { found = null; draw(); say(F.why(x, 'repository'), true); })
+      .then(function () { button.disabled = false; button.textContent = 'Read my repo'; });
+  });
+
+  F.buttons(document.querySelector('.acts'), '.gitignore', TOOL, function () { return file.text; }, function (what) {
+    // Browsers take the dot off the front of a downloaded file's name.
+    $('dot').hidden = what !== 'download';
+  });
+  $('open').addEventListener('click', function () { F.count(TOOL + ': open LiveMap'); });
+
+  // A link can carry the choices: /gitignore-generator#python+macos
+  function start() {
+    var ids = decodeURIComponent(location.hash.slice(1)).split('+').filter(function (id) { return boxes[id]; });
+    if (ids.length) { pick(ids); draw(); }
+    return ids.length;
+  }
+  try { if (!start()) { pick(['nextjs', 'macos', 'windows', 'secrets']); draw(); } } catch (e) { pick(['nextjs', 'macos', 'windows', 'secrets']); draw(); }
+  addEventListener('hashchange', function () { try { start(); } catch (e) {} });
+})();
+</script>
