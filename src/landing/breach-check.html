@@ -149,12 +149,19 @@ updated: 2026-12-27
         say(a.r.error || 'Something went wrong. Try again in a minute.', true); count('Breach Check', { result: 'not shown' });
         if (REASON.test(a.r.code)) { box.setAttribute('aria-invalid', 'true'); box.focus(); }
       })
-      .catch(function () { say('We couldn’t reach our checker. Check your connection and try again.', true); })
+      .catch(function () {
+        // Our host can turn a request away when a network looks like it holds bots. Opening the app itself still works then.
+        say('We couldn’t reach our checker from this page. ', true); count('Breach Check', { result: 'not reached' });
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'text'; b.textContent = 'Check it in the app instead';
+        b.addEventListener('click', function () { toReport(box.value.trim()); });
+        message.appendChild(b);
+      })
       .then(function () { button.disabled = false; button.textContent = 'Check my website'; });
   });
 
+  function toReport(site) { location.assign(APP + '/breach-report#site=' + encodeURIComponent(site)); }
   // A button, not a link: Google Analytics records the links people follow, and this one holds the address.
-  $('open').addEventListener('click', function () { count('Breach Check: see report'); location.assign(APP + '/breach-report#site=' + encodeURIComponent(host)); });
+  $('open').addEventListener('click', function () { count('Breach Check: see report'); toReport(host); });
   $('code').addEventListener('click', function () { count('Breach Check: connect GitHub'); });
   $('up').addEventListener('click', function () { form.scrollIntoView({ block: 'center', behavior: smooth }); box.focus({ preventScroll: true }); });
 
