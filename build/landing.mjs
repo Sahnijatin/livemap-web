@@ -2,7 +2,7 @@
 // and adds them to sitemap.xml and llms.txt. Run it after build/blog.mjs, which writes both files.
 // src/landing/<address>.html becomes livemap.in/<address>. It starts with a comment holding its title, description, name and updated date,
 // and, if it is not a security page, a schema.org category such as DeveloperApplication.
-// The .css and .js files next to the pages are copied to /landing. In a page, %VERSION% changes whenever one of them does.
+// The .css and .js files next to the pages, and everything in the folders there, are copied to /landing. In a page, %VERSION% changes whenever one of them does.
 // Usage: node build/landing.mjs [out=public]
 import fs from 'node:fs';
 import path from 'node:path';
@@ -16,10 +16,10 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&
 const swap = (text, from, to) => { if (!text.includes(from)) throw new Error(`landing: cannot find ${from}`); return text.replace(from, () => to); };
 
 const layout = fs.readFileSync(path.join(root, 'src/blog/layout.html'), 'utf8');
-const assets = fs.readdirSync(src).filter(f => /\.(css|js)$/.test(f)).sort();
+const assets = fs.readdirSync(src, { recursive: true, withFileTypes: true }).filter(e => e.isFile()).map(e => path.relative(src, path.join(e.parentPath, e.name))).filter(f => f.includes(path.sep) || /\.(css|js)$/.test(f)).sort();
 const version = [...assets.map(f => fs.readFileSync(path.join(src, f), 'utf8')).join(''), ...fs.readFileSync(path.join(root, 'src/docs/docs.css'), 'utf8')].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7).toString(36);
 fs.mkdirSync(path.join(pub, 'landing'), { recursive: true });
-for (const f of assets) fs.copyFileSync(path.join(src, f), path.join(pub, 'landing', f));
+for (const f of assets) fs.cpSync(path.join(src, f), path.join(pub, 'landing', f));
 
 // Vercel Web Analytics (cookieless page views), as on the other pages.
 const analytics = '<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>';
