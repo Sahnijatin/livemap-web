@@ -1,0 +1,95 @@
+<!--
+title: ER Diagram Generator: Free, from SQL or Prisma
+description: Paste your SQL or Prisma schema and get its ER diagram in a second. Free, no sign-up, and your schema stays in your browser. Save as PNG, SVG or Mermaid.
+name: ER Diagram Generator
+category: DeveloperApplication
+updated: 2026-12-27
+-->
+<link rel="stylesheet" href="/landing/er-diagram/page.css?v=%VERSION%">
+<link rel="modulepreload" href="/landing/er-diagram/schema.js">
+<link rel="modulepreload" href="/landing/er-diagram/draw.js">
+<link rel="modulepreload" href="/landing/er-diagram/layout.js">
+<link rel="modulepreload" href="/landing/er-diagram/examples.js">
+<main id="main" class="doc land er">
+  <section class="hero">
+    <h1>ER diagram generator</h1>
+    <p class="lead">Paste your database’s SQL and get its diagram. It’s free, there’s no sign-up, and your SQL never leaves your browser.</p>
+  </section>
+
+  <section id="tool" class="tool" aria-label="ER diagram generator">
+    <div class="code-in">
+      <div class="row"><label for="sql" class="grow">SQL or Prisma schema</label><button type="button" id="open">Open files</button><button type="button" id="clear">Clear</button></div>
+      <textarea id="sql" spellcheck="false" autocapitalize="none" autocomplete="off" autocorrect="off" placeholder="create table users (&#10;  id int primary key,&#10;  …" aria-describedby="said"></textarea>
+      <input id="file" type="file" multiple accept=".sql,.prisma,.ddl,.txt,text/plain" hidden>
+      <div class="examples" id="examples" role="group" aria-label="Examples"><span>Try:</span></div>
+    </div>
+    <div class="show">
+      <div class="row"><button type="button" class="main" id="png" data-needs>Save PNG</button><button type="button" id="save-svg" data-needs>Save SVG</button><button type="button" id="mermaid" data-needs>Copy Mermaid</button><span class="grow"></span><button type="button" id="keys" aria-pressed="false" data-needs>Keys only</button><button type="button" id="grow">Full screen</button></div>
+      <div class="stage"><div class="pane" id="pane" tabindex="0" role="img" aria-label="Diagram"><svg aria-hidden="true"><g id="svg"></g></svg></div>
+        <div class="zoom"><button type="button" id="tidy" hidden>Tidy up</button><button type="button" id="out" aria-label="Zoom out">−</button><button type="button" id="fit">Fit</button><button type="button" id="in" aria-label="Zoom in">+</button></div>
+      </div>
+      <p class="said" id="said" role="status"></p>
+    </div>
+  </section>
+  <noscript><p class="message">The diagram is drawn in your browser, so it needs JavaScript.</p></noscript>
+
+  <div class="keep">
+    <p><strong>This picture goes out of date with your next change.</strong> Connect GitHub and LiveMap draws your tables from your code, again on every push.</p>
+    <a class="btn solid" href="https://app.livemap.in" data-connect>Connect GitHub free</a>
+  </div>
+
+  <section class="see">
+    <div>
+      <h2>A diagram that keeps up with your code</h2>
+      <p>LiveMap reads your migrations and models on GitHub, so there’s nothing to export. Besides SQL and Prisma it reads Drizzle, TypeORM, Mongoose, SQLAlchemy and Django.</p>
+      <p>LiveMap shows what your AI coding agents are changing in your code, live, and checks it for security holes before you launch. <a href="/docs/map">See the whole code map</a></p>
+      <a class="btn solid" href="https://app.livemap.in" data-connect>Connect GitHub free</a>
+    </div>
+    <div><img class="l" src="/assets/docs/repo-schema-light.webp" width="1600" height="956" loading="lazy" alt="The database tables of a repository in LiveMap, with sample data"><img class="d" src="/assets/docs/repo-schema-dark.webp" width="1600" height="956" loading="lazy" alt="The database tables of a repository in LiveMap, with sample data"></div>
+  </section>
+
+  <article class="read">
+    <h2 id="get-your-sql">How to get your database’s SQL</h2>
+    <p>You need the statements that create the tables, not the rows in them. One command writes them to a file you can open above.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Database</th><th>How to get the SQL</th></tr></thead>
+      <tbody>
+        <tr><td><strong>PostgreSQL</strong></td><td><code>pg_dump --schema-only mydb &gt; schema.sql</code></td></tr>
+        <tr><td><strong>Supabase</strong></td><td><code>supabase db dump -f schema.sql</code>, or open every file in <code>supabase/migrations</code> at once</td></tr>
+        <tr><td><strong>MySQL, MariaDB</strong></td><td><code>mysqldump --no-data mydb &gt; schema.sql</code></td></tr>
+        <tr><td><strong>SQLite</strong></td><td><code>sqlite3 my.db .schema &gt; schema.sql</code></td></tr>
+        <tr><td><strong>SQL Server</strong></td><td>In Management Studio, right-click the database, then Tasks, Generate Scripts</td></tr>
+        <tr><td><strong>Prisma</strong></td><td>Open <code>prisma/schema.prisma</code>. There’s nothing to export.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="what-is-an-er-diagram">What is an ER diagram?</h2>
+    <p>An ER diagram (entity relationship diagram) is a picture of a database. Each box is a table, with its columns inside. Each line joins two tables, and shows which rows belong together: this order belongs to that customer.</p>
+    <p><strong>PK</strong> marks the primary key, the column that tells one row from another. <strong>FK</strong> marks a foreign key, a column that holds the key of a row in another table. Every line starts at a foreign key.</p>
+
+    <h3 id="crows-foot">How to read the ends of the lines</h3>
+    <p>The ends say how many rows there can be. This style is called crow’s foot notation, after the three-pronged end.</p>
+    <div class="tbl"><table class="ends">
+      <thead><tr><th>End</th><th>Means</th><th>For example</th></tr></thead>
+      <tbody>
+        <tr><td><svg viewBox="0 0 64 24" aria-hidden="true"><path d="M0 12h64M50 5v14M56 5v14"/></svg></td><td>Exactly one</td><td>An order has one customer</td></tr>
+        <tr><td><svg viewBox="0 0 64 24" aria-hidden="true"><path d="M0 12h64M56 5v14"/><circle cx="48" cy="12" r="4.5"/></svg></td><td>One or none</td><td>An order may have a payment</td></tr>
+        <tr><td><svg viewBox="0 0 64 24" aria-hidden="true"><path d="M0 12h64M64 4L51 12l13 8"/><circle cx="46" cy="12" r="4.5"/></svg></td><td>Any number, or none</td><td>A customer has many orders</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="questions">Common questions</h2>
+    <h3>Is my SQL sent anywhere?</h3>
+    <p>No. The page reads and draws it on your device, so it also works with the internet switched off once it has loaded. We count that a diagram was made, never what is in it.</p>
+    <h3>Which databases work?</h3>
+    <p>PostgreSQL, Supabase, MySQL, MariaDB, SQLite and SQL Server, plus Prisma schemas. Migrations work too: it follows tables and columns that are added, renamed or dropped along the way.</p>
+    <h3>How many tables can it draw?</h3>
+    <p>There’s no set limit. We tried it on LiveMap’s own database, which has 51 tables. For a big one, <span class="ui">Keys only</span> hides the other columns, and clicking a table lights up what it’s linked to.</p>
+    <h3>Can I put the diagram in my README?</h3>
+    <p>Yes. <span class="ui">Copy Mermaid</span> gives you text that GitHub draws as a diagram. Paste it into the README between <code>```mermaid</code> and <code>```</code>.</p>
+    <h3>Why are some tables not linked?</h3>
+    <p>The lines come from foreign keys. If a column called <code>user_id</code> isn’t declared as one, the database doesn’t know it points at a user, and neither does the diagram.</p>
+    <p class="fine">Updated <time datetime="%UPDATED%">%UPDATED_HUMAN%</time></p>
+  </article>
+</main>
+<script type="module" src="/landing/er-diagram/page.js"></script>

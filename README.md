@@ -26,3 +26,5 @@ The blog at livemap.in/blog is in `src/blog/`: one file per post in `posts/`, na
 `src/signed-up.html` counts sign-ups (the `sign_up` event). The web app (livemap-cloud, `web/src/signUp.ts`) opens it in a hidden frame once per new account, so Google's code never runs in the web app.
 
 Landing pages are in `src/landing/`, one file each, built by `build/landing.mjs` after the blog: `src/landing/<name>.html` becomes livemap.in/<name>.
+
+livemap.in/er-diagram-generator runs in the visitor's browser and sends nothing: `src/landing/er-diagram/` holds the SQL and Prisma reader (`schema.js`), the layout, the drawing and the page's own script. Run its tests with `node --test test/*.test.mjs`. Don't add anything that uploads or logs what people paste, because the page says it stays on their device.
