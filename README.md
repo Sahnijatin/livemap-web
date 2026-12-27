@@ -24,3 +24,5 @@ The blog at livemap.in/blog is in `src/blog/`: one file per post in `posts/`, na
 `build/google-tag.mjs` puts `src/consent.js` in every built page. It loads the Google tag (Tag Manager container GTM-5LN5WVMG, which loads Google Analytics). In Europe and the UK it asks first, with the cookie banner. Tags are changed in Tag Manager, not here. When what it collects changes, update `src/docs/pages/privacy.html`.
 
 `src/signed-up.html` counts sign-ups (the `sign_up` event). The web app (livemap-cloud, `web/src/signUp.ts`) opens it in a hidden frame once per new account, so Google's code never runs in the web app.
+
+Landing pages are in `src/landing/`, one file each, built by `build/landing.mjs` after the blog: `src/landing/<name>.html` becomes livemap.in/<name>.
