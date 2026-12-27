@@ -86,6 +86,6 @@ description: Scan a GitHub repository for open database tables, routes anyone ca
 <h3>Does Breach Check find missing row level security in Supabase?</h3>
 <p>Yes, from the SQL migrations in your repository. It flags tables with row level security turned off and policies that let everyone in, and tests them on a copy built from those migrations. It does not connect to your live database, so a change made only in the Supabase dashboard is not seen.</p>
 <h3>Can I paste my website's address and scan it?</h3>
-<p>No. Breach Check reads a GitHub repository and attacks a safe copy. To attack a running app, such as a staging site, run it in your own CI as described in <a href="#attack-a-running-app">Attack a running app</a>.</p>
+<p>For the outside of it, yes. The <a href="/breach-check">free website check</a> shows what your front page gives away to any visitor. The holes in your code do not show from there, so for those Breach Check reads a GitHub repository and attacks a safe copy. To attack a running app, such as a staging site, run it in your own CI as described in <a href="#attack-a-running-app">Attack a running app</a>.</p>
 <h3>Does it replace a penetration test?</h3>
 <p>No. It catches common holes early and often. It is not a certified security audit, and it can miss things. If a customer or a law asks for an audit, hire a qualified tester.</p>

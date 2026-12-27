@@ -25,4 +25,4 @@ The blog at livemap.in/blog is in `src/blog/`: one file per post in `posts/`, na
 
 `src/signed-up.html` counts sign-ups (the `sign_up` event). The web app (livemap-cloud, `web/src/signUp.ts`) opens it in a hidden frame once per new account, so Google's code never runs in the web app.
 
-Landing pages are in `src/landing/`, one file each, built by `build/landing.mjs` after the blog: `src/landing/<name>.html` becomes livemap.in/<name>.
+Landing pages are in `src/landing/`, one file each, built by `build/landing.mjs` after the blog: `src/landing/breach-check.html` becomes livemap.in/breach-check. That page posts the typed address to `https://app.livemap.in/api/breach/site` (livemap-cloud, `src/hosted/siteReport.ts`), which answers livemap.in with the counts only. The report needs an account. When what it reads or keeps changes, update `src/docs/pages/privacy.html` and `src/legal/privacy.html`.
