@@ -1,6 +1,6 @@
 <!--
-title: Breach Check: Free Website Security Check
-description: Type your website and see what it shows to anyone from the outside. Then connect GitHub to have the code behind it checked for security holes.
+title: Breach Check: Free Website Checker for Security Holes
+description: Free website checker: SSL certificate, security headers, cookies and email protection in one scan. Then have the code behind your site checked too.
 name: Breach Check
 updated: 2026-12-27
 -->
@@ -8,7 +8,7 @@ updated: 2026-12-27
   <section class="hero">
     <span class="eyebrow">Breach Check</span>
     <h1>Is your website safe from the outside?</h1>
-    <p class="lead">Type your address for a free website security check. Breach Check looks at what your site shows to anyone, and prepares a report on what to fix.</p>
+    <p class="lead">A free website checker for security. Type your address, and it checks your SSL certificate, security headers and more, then prepares a report on what to fix.</p>
     <form id="check" class="ask" novalidate>
       <label class="hide" for="address">Your website address</label>
       <input id="address" type="text" inputmode="url" autocomplete="url" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="yourwebsite.com" maxlength="300">
@@ -39,7 +39,7 @@ updated: 2026-12-27
       <div class="way">
         <h3>From the outside</h3>
         <p>What any visitor, or attacker, can see without signing in. All it needs is your address.</p>
-        <ul><li>Whether visitors’ connections are protected</li><li>Whether cookies can be stolen</li><li>Whether others can send email in your name</li><li>What to fix first, written for your AI</li></ul>
+        <ul><li>Whether your SSL certificate is valid, and when it ends</li><li>Whether your security headers are set</li><li>Whether cookies can be stolen</li><li>Whether others can send email in your name</li><li>What to fix first, written for your AI</li></ul>
         <button class="btn line" type="button" id="up">Check my website</button>
       </div>
       <div class="way full">
@@ -67,6 +67,7 @@ updated: 2026-12-27
       <thead><tr><th>Check</th><th>What can go wrong without it</th></tr></thead>
       <tbody>
         <tr><td><strong>HTTPS</strong></td><td>Someone on the same network reads or changes what your visitors see and type</td></tr>
+        <tr><td><strong>SSL certificate</strong></td><td>It ends or is for the wrong address, and browsers show a warning instead of your site</td></tr>
         <tr><td><strong>Security headers</strong></td><td>Another site frames your page to steal clicks, or a sneaked-in script runs</td></tr>
         <tr><td><strong>Cookies</strong></td><td>A sign-in cookie is stolen</td></tr>
         <tr><td><strong>Email protection</strong></td><td>Someone sends email that looks like it came from you</td></tr>
@@ -74,6 +75,19 @@ updated: 2026-12-27
         <tr><td><strong>Software versions</strong></td><td>Your site tells attackers which known holes to try</td></tr>
       </tbody>
     </table></div>
+
+    <h3 id="ssl-checker">SSL checker</h3>
+    <p>Your SSL certificate is what puts <code>https://</code> in front of your address. The report says whether browsers trust it, who issued it and the day it ends. If it ends soon, you’ll know before your visitors do.</p>
+    <h3 id="security-headers">Security headers</h3>
+    <p>Security headers are short instructions your website sends along with every page. Visitors never see them, but their browser follows them. The report covers these:</p>
+    <ul>
+      <li><strong>Strict-Transport-Security</strong> keeps visitors on the encrypted version of your site.</li>
+      <li><strong>Content-Security-Policy</strong> limits which scripts may run.</li>
+      <li><strong>X-Frame-Options</strong> stops other sites from showing yours in a hidden frame.</li>
+      <li><strong>X-Content-Type-Options</strong> stops an uploaded file from being run as a script.</li>
+      <li><strong>Referrer-Policy</strong> keeps private page addresses from other sites.</li>
+      <li><strong>Permissions-Policy</strong> switches off features you don’t use, such as the camera.</li>
+    </ul>
 
     <h2 id="limits">What it can’t see from the outside</h2>
     <p>A website can pass every outside check and still let one customer read another customer’s orders. That hole is in the code, so it takes the full report to find it. Neither one is a certified security audit, and both can miss things.</p>
@@ -83,6 +97,8 @@ updated: 2026-12-27
     <p>Yes. The outside report is free with a LiveMap account. The free plan also includes $3 of AI a month for checking your code. <a href="/#pricing">See the plans</a>.</p>
     <h3>Will it harm my website?</h3>
     <p>No. The outside check loads your front page and follows its redirects, like a browser. It doesn’t attack the site, guess passwords or look for hidden pages. The full report attacks a copy, not your live app.</p>
+    <h3>Is this a website vulnerability scanner?</h3>
+    <p>The outside check is a light website scanner: it reads what your site sends and never tries to break in. To find holes such as an open database table, use the full report, which reads your code.</p>
     <h3>Can I check a website that isn’t mine?</h3>
     <p>The outside check only shows what the site already sends to every visitor, so yes. The full report needs access to the code on GitHub.</p>
     <h3>Why couldn’t you check my site?</h3>
@@ -97,7 +113,7 @@ updated: 2026-12-27
   var APP = 'https://app.livemap.in';
   var $ = function (id) { return document.getElementById(id); };
   var form = $('check'), box = $('address'), button = form.querySelector('button'), message = $('message'), result = $('result');
-  var NAMES = ['HTTPS', 'Strict-Transport-Security', 'Content-Security-Policy', 'Framing by other sites', 'File type guessing', 'Cookies', 'Email protection', 'Files over http://', 'Referrer-Policy', 'Permissions-Policy', 'Software versions'];
+  var NAMES = ['HTTPS', 'SSL certificate', 'Strict-Transport-Security', 'Content-Security-Policy', 'Framing by other sites', 'File type guessing', 'Cookies', 'Email protection', 'Files over http://', 'Referrer-Policy', 'Permissions-Policy', 'Software versions'];
   var REASON = /^(empty|invalid|port|private)$/;
   var host = '';
   var smooth = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';

@@ -46,5 +46,5 @@ const pages = fs.readdirSync(src).filter(f => f.endsWith('.html')).sort().map(fi
 
 const sitemap = path.join(pub, 'sitemap.xml');
 fs.writeFileSync(sitemap, swap(fs.readFileSync(sitemap, 'utf8'), '</urlset>', `${pages.map(t => `  <url><loc>${SITE}${t.url}</loc><lastmod>${t.updated}</lastmod></url>`).join('\n')}\n</urlset>`));
-fs.appendFileSync(path.join(pub, 'llms.txt'), `\n## Free to use\n\n${pages.map(t => `- [${t.name}](${SITE}${t.url}): ${t.description}`).join('\n')}\n`);
+if (pages.length) fs.appendFileSync(path.join(pub, 'llms.txt'), `\n## Free to use\n\n${pages.map(t => `- [${t.name}](${SITE}${t.url}): ${t.description}`).join('\n')}\n`);
 console.log(`landing pages: ${pages.length}`);
