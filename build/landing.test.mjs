@@ -117,3 +117,42 @@ test('the preview links only to web and mail addresses', () => {
 test('only names come out of a .env file', () => {
   assert.deepEqual(R.names('A="x\nMIIEsecret\nabc=\n"\nB=-----BEGIN KEY-----\nMIIEsecret\nabcd=\n-----END KEY-----\nPORT\nDATABASE_URL\n#C=1\nMIIEabcdef0123\nd = 1'), ['A', 'B', 'PORT', 'DATABASE_URL', 'd']);
 });
+
+// Which Claude skills fit a project (src/landing/skills-fit.js), with the real list.
+const Fit = load('skills-fit.js');
+const SKILLS = JSON.parse(fs.readFileSync(new URL('../src/landing/claude-skills.json', import.meta.url), 'utf8')).skills;
+const uses = files => Fit.uses(Object.keys(files), Object.fromEntries(Fit.toRead(Object.keys(files)).map(p => [p, files[p]])));
+const pkg = (...deps) => JSON.stringify({ dependencies: Object.fromEntries(deps.map(d => [d, '1'])) });
+
+test('a project is read for what it is built with', () => {
+  assert.deepEqual(uses({ 'package.json': pkg('next', 'react', '@supabase/supabase-js', 'stripe') }), ['next', 'react', 'supabase', 'postgres', 'stripe', 'frontend']);
+  assert.deepEqual(uses({ 'package.json': pkg('expo', 'react', 'react-native'), 'ios/App/AppDelegate.swift': '' }), ['expo', 'react-native']);
+  assert.deepEqual(uses({ 'pubspec.yaml': 'dependencies:\n  flutter:\n    sdk: flutter\n  firebase_core: ^3\n', 'android/app/src/main/AndroidManifest.xml': '' }), ['firebase', 'flutter']);
+  assert.deepEqual(uses({ 'requirements.txt': '# stripe later\nDjango==5.1\npsycopg2-binary\n' }), ['postgres', 'django', 'python']);
+  assert.deepEqual(uses({ 'pyproject.toml': '[project]\ndependencies = ["anthropic>=0.40", "fastmcp"]\n' }), ['claude-api', 'mcp', 'python']);
+  assert.deepEqual(uses({ 'go.mod': 'module example.com/a\n\nrequire (\n\tgithub.com/jackc/pgx/v5 v5.7.1\n\tgithub.com/stripe/stripe-go/v81 v81.0.0\n)\n' }), ['postgres', 'stripe', 'go']);
+  // Examples and tests are not the project, and a broken file stops nothing.
+  assert.deepEqual(uses({ 'package.json': '{ not json', 'examples/shop/package.json': pkg('stripe'), 'test/fixtures/Dockerfile': '' }), []);
+});
+
+test('the skills that fit are spread over what the project uses, and never more than asked', () => {
+  const titles = (ids, most = 12) => Fit.fit(SKILLS, ids, most).map(s => s.title);
+  const shop = titles(['next', 'react', 'supabase', 'stripe', 'clerk', 'docker', 'frontend']);
+  for (const t of ['React best practices', 'Supabase', 'Stripe best practices', 'Clerk setup', 'Clerk with Next.js', 'Dockerfiles', 'Frontend design']) assert.ok(shop.includes(t), t);
+  assert.ok(!titles(['clerk']).includes('Clerk with Next.js'));
+  assert.equal(titles(['go', 'python', 'android', 'swift', 'firebase', 'flutter']).length, 12);
+  assert.deepEqual(titles([]), []);
+  assert.equal(new Set(shop).size, shop.length);
+});
+
+test('everything the page can detect has a skill, and every skill names something it can detect', () => {
+  const known = Fit.TECH.map(t => t.id), used = new Set(SKILLS.flatMap(s => (s.uses ?? '').split('+')).filter(Boolean));
+  assert.deepEqual([...used].filter(u => !known.includes(u)), []);
+  for (const id of known) assert.ok(used.has(id), id);
+});
+
+test('a repository is read from what people type', () => {
+  for (const t of ['github.com/acme/shop', 'https://github.com/acme/shop.git', 'acme/shop', ' https://www.github.com/acme/shop/tree/main/src ', 'git@github.com:acme/shop.git']) assert.deepEqual(Fit.repo(t), { owner: 'acme', name: 'shop' }, t);
+  for (const t of ['', 'shop', 'example.com/shop', 'https://gitlab.com/a/b']) assert.equal(Fit.repo(t), null, t);
+  assert.deepEqual(Fit.has(['.claude/skills/pdf/SKILL.md', '.agents/skills/stripe/SKILL.md', 'src/SKILL.md']), ['pdf', 'stripe']);
+});

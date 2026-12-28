@@ -38,6 +38,7 @@ const pages = fs.readdirSync(src).filter(f => f.endsWith('.html')).sort().map(fi
   for (const [from, to] of [['%TITLE%', esc(meta.title)], ['%DESC%', esc(meta.description)], ['%PATH%', url], ['%VERSION%', version]]) html = html.replaceAll(from, () => to);
   html = swap(html, '<a class="crumb" href="/blog">Blog</a>', `<span class="crumb">${esc(meta.name)}</span>`);
   html = swap(html, ' aria-current="true"', '');
+  html = html.replace(`<a class="navskills" href="${url}">`, `<a class="navskills" href="${url}" aria-current="true">`);
   html = swap(html, '%HEAD%', `<link rel="stylesheet" href="/landing/landing.css?v=${version}">\n<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n${analytics}`);
   html = swap(html, '%MAIN%', raw.slice(head[0].length).replaceAll('%VERSION%', version).replaceAll('%UPDATED%', meta.updated).replaceAll('%UPDATED_HUMAN%', human).trim());
   fs.writeFileSync(path.join(pub, `${url}.html`), html);

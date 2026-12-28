@@ -26,7 +26,7 @@ header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--b
 .brand{display:flex;align-items:center;gap:10px;font:600 18px var(--display);letter-spacing:-.01em;color:var(--ink)}
 .mark{flex:none;width:26px;height:26px;border-radius:8px;background:conic-gradient(from 210deg,var(--blue),var(--purple),var(--pink),var(--orange),var(--blue))}
 .crumb{display:none;font:500 15px var(--sans);color:var(--ink2);margin-left:-14px;padding-left:14px;border-left:1px solid var(--line)}
-nav.main{display:flex;gap:26px;font-size:14.5px;color:var(--ink2)}
+nav.main{display:flex;gap:26px;font-size:14.5px;color:var(--ink2);white-space:nowrap}
 nav.main a:hover,nav.main a[aria-current=true]{color:var(--ink)}
 nav.main a[aria-current=true]{font-weight:500}
 .right{margin-left:auto;display:flex;align-items:center;gap:8px}
@@ -139,10 +139,11 @@ footer .legal a{color:var(--ink2)}
   .layout{grid-template-columns:220px minmax(0,1fr);gap:44px}
   .toc{display:none}
 }
+@media (max-width:960px){nav.main a[href*="github.com"]{display:none}}
 @media (max-width:860px){
   :root{--top:58px}
   .bar{padding:0 18px;gap:14px}
-  nav.main{display:none}
+  nav.main a:not(.navskills){display:none}
   .menu{display:grid}
   .crumb{display:block}
   .right .btn{padding:8px 14px;font-size:14px}
@@ -158,6 +159,7 @@ footer .legal a{color:var(--ink2)}
   footer .cols{grid-template-columns:1fr 1fr}footer .cols>div:first-child{grid-column:1/-1}
   footer .wrap{padding:0 20px}
 }
+@media (max-width:620px){.crumb{display:none}}
 @media (max-width:420px){.right .btn{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 

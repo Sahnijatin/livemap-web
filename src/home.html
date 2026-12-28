@@ -46,7 +46,7 @@ header .wrap{display:flex;align-items:center;height:64px;gap:40px}
 .brand{display:flex;align-items:center;gap:10px;font:600 18px var(--display);letter-spacing:-.01em;color:var(--ink)}
 .mark{flex:none;width:26px;height:26px;border-radius:8px;background:conic-gradient(from 210deg,var(--blue),var(--purple),var(--pink),var(--orange),var(--blue))}
 nav{display:flex;gap:28px;font-size:14.5px;color:var(--ink2)}
-nav a:hover{color:var(--ink)}
+nav a{white-space:nowrap}nav a:hover{color:var(--ink)}
 .right{margin-left:auto;display:flex;align-items:center;gap:8px}
 .tog{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--ink2);border:0;background:none;cursor:pointer}
 .tog:hover{background:var(--soft);color:var(--ink)}
@@ -208,12 +208,16 @@ footer .legal a{color:var(--ink2)}
 .rv.wait{opacity:0;transform:translateY(22px)}
 @media (prefers-reduced-motion:reduce){.rv,.rv.wait{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.btn,.browser{transition:none}}
 /* responsive */
-@media (max-width:1060px){nav{gap:20px}.ch,.ch.flip{gap:40px}}
-@media (max-width:900px){nav,.btn.ghost{display:none}.wrap{padding:0 20px}header .wrap{gap:12px}.hero{padding-top:28px}.lead{font-size:18px}.note.desk{display:none}.note.phone{display:flex}
+@media (max-width:1130px){nav a[href*="github.com"]{display:none}}
+@media (max-width:1060px){nav{gap:18px}header .wrap{gap:24px}.ch,.ch.flip{gap:40px}}
+@media (max-width:980px){nav a[href="/demo"]{display:none}}
+@media (max-width:900px){nav a:not(.navskills),.btn.ghost{display:none}.wrap{padding:0 20px}header .wrap{gap:12px}.hero{padding-top:28px}.lead{font-size:18px}.note.desk{display:none}.note.phone{display:flex}
   .stage{padding:44px 12px 0;border-radius:22px;margin-top:48px}.stage .tag{top:12px;left:14px;font-size:12px;padding:5px 11px}.chrome{height:30px}.chrome span{width:8px;height:8px}.chrome .url{padding:3px 16px;font-size:11px}
   .why,.uc,.run,.panel,.ch,.ch.flip,.band,.price{grid-template-columns:minmax(0,1fr)}.why div,.why div+div{padding:28px 0 0;border-left:0}.ch.flip .txt{order:0}
   .panel{padding:24px;gap:28px}.panel h3{font-size:28px}.ch h3{font-size:32px}.ch .vis{padding:16px;border-radius:20px}.band{padding:44px 24px;margin-top:110px}.sec{padding-top:110px}.ch{margin-top:72px;gap:24px}
   .rc{min-height:0}footer .cols{grid-template-columns:1fr 1fr}footer .cols>div:first-child{grid-column:1/-1}.end{padding:110px 0 80px}.works{gap:18px 26px}}
+@media (max-width:400px){header .wrap{gap:9px;padding:0 14px}.brand{gap:7px;font-size:16px}header .right{gap:2px}header .btn.solid{padding:8px 12px;font-size:13.5px}}
+@media (max-width:340px){header .tog{display:none}}
 </style>
 
 </head>
@@ -222,7 +226,7 @@ footer .legal a{color:var(--ink2)}
 <header><div class="wrap">
   <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>LiveMap</a>
   <nav aria-label="Main">
-    <a href="#product">Product</a><a href="#use-cases">Use cases</a><a href="#pricing">Pricing</a><a href="/docs">Docs</a><a href="/blog">Blog</a><a href="/demo">Live demo</a><a href="https://github.com/Sahnijatin/livemap">GitHub</a>
+    <a href="#product">Product</a><a class="navskills" href="/claude-skills">Claude skills</a><a href="#use-cases">Use cases</a><a href="#pricing">Pricing</a><a href="/docs">Docs</a><a href="/blog">Blog</a><a href="/demo">Live demo</a><a href="https://github.com/Sahnijatin/livemap">GitHub</a>
   </nav>
   <div class="right">
     <button class="tog" type="button" id="tog" aria-label="Switch between light and dark">
@@ -382,7 +386,7 @@ footer .legal a{color:var(--ink2)}
   <div class="cols">
     <div><a class="brand" href="/"><span class="mark" aria-hidden="true"></span>LiveMap</a><p class="lede">LiveMap shows what your AI coding agents are changing in your code, live, and checks it for security holes before you launch.</p></div>
     <div><h4>Product</h4><a href="https://app.livemap.in">Web app</a><a href="https://www.npmjs.com/package/livemap">Command line</a><a href="/breach-check">Breach Check</a><a href="#pricing">Pricing</a></div>
-    <div><h4>Try it</h4><a href="/demo">Live demo</a><a href="/replay">Watch a replay</a><a href="#faq">FAQ</a><a href="/er-diagram-generator">ER diagram generator</a><a href="/gitignore-generator">.gitignore generator</a><a href="/readme-generator">README generator</a></div>
+    <div><h4>Try it</h4><a href="/demo">Live demo</a><a href="/replay">Watch a replay</a><a href="#faq">FAQ</a><a href="/claude-skills">Claude skills</a><a href="/er-diagram-generator">ER diagram generator</a><a href="/gitignore-generator">.gitignore generator</a><a href="/readme-generator">README generator</a></div>
     <div><h4>Developers</h4><a href="/docs">Docs</a><a href="/blog">Blog</a><a href="/docs/connect">Connect your AI</a><a href="https://github.com/Sahnijatin/livemap">GitHub</a><a href="https://www.npmjs.com/package/livemap">npm</a></div>
   </div>
   <p class="legal">&copy; 2026 LiveMap · <a href="#cookie-settings">Cookie settings</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/refunds">Refunds</a> · <a href="/contact">Contact</a></p>
