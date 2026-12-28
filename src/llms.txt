@@ -5,7 +5,7 @@
 - The web app is at https://app.livemap.in. People sign in with GitHub. Nothing needs to be installed.
 - LiveMap can also run on your own computer. The LiveMap repository is open source under the MIT license: https://github.com/Sahnijatin/livemap
 - Breach Check scans a repository for security holes common in AI-written apps, such as open database tables, routes anyone can call and leaked secrets, and tests them on a safe copy.
-- Breach Check reads a GitHub repository. It does not scan a pasted web address, connect to a live database or replace a certified security audit.
+- Breach Check reads a GitHub repository. It does not connect to a live database or replace a certified security audit. For a website address, there is a separate free check of what the site shows from the outside: https://www.livemap.in/breach-check
 - LiveMap keeps no copy of source code. Breach Check saves only the lines around each hole it finds, and the fix.
 - It is free to start. Current prices are on the plans page below.
 
