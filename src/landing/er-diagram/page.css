@@ -1,0 +1,78 @@
+/* livemap.in/er-diagram-generator: used after landing.css. */
+.doc.land.er{padding-top:56px;max-width:1344px}
+.doc.er h1{font-size:clamp(36px,5.4vw,64px);margin-top:0}
+.er .hero{max-width:none}
+.er .hero .lead{max-width:680px;margin-top:14px}
+.tool{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);margin-top:28px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--surface)}
+.tool.drop{box-shadow:0 0 0 3px var(--blue)}
+.code-in{display:flex;flex-direction:column;min-width:0;border-right:1px solid var(--line);background:var(--soft)}
+.row{display:flex;align-items:center;gap:6px;padding:10px 12px;min-width:0}
+.code-in .row{border-bottom:1px solid var(--line)}
+.row .grow{flex:1}
+.code-in label{font-weight:600;font-size:14.5px;color:var(--ink)}
+.tool button{font:500 13.5px/1 var(--sans);color:var(--ink);background:var(--surface);border:0;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);padding:0 13px;height:34px;white-space:nowrap;cursor:pointer}
+.tool button:hover{box-shadow:inset 0 0 0 1px var(--ink3)}
+.tool button:disabled{opacity:.45;cursor:default;box-shadow:inset 0 0 0 1px var(--line)}
+.tool button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.tool button.main{background:var(--btn);color:var(--btnink);box-shadow:none}
+.tool button[hidden]{display:none}
+.code-in textarea{flex:1;min-height:340px;width:100%;border:0;resize:none;background:none;color:var(--ink);font:500 13px/1.6 var(--mono);padding:14px 16px;tab-size:2;white-space:pre;overflow:auto}
+.code-in textarea:focus{outline:2px solid var(--blue);outline-offset:-2px}
+.examples{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px 12px;border-top:1px solid var(--line)}
+.examples span{font-size:13px;line-height:34px;color:var(--ink3);margin-right:2px}
+.show{display:flex;flex-direction:column;min-width:0}
+.show>.row{border-bottom:1px solid var(--line)}
+.stage{position:relative;display:flex;flex-direction:column;min-height:0}
+.pane{height:clamp(420px,62vh,640px);overflow:hidden;cursor:grab;touch-action:pan-y;background:radial-gradient(var(--line) 1px,transparent 1px) 0 0/22px 22px;user-select:none;-webkit-user-select:none}
+.pane:active{cursor:grabbing}
+.pane:focus-visible{outline-offset:-2px;border-radius:0}
+.pane>svg{display:block;width:100%;height:100%}
+.pane .t{cursor:move}
+.pane .l{transition:opacity .15s}
+.pane .t{transition:opacity .15s}
+.lit .l:not(.on){opacity:.18}.lit .t:not(.on){opacity:.35}
+.lit .l.on{stroke:var(--link);stroke-width:2}
+.zoom{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}
+.doc .said{margin:0;padding:12px 16px;font-size:14px;line-height:1.5;border-top:1px solid var(--line);color:var(--ink2)}
+.gate{position:absolute;inset:0;display:grid;place-items:end center;padding:14px;pointer-events:none}
+.gate[hidden]{display:none}
+.gate>div{pointer-events:auto;max-width:430px;padding:20px 24px;border-radius:20px;background:var(--surface);border:1px solid var(--line);box-shadow:0 18px 60px rgba(17,24,39,.16);text-align:center}
+.doc .gate h2{font-size:23px;margin:0;padding:0;outline:0}
+.doc .gate p{margin-top:6px;font-size:16px;line-height:1.45}
+.doc.land .gate .fine{font-size:13.5px;margin-top:10px}
+.tool .gate button{height:46px;padding:0 24px;font-size:16px;margin:14px 3px 0}
+.locked .zoom{display:none}
+.tool.full{position:fixed;inset:0;z-index:50;margin:0;border:0;border-radius:0;display:flex;flex-direction:column}
+.full .code-in,.full .said{display:none}
+.full #grow{order:-1}
+.full .show{flex:1;min-height:0}
+.full .stage{flex:1}
+.full .pane{flex:1;height:auto;touch-action:none}
+
+.keep{display:flex;align-items:center;gap:20px 32px;margin-top:20px;padding:22px 24px;border-radius:20px;background:var(--soft)}
+.doc .keep p{margin:0;flex:1;font-size:17px;line-height:1.5}
+.er .see .btn{text-decoration:none;color:var(--btnink)}
+.keep .btn,.see .btn{font-size:16px;padding:14px 24px;flex:none}
+.see .btn{margin-top:22px}
+.er .see img.d{display:none}
+[data-theme=dark] .er .see img.d{display:block}[data-theme=dark] .er .see img.l{display:none}
+.er .read{margin-left:auto;margin-right:auto}
+.ends td:first-child{width:96px}
+.ends svg{display:block;width:64px;height:24px;stroke:var(--ink);stroke-width:1.6;fill:none}
+.ends circle{fill:var(--bg)}
+
+@media (max-width:860px){
+  .doc.land.er{padding-top:28px}
+  .doc.er .lead{font-size:17px}
+  .tool{grid-template-columns:minmax(0,1fr);margin-top:20px}
+  .code-in{border-right:0;border-bottom:1px solid var(--line)}
+  .code-in textarea{min-height:0;height:124px;flex:none;font-size:16px;line-height:1.45}
+  .tool button{height:40px}
+  .examples{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.examples span{line-height:40px;white-space:nowrap}
+  .show>.row{overflow-x:auto;scrollbar-width:none}
+  .tool:not(.full) .show>.row{order:1;border-bottom:0;border-top:1px solid var(--line)}
+  .show #grow{order:-1}
+  .pane{height:min(500px,66vh)}
+  .keep{flex-direction:column;align-items:stretch}
+  .see .btn{width:100%}
+}
