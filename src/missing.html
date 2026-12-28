@@ -20,7 +20,7 @@
   --grad:linear-gradient(90deg,var(--blue),var(--purple) 40%,var(--pink) 72%,var(--orange));
   --display:'Inter Display','Inter',system-ui,-apple-system,sans-serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JB',ui-monospace,Menlo,Consolas,monospace;
   --ease:cubic-bezier(.32,.72,0,1)}
-[data-theme=light]{--bg:#ffffff;--soft:#f5f6f9;--surface:#ffffff;--line:rgba(17,20,28,.09);--ink:#0f1115;--ink2:#4c515b;--ink3:#767b85;--btn:#0f1115;--btnink:#fff;color-scheme:light}
+:root:not([data-theme=dark]){--bg:#ffffff;--soft:#f5f6f9;--surface:#ffffff;--line:rgba(17,20,28,.09);--ink:#0f1115;--ink2:#4c515b;--ink3:#767b85;--btn:#0f1115;--btnink:#fff;color-scheme:light}
 [data-theme=dark]{--bg:#0b0d13;--soft:#12151d;--surface:#161a24;--line:rgba(255,255,255,.1);--ink:#f2f3f7;--ink2:#b4b9c4;--ink3:#8d93a0;--btn:#f2f3f7;--btnink:#0b0d13;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
@@ -61,7 +61,7 @@ if(/^\/missing\/([a-z0-9-]+-)?breach$/.test(location.pathname)){
 <li><div><b>Ask for your free month</b><p>This opens a short request on GitHub. Add your team's name in LiveMap and how many developers you have. The request is public, so leave out anything private.</p><a class="btn solid" id="claim" href="https://github.com/Sahnijatin/livemap/issues/new?title=Free%20month%20of%20Team&amp;body=Team%20name%20in%20LiveMap%3A%0AHow%20many%20developers%3A%0A">Ask for the free month</a></div></li>
 <li><div><b>I turn it on by hand</b><p>I'll reply on your request when it's on, and we can pick a time to set things up together.</p></div></li>
 </ol>
-<p class="fine">No card needed, and nothing renews by itself. After the month, your team goes back to the Free plan unless you choose to pay. <a href="/demo">See the live demo</a> or <a href="/docs/privacy">what LiveMap keeps</a>. <a href="#cookie-settings">Cookie settings</a></p>
+<p class="fine">No card needed, and nothing renews by itself. After the month, your team goes back to the Free plan unless you choose to pay. <a href="/demo">See the live demo</a> or <a href="/docs/privacy">what LiveMap keeps</a>. <a href="#cookie-settings">Cookie settings</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/refunds">Refunds</a> · <a href="/contact">Contact</a></p>
 </main>
 <script>
 // Posters, cards and ads link to /missing/<place>: carry the place into the request and the click counts, so it is clear which one worked.

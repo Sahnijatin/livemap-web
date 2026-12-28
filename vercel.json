@@ -5,6 +5,28 @@
   "outputDirectory": "public",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/pricing",
+      "destination": "/#pricing",
+      "permanent": false
+    },
+    {
+      "source": "/demo",
+      "destination": "https://app.livemap.in/?demo",
+      "permanent": false
+    },
+    {
+      "source": "/blog/(claude-code-price-india|make-ai-agent-free|google-ai-studio-app-builder|dpdp-act-checklist-startups|best-free-ai-for-coding)",
+      "destination": "/blog",
+      "permanent": false
+    },
+    {
+      "source": "/assets/files/dpdp-act-checklist-livemap.pdf",
+      "destination": "/blog",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/missing/:place([a-z0-9-]+)",
@@ -12,6 +34,21 @@
     }
   ],
   "headers": [
+    {
+      "source": "/((?!signed-up$).*)",
+      "headers": [
+        { "key": "Content-Security-Policy", "value": "base-uri 'self'; frame-ancestors 'self'" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+      ]
+    },
     {
       "source": "/signed-up",
       "headers": [
@@ -31,7 +68,7 @@
       ]
     },
     {
-      "source": "/demo/fonts/(.*)",
+      "source": "/replay/fonts/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

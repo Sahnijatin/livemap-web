@@ -1,0 +1,95 @@
+/* The .gitignore and README makers: used after landing.css. */
+.doc.land.files{padding-top:56px}
+.files .hero h1{font-size:clamp(38px,5.6vw,64px)}
+.fill{margin-top:32px;padding:24px 28px;border-radius:20px;background:var(--soft)}
+.fill label,.maker .legend{display:block;font:600 16px/1.4 var(--sans);color:var(--ink)}
+.fill .ask{margin-top:12px}
+.fill .ask input,.fill .ask .btn{height:48px;font-size:16px}
+.fill .ask input{margin-top:0;border-radius:999px;padding:0 24px}
+.fill>.picks{margin-top:0}
+.fill .ask .btn{min-width:150px}
+.doc .fill .fine{margin-top:10px}
+.fill .message{margin-top:16px;background:var(--surface)}
+
+.maker{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:40px;align-items:start}
+.maker fieldset{border:0;min-width:0;margin-top:24px}
+.maker fieldset:first-child{margin-top:0}
+.maker legend{font:600 15px/1.4 var(--sans);color:var(--ink);padding:0}
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pick{position:relative;display:inline-flex}
+.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.pick span{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:15px;color:var(--ink2)}
+.pick input:hover+span{border-color:var(--ink3)}
+.pick input:checked+span{background:var(--btn);border-color:var(--btn);color:var(--btnink)}
+.pick input:focus-visible+span{outline:2px solid var(--blue);outline-offset:3px}
+
+.out{position:sticky;top:calc(var(--top) + 20px)}
+.sheet{border:1px solid var(--line);border-radius:20px;background:var(--surface);overflow:hidden;display:flex;flex-direction:column;max-height:calc(100vh - var(--top) - 40px)}
+.sheet .top{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 12px 10px 20px;border-bottom:1px solid var(--line)}
+.sheet .file{font:500 15px var(--mono);color:var(--ink);margin-right:auto}
+.out .btn{min-height:40px;padding:0 16px}
+.doc .sheet pre{margin:0;border:0;border-radius:0;background:none;padding:18px 20px;overflow:auto;flex:1;min-height:200px;white-space:pre-wrap;overflow-wrap:anywhere}
+.sheet pre .c{color:var(--ink3)}
+.acts{display:flex;gap:8px;position:absolute;top:8px;right:10px}
+.notes{margin-top:24px}
+.notes:empty{display:none}
+.note{margin-top:12px;padding:20px 24px;border-radius:16px;background:var(--soft)}
+.note.bad{box-shadow:inset 0 0 0 1px var(--t-red)}
+.doc .note h3{margin:0;font-size:17px}
+.doc .note p{margin-top:6px}
+.doc .note pre{background:var(--surface);white-space:pre-wrap;overflow-wrap:anywhere}
+.doc .note .btn{margin-top:16px}
+.next{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center;margin-top:72px;padding:36px 40px;border-radius:20px;background:var(--soft)}
+.doc .next h2{font-size:clamp(26px,3.2vw,36px);line-height:1.1;margin:0;padding:0;text-wrap:balance}
+.doc .next p{max-width:600px}
+.next .btn{font-size:16px;padding:14px 24px}
+.next .go{text-align:center}
+
+/* Before the free account: grey bars for the rest of the file, and how far it is. */
+.sheet .bar{display:block;height:9px;margin:9px 0;border-radius:5px;background:color-mix(in srgb,var(--ink3) 22%,transparent)}
+.sheet .page .bar{height:11px;margin:12px 0}
+.lock{flex:none;padding:18px 20px 20px;border-top:1px solid var(--line);background:var(--soft)}
+.doc .lock h2{font:600 17px/1.3 var(--sans);letter-spacing:-.01em;margin:0;padding:0}
+.doc .lock .steps{list-style:none;padding:0;margin-top:8px}
+.doc .lock .steps li{position:relative;margin:0;padding:3px 0 3px 26px;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.lock .steps li::before{content:"";position:absolute;left:2px;top:7px;width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink3)}
+.lock .steps .did{color:var(--ink)}
+.lock .steps .did::before{background:var(--t-green);box-shadow:none}
+.lock .steps .did::after{content:"";position:absolute;left:6.5px;top:9.5px;width:4px;height:7px;border:solid var(--bg);border-width:0 1.8px 1.8px 0;transform:rotate(42deg)}
+.doc .lock .fine{margin-top:10px}
+
+/* README maker */
+.field{margin-top:18px}
+.field label{display:block;font:600 15px/1.4 var(--sans);color:var(--ink)}
+.field input,.field textarea{display:block;width:100%;margin-top:8px;border-radius:12px;border:1px solid color-mix(in srgb,var(--ink3) 60%,transparent);background:var(--surface);color:var(--ink);font:400 16px/1.5 var(--sans);padding:10px 14px}
+.field textarea{resize:vertical;min-height:84px}
+.field textarea.code{font:500 14.5px/1.6 var(--mono)}
+.field :is(input,textarea)::placeholder{color:var(--ink3)}
+.field .hint{font-size:14px;line-height:1.5;color:var(--ink3)}
+.doc .field .hint{margin-top:2px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.doc .sheet .page{flex:1;overflow:auto;padding:24px;min-height:240px;overflow-wrap:anywhere}
+.doc .sheet .page h1{font:600 30px/1.2 var(--display);letter-spacing:-.03em;margin:0;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.doc .sheet .page h2{font:600 22px/1.3 var(--display);letter-spacing:-.02em;margin-top:26px;padding:0 0 8px;border-bottom:1px solid var(--line)}
+.doc .sheet .page h3{margin-top:20px;font-size:17px}
+.doc .sheet .page pre{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--soft);min-height:0}
+.doc .sheet .page a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+.doc .sheet .page .pic{display:block;padding:20px;border-radius:10px;background:var(--soft);color:var(--ink3);text-align:center;font-size:14px}
+.views{display:flex;margin-right:auto;gap:4px}
+.views .pick span{min-height:36px;padding:0 12px;border-color:transparent;background:none}
+.views .pick input:checked+span{background:var(--soft);color:var(--ink);border-color:transparent}
+[hidden]{display:none!important}
+
+@media (max-width:860px){
+  .doc.land.files{padding-top:32px}
+  .fill{padding:20px}
+  .maker{display:block;margin-top:32px}
+  .out{display:contents}
+  .sheet{margin-top:28px;max-height:none}
+  /* Copy and Download stay within reach while picking. */
+  .acts{position:sticky;top:auto;right:auto;bottom:0;z-index:5;margin:16px -20px 0;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+  .acts .btn{flex:1;min-height:48px;font-size:16px}
+  .next{grid-template-columns:minmax(0,1fr);gap:20px;padding:28px 24px;margin-top:56px}
+  .next .btn{width:100%}
+  .pair{grid-template-columns:minmax(0,1fr);gap:0}
+}
