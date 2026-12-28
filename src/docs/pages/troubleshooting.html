@@ -8,6 +8,9 @@ description: Fixes for signing in, connecting GitHub, maps, AI connectors, Breac
 
 <h2>Signing in and GitHub</h2>
 <ul>
+  <li><strong>The code for signing in did not come.</strong> It can take a minute. Look in your spam folder, check the address you typed, then click <span class="ui">Send a new code</span>. Only the newest code works.</li>
+  <li><strong>"That email and password do not match."</strong> Click <span class="ui">Forgot password?</span> to choose a new one. If you signed up with GitHub, this also sets your first password, for the same account.</li>
+  <li><strong>"That GitHub account already has a LiveMap account of its own."</strong> Sign out and click <span class="ui">Continue with GitHub</span> to use that account.</li>
   <li><strong>"Only the team owner and admins can connect GitHub."</strong> Ask your team's owner or an admin to connect the repository, or to make you an admin. See <a href="/docs/teams">Teams and roles</a>.</li>
   <li><strong>"GitHub did not send a sign-in code" or "did not send the installation details".</strong> The trip to GitHub was interrupted. Go back to <span class="ui">Repositories</span> and click <span class="ui">Connect GitHub</span> again.</li>
   <li><strong>The repository I want is not in the list.</strong> Click <span class="ui">Add repositories</span> on the Repositories page and give the LiveMap for GitHub app access to it. For a repository owned by an organization, an organization owner may have to approve the app in GitHub first.</li>
@@ -70,7 +73,7 @@ description: Fixes for signing in, connecting GitHub, maps, AI connectors, Breac
 
 <h2>Frequently asked questions</h2>
 <h3>Do I need to install anything?</h3>
-<p>No. Open app.livemap.in and sign in with GitHub to see your team's agents in your browser. To follow an agent on your own computer, run <code>npx livemap init</code> and then <code>npx livemap</code> in your project.</p>
+<p>No. Open app.livemap.in and sign in to see your team's agents in your browser. To follow an agent on your own computer, run <code>npx livemap init</code> and then <code>npx livemap</code> in your project.</p>
 <h3>Which coding agents does it work with?</h3>
 <p>On your computer: Claude Code, Codex, Cursor, Gemini CLI and GitHub Copilot CLI. In the web app, branches and pull requests from Claude Code on the web, Copilot, Codex and Jules show up as lanes. Any other tool still shows up through the changes it makes. The connector works in claude.ai, Claude Code, Cursor, VS Code, Codex, Gemini CLI and other apps that support remote MCP servers.</p>
 <h3>Does LiveMap store my code?</h3>
