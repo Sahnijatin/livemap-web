@@ -23,16 +23,29 @@ const list = JSON.parse(fs.readFileSync(listFile, 'utf8'));
 const SCRIPT = /\.(py|sh|bash|zsh|js|mjs|cjs|ts|tsx|rb|pl|php|ps1|bat|cmd|exe|bin|go|rs|swift|lua|jar)$/i;
 /** How many of a skill's file names the page lists. */
 const SHOWN = 8;
-const LICENSES = [[/Apache License/, 'Apache 2.0'], [/MIT License|Permission is hereby granted, free of charge/, 'MIT'], [/Mozilla Public License/, 'MPL 2.0'], [/Attribution-ShareAlike 4\.0/, 'CC BY-SA 4.0'], [/Redistributions in binary form/, 'BSD']];
+const LICENSES = [[/Apache License/, 'Apache 2.0'], [/MIT License|Permission is hereby granted, free of charge/, 'MIT'], [/Mozilla Public License/, 'MPL 2.0'], [/Attribution-ShareAlike 4\.0/, 'CC BY-SA 4.0'], [/Attribution 4\.0/, 'CC BY 4.0'], [/Redistributions in binary form/, 'BSD'], [/GNU General Public License/i, 'GPL']];
+const LICENSE_NAMES = [[/^MIT/i, 'MIT'], [/^Apache/i, 'Apache 2.0'], [/^MPL-2\.0/i, 'MPL 2.0'], [/^CC-BY-SA-4\.0/i, 'CC BY-SA 4.0'], [/^CC-BY-4\.0/i, 'CC BY 4.0'], [/^BSD-[23]/i, 'BSD'], [/^GPL-[23]/i, 'GPL']];
 // Characters people can't see but an AI reads: text direction switches, tag characters and zero-width spaces.
 const HIDDEN = /[\u200B\u2060\u202A-\u202E\u2066-\u2069]|[\u{E0000}-\u{E007F}]/u;
 // Read by hand on 2026-12-28: it shows such a character as an example of a trick to look out for.
 const HIDDEN_OK = ['getsentry/skills/skills/skill-scanner/references/prompt-injection-patterns.md'];
-const licenseIn = dir => {
-  const file = fs.readdirSync(dir).find(f => /^licen[sc]e/i.test(f));
-  const text = file ? fs.readFileSync(path.join(dir, file), 'utf8') : '';
-  return LICENSES.find(([re]) => re.test(text))?.[1];
+const read = (...at) => { try { return fs.readFileSync(path.join(...at), 'utf8'); } catch { return ''; } };
+const named = t => LICENSE_NAMES.find(([re]) => re.test(t ?? ''))?.[1] ?? null;
+const licenseFile = dir => {
+  const files = fs.readdirSync(dir).filter(f => /^(licen[sc]e|copying)([-.][\w-]+)*$/i.test(f));
+  return files.length ? files.map(f => LICENSES.find(([re]) => re.test(read(dir, f)))?.[1]).find(Boolean) ?? null : undefined;
 };
+// The same order as src/skills/license.ts in livemap-cloud: a skill's own license file decides alone.
+const licenseOf = (dir, said, repo) => {
+  const own = licenseFile(dir), root = licenseFile(repo);
+  if (own !== undefined) return own;
+  if (said && (named(said) || !/licen[sc]e/i.test(said))) return named(said);
+  if (root !== undefined) return root;
+  let pkg; try { pkg = JSON.parse(read(repo, 'package.json')).license; } catch { /* has none */ }
+  return named(pkg) ?? named(/^#+ Licen[sc]e\s*\n+\s*([^\n]+)/im.exec(read(repo, 'README.md'))?.[1]);
+};
+// Claude refuses a skill with a longer description.
+const LONGEST = 1024;
 
 if (process.argv[2] === 'check') {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'skills-'));
@@ -62,7 +75,10 @@ if (process.argv[2] === 'check') {
     s.files = files.length;
     s.inside = files.slice(0, SHOWN);
     s.scripts = files.filter(f => SCRIPT.test(f)).length;
-    s.license = licenseIn(dir) ?? licenseIn(r.dir) ?? (/^(MIT|MPL-2\.0|Apache-2\.0)$/.exec(field('license') ?? '')?.[1].replace('-', ' ') ?? null);
+    s.license = licenseOf(dir, field('license'), r.dir);
+    const about = /^description:[ \t]*([\s\S]*?)(?=^[\w-]+:|(?![\s\S]))/m.exec(head)?.[1].replace(/^[>|][-+]?\s*/, '').replace(/\s+/g, ' ').trim() ?? '';
+    // What the app's "Add to Claude" file leaves out: no license to pass it on under, or a description Claude won't take.
+    if (!s.license || about.length > LONGEST) s.file = false; else delete s.file;
   }
   fs.rmSync(tmp, { recursive: true, force: true });
   if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
@@ -76,12 +92,13 @@ const source = s => `https://github.com/${s.repo}/tree/${s.branch}/${s.path}`;
 const count = (n, one) => `${n} ${one}${n === 1 ? '' : 's'}`;
 const names = Object.fromEntries(TECH.map(t => [t.id, t.name]));
 for (const s of list.skills) for (const u of s.uses?.split('+') ?? []) if (!names[u]) throw new Error(`${s.title}: skills-fit.js does not know ${u}`);
-const card = s => `<li class="skill" data-from="${source(s)}"${s.uses ? ` data-uses="${s.uses}"` : ''} data-find="${esc([s.title, s.name, list.makers[s.repo], s.text, ...(s.uses?.split('+') ?? []).map(u => names[u])].join(' ').toLowerCase())}">
+const card = s => `<li class="skill" data-from="${source(s)}"${s.file === false ? ' data-file="no"' : ''}${s.uses ? ` data-uses="${s.uses}"` : ''} data-find="${esc([s.title, s.name, list.makers[s.repo], s.text, ...(s.uses?.split('+') ?? []).map(u => names[u])].join(' ').toLowerCase())}">
           <h4>${esc(s.title)}</h4>
           <p class="by">by ${esc(list.makers[s.repo])}</p>
           <p class="what">${esc(s.text)}</p>
-          <details><summary>${count(s.files, 'file')}${s.scripts ? `, ${count(s.scripts, 'script')}` : ''}</summary><ul>${s.inside.map(f => `<li>${esc(f)}</li>`).join('')}</ul><p>${s.files > s.inside.length ? `And ${s.files - s.inside.length} more. ` : ''}${s.license ? `License: ${s.license}. ` : 'No license stated. '}<a href="${source(s)}">Its home on GitHub</a></p></details>
-          <div class="do"><a class="btn line" href="https://app.livemap.in/add-skill?from=${encodeURIComponent(source(s))}">Use this skill<span class="hide">: ${esc(s.title)}</span></a></div>
+          <details><summary>${count(s.files, 'file')}${s.scripts ? `, ${count(s.scripts, 'script')}` : ''}</summary><ul>${s.inside.map(f => `<li>${esc(f)}</li>`).join('')}</ul><p>${s.files > s.inside.length ? `And ${s.files - s.inside.length} more. ` : ''}${s.license ? `License: ${s.license}. ` : 'No license stated. '}<a href="${source(s)}">Its home on GitHub</a></p></details>${s.file === false ? `
+          <p class="fine">Only for a project or by command. ${s.license ? 'Its description is too long for Claude’s upload.' : 'Its maker states no license, so we can’t put it in a file.'}</p>` : ''}
+          <div class="do"><a class="btn line" href="https://app.livemap.in/add-skill?from=${encodeURIComponent(source(s))}">${s.file === false ? 'Add to a project' : 'Add to Claude'}<span class="hide">: ${esc(s.title)}</span></a></div>
         </li>`;
 const topics = list.topics.map(t => ({ ...t, skills: list.skills.filter(s => s.topic === t.id) }));
 const lost = list.skills.filter(s => !list.topics.some(t => t.id === s.topic));
@@ -99,6 +116,7 @@ const parts = {
   count: String(list.skills.length),
   scripts: String(list.skills.filter(s => s.scripts).length),
   makers: String(new Set(Object.values(list.makers)).size),
+  infile: String(list.skills.filter(s => s.file !== false).length),
   nolicense: String(list.skills.filter(s => !s.license).length),
 };
 let page = fs.readFileSync(pageFile, 'utf8');
