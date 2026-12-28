@@ -15,6 +15,16 @@
       "source": "/demo",
       "destination": "https://app.livemap.in/?demo",
       "permanent": false
+    },
+    {
+      "source": "/blog/(claude-code-price-india|make-ai-agent-free|google-ai-studio-app-builder|dpdp-act-checklist-startups|best-free-ai-for-coding)",
+      "destination": "/blog",
+      "permanent": false
+    },
+    {
+      "source": "/assets/files/dpdp-act-checklist-livemap.pdf",
+      "destination": "/blog",
+      "permanent": false
     }
   ],
   "rewrites": [

@@ -45,6 +45,19 @@
 .next .btn{font-size:16px;padding:14px 24px}
 .next .go{text-align:center}
 
+/* Before the free account: grey bars for the rest of the file, and how far it is. */
+.sheet .bar{display:block;height:9px;margin:9px 0;border-radius:5px;background:color-mix(in srgb,var(--ink3) 22%,transparent)}
+.sheet .page .bar{height:11px;margin:12px 0}
+.lock{flex:none;padding:18px 20px 20px;border-top:1px solid var(--line);background:var(--soft)}
+.doc .lock h2{font:600 17px/1.3 var(--sans);letter-spacing:-.01em;margin:0;padding:0}
+.doc .lock .steps{list-style:none;padding:0;margin-top:8px}
+.doc .lock .steps li{position:relative;margin:0;padding:3px 0 3px 26px;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.lock .steps li::before{content:"";position:absolute;left:2px;top:7px;width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink3)}
+.lock .steps .did{color:var(--ink)}
+.lock .steps .did::before{background:var(--t-green);box-shadow:none}
+.lock .steps .did::after{content:"";position:absolute;left:6.5px;top:9.5px;width:4px;height:7px;border:solid var(--bg);border-width:0 1.8px 1.8px 0;transform:rotate(42deg)}
+.doc .lock .fine{margin-top:10px}
+
 /* README maker */
 .field{margin-top:18px}
 .field label{display:block;font:600 15px/1.4 var(--sans);color:var(--ink)}

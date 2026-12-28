@@ -1,6 +1,6 @@
 <!--
 title: Free .gitignore Generator: Make a .gitignore File
-description: Pick what you build with, or type a public GitHub repository, and get a short .gitignore file to copy. It also spots passwords you already committed.
+description: Pick what you build with, or type a public GitHub repository, and get a short .gitignore file that fits, free. It also spots passwords you already committed.
 name: .gitignore generator
 category: DeveloperApplication
 updated: 2026-12-27
@@ -9,7 +9,7 @@ updated: 2026-12-27
 <main id="main" class="doc land files">
   <section class="hero">
     <h1>Free .gitignore generator</h1>
-    <p class="lead">Pick what you build with and copy the file. It keeps passwords, downloaded packages and other clutter out of GitHub.</p>
+    <p class="lead">Pick what you build with and watch your file take shape. It keeps passwords, downloaded packages and other clutter out of GitHub. Get the finished file with a free account.</p>
   </section>
 
   <form id="fill" class="fill" novalidate>
@@ -28,12 +28,18 @@ updated: 2026-12-27
       <div class="sheet">
         <div class="top"><span class="file">.gitignore</span></div>
         <pre id="text" tabindex="0" aria-label="Your .gitignore file"></pre>
+        <div class="lock" data-locked="yes">
+          <h2 id="far">Your file so far</h2>
+          <ul class="steps" id="steps"></ul>
+          <p class="fine">The last step is a free LiveMap account with GitHub. No card. Your work will be here when you’re back.</p>
+        </div>
       </div>
-      <div class="acts">
+      <div class="acts" data-locked="no" hidden>
         <button class="btn line" type="button" data-do="download">Download</button>
         <button class="btn line" type="button" data-do="send" hidden>Send</button>
         <button class="btn solid" type="button" data-do="copy">Copy</button>
       </div>
+      <div class="acts" data-locked="yes"><button class="btn solid" type="button" data-do="get">Get my file free</button></div>
     </div>
   </section>
   <div aria-live="polite"><div id="dot" class="note" hidden><h3>One more step: add the dot</h3><p>Your browser saves the file as <code>gitignore</code>. Rename it to <code>.gitignore</code>, or git won’t see it. On a Mac or Linux, run <code>mv gitignore .gitignore</code>.</p></div></div>
@@ -91,6 +97,7 @@ git commit -m "Stop tracking node_modules"</code></pre>
     <p class="fine">Updated <time datetime="%UPDATED%">%UPDATED_HUMAN%</time></p>
   </article>
 </main>
+<script src="/landing/account.js?v=%VERSION%"></script>
 <script src="/landing/files.js?v=%VERSION%"></script>
 <script src="/landing/gitignore.js?v=%VERSION%"></script>
 <script>
@@ -99,7 +106,7 @@ git commit -m "Stop tracking node_modules"</code></pre>
   var $ = function (id) { return document.getElementById(id); };
   var form = $('fill'), box = $('repo'), button = form.querySelector('button'), message = $('message'), notes = $('notes');
   var found = null; // what we read from GitHub: { files, existing, cut }
-  function el(tag, text, cls) { var e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; }
+  var el = F.el, open = Account.ready(), touched = false;
   function say(text, bad) { message.textContent = text; message.className = 'message' + (bad ? ' bad' : ''); message.hidden = !text; }
   function n(count, one, many) { return count + ' ' + (count === 1 ? one : many); }
 
@@ -119,23 +126,52 @@ git commit -m "Stop tracking node_modules"</code></pre>
     file = G.build(picked(), found ? { files: found.files, existing: found.existing } : {});
     var pre = $('text'); pre.textContent = '';
     if (!file.text) pre.appendChild(el('span', 'Pick something and your file appears here.', 'c'));
-    file.text.replace(/\n$/, '').split('\n').forEach(function (l, i) { if (i) pre.appendChild(document.createTextNode('\n')); pre.appendChild(l[0] === '#' ? el('span', l, 'c') : document.createTextNode(l)); });
+    var lines = file.text.replace(/\n$/, '').split('\n'), cut = open ? lines.length : 9, rest = 0;
+    lines.forEach(function (l, i) {
+      if (i < cut || l[0] === '#') {
+        if (rest) { F.bars(pre, rest); rest = 0; }
+        if (i) pre.appendChild(document.createTextNode('\n'));
+        pre.appendChild(l[0] === '#' ? el('span', l, 'c') : document.createTextNode(l));
+      } else if (l) rest++;
+    });
+    if (rest) F.bars(pre, rest);
     [].forEach.call(document.querySelectorAll('.acts button'), function (b) { b.disabled = !file.text; });
+    if (!open) progress();
     notes.textContent = '';
     if (found) report();
+  }
+
+  function labels(ids) { var l = G.STACKS.filter(function (s) { return ids.indexOf(s.id) >= 0; }).map(function (s) { return s.label; }); return l.slice(0, 3).join(', ') + (l.length > 3 ? ' and ' + (l.length - 3) + ' more' : ''); }
+  function progress() {
+    var s = [], ids = picked();
+    if (found) {
+      s.push([1, 'Read ' + n(found.files.length, 'file name', 'file names') + ' in ' + found.name]);
+      if (found.fits.length) s.push([1, 'Recognised ' + labels(found.fits)]);
+      var own = found.existing.split(/\r?\n/).filter(function (l) { return l.trim() && l[0] !== '#'; }).length;
+      if (own) s.push([1, 'Kept ' + n(own, 'line', 'lines') + ' you already had']);
+      if (file.left.length) s.push([1, 'Left out ' + n(file.left.length, 'line', 'lines') + ' that would hide your own files']);
+    } else if (touched && ids.length) s.push([1, 'You picked ' + labels(ids)]);
+    if (file.count) s.push([1, n(file.count, 'line', 'lines') + (found && found.existing ? ' to add' : '') + ' ready']);
+    s.push(file.text ? [0, 'Create a free account to get the file'] : [0, 'Pick something you build with']);
+    F.steps($('steps'), s);
   }
 
   function note(title, text, bad) { var d = el('div', '', 'note' + (bad ? ' bad' : '')); d.appendChild(el('h3', title)); d.appendChild(el('p', text)); notes.appendChild(d); return d; }
   function names(list) { return list.slice(0, 4).join(', ') + (list.length > 4 ? ' and ' + (list.length - 4) + ' more' : ''); }
   function report() {
     var c = G.committed(file.text, found.files), all = c.secrets.concat(c.other);
+    if (!open) {
+      if (c.secrets.length) note(n(c.secrets.length, 'file that may hold passwords is', 'files that may hold passwords are') + ' already on GitHub', 'Get your file to see which, with the command that stops tracking them. If there are real passwords or keys inside, change them now.', true);
+      else if (all.length) note(n(all.length, 'thing', 'things') + ' on GitHub that shouldn’t be', 'Get your file to see what, with the command that stops tracking it.');
+      return;
+    }
     if (c.secrets.length) note(n(c.secrets.length, 'file that may hold passwords is', 'files that may hold passwords are') + ' already on GitHub', names(c.secrets) + '. If there are real passwords or keys inside, change them now. Removing the file does not remove it from the repository’s history.', true);
     if (all.length) note('Stop tracking what’s already there', 'Git keeps following files it already knows' + (c.other.length ? ', such as ' + names(c.other) : '') + '. Save the new .gitignore, then run this once in your project. Your own copies stay.').appendChild(el('pre', 'git add .gitignore\n' + G.untrack(all.slice(0, 20)) + '\ngit commit -m "Stop tracking ignored files"'));
     if (file.left.length) note('Left out on purpose', file.left.map(function (l) { return l.pattern; }).join(', ') + '. Your repository keeps files that ' + (file.left.length === 1 ? 'this line' : 'these lines') + ' would hide.');
   }
 
   $('picks').addEventListener('change', function () {
-    draw();
+    touched = true; draw();
     try { history.replaceState(null, '', '#' + picked().join('+')); } catch (e) {}
   });
 
@@ -148,8 +184,9 @@ git commit -m "Stop tracking node_modules"</code></pre>
     button.disabled = true; button.textContent = 'Reading…'; say('');
     F.tree(r).then(function (t) {
       return Promise.all([t.files.indexOf('.gitignore') >= 0 ? F.file(r, '.gitignore') : null, t.files.indexOf('package.json') >= 0 ? F.file(r, 'package.json') : null]).then(function (x) {
-        found = { files: t.files, existing: x[0] || '' };
-        pick(G.detect(t.files, F.json(x[1]))); draw();
+        var ids = G.detect(t.files, F.json(x[1]));
+        found = { name: r.owner + '/' + r.name, files: t.files, existing: x[0] || '', fits: ids.filter(function (id) { return ['macos', 'windows', 'secrets'].indexOf(id) < 0; }) };
+        pick(again || ids); again = null; draw();
         say((!found.existing ? 'You have no .gitignore yet. Here’s one that fits.'
           : file.count ? 'You have a .gitignore. We added ' + n(file.count, 'line', 'lines') + ' above yours and kept the rest.' : 'Your .gitignore already has everything we’d add.')
           + (t.cut ? ' The repository is very large, so we saw only part of it.' : ''));
@@ -159,11 +196,16 @@ git commit -m "Stop tracking node_modules"</code></pre>
       .then(function () { button.disabled = false; button.textContent = 'Read my repo'; });
   });
 
-  F.buttons(document.querySelector('.acts'), '.gitignore', TOOL, function () { return file.text; }, function (what) {
+  F.buttons(document.querySelector('.acts[data-locked=no]'), '.gitignore', TOOL, function () { return file.text; }, function (what) {
     // Browsers take the dot off the front of a downloaded file's name.
     $('dot').hidden = what !== 'download';
   });
   $('open').addEventListener('click', function () { F.count(TOOL + ': open LiveMap'); });
+
+  // Before the account: what has to be here on the way back. A very long file list is left out and read again.
+  var again = null;
+  F.getting('gitignore-generator', TOOL, function (small) { return { ids: picked(), box: box.value, found: small ? null : found, read: !!found }; }, function (t) { say(t, true); form.scrollIntoView({ block: 'center' }); });
+  F.lock(!open);
 
   // A link can carry the choices: /gitignore-generator#python+macos
   function start() {
@@ -171,7 +213,12 @@ git commit -m "Stop tracking node_modules"</code></pre>
     if (ids.length) { pick(ids); draw(); }
     return ids.length;
   }
-  try { if (!start()) { pick(['nextjs', 'macos', 'windows', 'secrets']); draw(); } } catch (e) { pick(['nextjs', 'macos', 'windows', 'secrets']); draw(); }
-  addEventListener('hashchange', function () { try { start(); } catch (e) {} });
+  var was = F.json(Account.back('gitignore-generator'));
+  if (was) {
+    box.value = was.box || ''; found = was.found; touched = true; pick(was.ids); draw();
+    if (was.read && !found) { again = was.ids; form.requestSubmit(); }
+    if (open) { say('You’re signed in, and your file is ready to copy.'); document.querySelector('.out .sheet').scrollIntoView({ block: 'center' }); F.count(TOOL, { result: 'back with an account' }); }
+  } else try { if (!start()) { pick(['nextjs', 'macos', 'windows', 'secrets']); draw(); } } catch (e) { pick(['nextjs', 'macos', 'windows', 'secrets']); draw(); }
+  addEventListener('hashchange', function () { try { touched = true; start(); } catch (e) {} });
 })();
 </script>

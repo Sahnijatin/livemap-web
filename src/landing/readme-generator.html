@@ -1,6 +1,6 @@
 <!--
 title: Free README Generator for GitHub Projects and Profiles
-description: Make a README.md for your project or your GitHub profile. Type a public GitHub address and most of it is filled in for you. Copy or download, no sign-up.
+description: Make a README.md for your project or your GitHub profile. Type a public GitHub address and most of it is filled in for you. Free with a LiveMap account.
 name: README generator
 category: DeveloperApplication
 updated: 2026-12-27
@@ -9,7 +9,7 @@ updated: 2026-12-27
 <main id="main" class="doc land files">
   <section class="hero">
     <h1>Free README generator for GitHub</h1>
-    <p class="lead">Type your GitHub address and we fill in most of it: how to install, how to start it and what it’s built with. Add the rest in your own words.</p>
+    <p class="lead">Type your GitHub address and we fill in most of it: how to install, how to start it and what it’s built with. Add the rest in your own words, then get the finished file with a free account.</p>
   </section>
 
   <form id="fill" class="fill" novalidate>
@@ -77,12 +77,18 @@ updated: 2026-12-27
         </div>
         <div id="page" class="page" tabindex="0" aria-label="Preview of your README"></div>
         <pre id="text" tabindex="0" aria-label="Your README.md in Markdown" hidden></pre>
+        <div class="lock" data-locked="yes">
+          <h2 id="far">Your README so far</h2>
+          <ul class="steps" id="steps"></ul>
+          <p class="fine">The last step is a free LiveMap account with GitHub. No card. Your work will be here when you’re back.</p>
+        </div>
       </div>
-      <div class="acts">
+      <div class="acts" data-locked="no" hidden>
         <button class="btn line" type="button" data-do="download">Download</button>
         <button class="btn line" type="button" data-do="send" hidden>Send</button>
         <button class="btn solid" type="button" data-do="copy">Copy</button>
       </div>
+      <div class="acts" data-locked="yes"><button class="btn solid" type="button" data-do="get">Get my file free</button></div>
     </div>
   </section>
 
@@ -128,6 +134,7 @@ updated: 2026-12-27
     <p class="fine">Updated <time datetime="%UPDATED%">%UPDATED_HUMAN%</time></p>
   </article>
 </main>
+<script src="/landing/account.js?v=%VERSION%"></script>
 <script src="/landing/files.js?v=%VERSION%"></script>
 <script src="/landing/gitignore.js?v=%VERSION%"></script>
 <script src="/landing/readme.js?v=%VERSION%"></script>
@@ -135,7 +142,7 @@ updated: 2026-12-27
 (function () {
   var R = Readme, F = Files, TOOL = 'README generator';
   var $ = function (id) { return document.getElementById(id); };
-  var form = $('fill'), box = $('repo'), button = form.querySelector('button'), message = $('message'), kind = 'project', envFile = '.env', text = '';
+  var form = $('fill'), box = $('repo'), button = form.querySelector('button'), message = $('message'), kind = 'project', envFile = '.env', text = '', open = Account.ready(), readFrom = '';
   function say(t, bad) { message.textContent = t; message.className = 'message' + (bad ? ' bad' : ''); message.hidden = !t; }
   function fields() { return [].slice.call($(kind).querySelectorAll('input,textarea')); }
   function key(f) { return f.id.slice(2); }
@@ -156,11 +163,37 @@ updated: 2026-12-27
     // Until something is typed, the examples in the boxes show what it will look like.
     if (!any) fields().forEach(function (f) { d[key(f)] = /…/.test(f.placeholder) ? '' : f.placeholder; });
     text = R[kind](d);
-    $('page').textContent = ''; put($('page'), R.blocks(text));
-    $('text').textContent = text;
+    var page = $('page'), pre = $('text'), blocks = R.blocks(text), lines = text.split('\n'), rest = 0;
+    page.textContent = ''; pre.textContent = '';
+    if (open) { put(page, blocks); pre.textContent = text; }
+    else {
+      // The start, then only the headings.
+      put(page, blocks.slice(0, 2));
+      blocks.slice(2).forEach(function (b) {
+        if (/^h/.test(b[0])) { if (rest) F.bars(page, rest); rest = 0; put(page, [b]); } else rest += b[0] === 'p' ? 1 : b[1].length > 3 || b[0] === 'pre' ? 3 : b[1].length;
+      });
+      if (rest) F.bars(page, rest);
+      pre.textContent = lines.slice(0, 3).join('\n') + '\n'; F.bars(pre, lines.length - 3);
+    }
+    [].forEach.call(document.querySelectorAll('.acts button'), function (b) { b.disabled = !any; });
+    if (!open) progress(d, any);
+  }
+  var PARTS = {
+    project: [['Name and one sentence', 'Say what it is in one sentence', function (d) { return d.name.trim() && d.what.trim(); }], ['What people can do with it', 'Add what people can do with it', function (d) { return d.features.trim(); }],
+      ['A link or a picture', 'Add a link or a picture', function (d) { return d.live.trim() || d.shot.trim(); }], ['How to install and start it', 'Add how to install and start it', function (d) { return d.install.trim() || d.run.trim(); }],
+      ['What it’s built with', 'Add what it’s built with', function (d) { return d.built.trim(); }], ['License', 'Add a license', function (d) { return d.license.trim(); }]],
+    profile: [['Name and what you do', 'Say what you do in one sentence', function (d) { return d.name.trim() && d.what.trim(); }], ['What you’re up to', 'Add what you’re up to', function (d) { return d.now.trim(); }],
+      ['Things you’ve made', 'Add things you’ve made', function (d) { return d.projects.trim(); }], ['What you work with', 'Add what you work with', function (d) { return d.skills.trim(); }],
+      ['How to find you', 'Add how to find you', function (d) { return d.site.trim() || d.linkedin.trim() || d.x.trim() || d.email.trim(); }]]
+  };
+  function progress(d, any) {
+    var parts = PARTS[kind].map(function (p) { var did = any && !!p[2](d); return [did, did ? p[0] : p[1]]; }), did = parts.filter(function (p) { return p[0]; });
+    $('far').textContent = any ? did.length + ' of ' + parts.length + ' parts written' : 'This is an example';
+    if (!any) { F.steps($('steps'), [[0, 'Type your GitHub address, or fill in the boxes']]); return; }
+    F.steps($('steps'), (readFrom ? [[1, 'Read ' + readFrom + ' on GitHub']] : []).concat(did, parts.filter(function (p) { return !p[0]; })));
   }
   function choose(k) {
-    kind = k;
+    kind = k; readFrom = '';
     $('project').hidden = k !== 'project'; $('profile').hidden = k !== 'profile';
     $('ask').textContent = k === 'project' ? 'Your repository on GitHub' : 'Your GitHub username';
     box.placeholder = k === 'project' ? 'github.com/you/your-app' : 'yourname';
@@ -176,6 +209,7 @@ updated: 2026-12-27
     return Promise.all([F.api('repos/' + F.enc(r.owner + '/' + r.name)), F.tree(r)]).then(function (a) {
       var files = a[1].files, env = ['.env.example', '.env.sample', '.env.template', '.env.local.example'].filter(function (f) { return files.indexOf(f) >= 0; })[0];
       return Promise.all([files.indexOf('package.json') >= 0 ? F.file(r, 'package.json') : null, env ? F.file(r, env) : null]).then(function (x) {
+        readFrom = r.owner + '/' + r.name;
         fill(R.fromRepo(a[0], files, F.json(x[0]), x[1] ? { text: x[1] } : null));
         say('Filled in from GitHub. Check the commands, then add what people can do with it.' + (files.some(function (f) { return /^readme\.md$/i.test(f); }) ? ' You already have a README, so copy over only the parts you want.' : ''));
       });
@@ -183,7 +217,7 @@ updated: 2026-12-27
   }
   function readUser(u) {
     return Promise.all([F.api('users/' + F.enc(u)), F.api('users/' + F.enc(u) + '/repos?per_page=100&sort=pushed')]).then(function (a) {
-      fill(R.fromUser(a[0], a[1])); say('Filled in from your GitHub profile. Change anything that isn’t you.');
+      readFrom = a[0].login; fill(R.fromUser(a[0], a[1])); say('Filled in from your GitHub profile. Change anything that isn’t you.');
     });
   }
   form.addEventListener('submit', function (e) {
@@ -203,10 +237,25 @@ updated: 2026-12-27
   });
   box.addEventListener('input', function () { if (button.dataset.sure) { delete button.dataset.sure; button.textContent = 'Fill it in'; say(''); } });
 
-  F.buttons(document.querySelector('.acts'), 'README.md', TOOL, function () { return text; });
+  F.buttons(document.querySelector('.acts[data-locked=no]'), 'README.md', TOOL, function () { return text; });
   $('open').addEventListener('click', function () { F.count(TOOL + ': open LiveMap'); });
 
-  if (location.hash === '#profile') document.querySelector('#kind [value=profile]').checked = true;
+  F.getting('readme-generator', TOOL, function () {
+    var v = {}; ['project', 'profile'].forEach(function (k) { [].forEach.call($(k).querySelectorAll('input,textarea'), function (f) { if (f.value) v[f.id] = f.value; }); });
+    return { kind: kind, values: v, box: box.value, envFile: envFile, from: readFrom };
+  }, function (t) { say(t, true); form.scrollIntoView({ block: 'center' }); });
+  F.lock(!open);
+
+  var was = F.json(Account.back('readme-generator'));
+  if (was) {
+    document.querySelector('#kind [value=' + (was.kind === 'profile' ? 'profile' : 'project') + ']').checked = true;
+    Object.keys(was.values).forEach(function (id) { if ($(id)) $(id).value = was.values[id]; });
+    envFile = was.envFile || '.env';
+  } else if (location.hash === '#profile') document.querySelector('#kind [value=profile]').checked = true;
   choose(document.querySelector('#kind input:checked').value);
+  if (was) {
+    box.value = was.box || ''; readFrom = was.from || ''; draw();
+    if (open) { say('You’re signed in, and your README is ready to copy.'); document.querySelector('.out .sheet').scrollIntoView({ block: 'center' }); F.count(TOOL, { result: 'back with an account' }); }
+  }
 })();
 </script>

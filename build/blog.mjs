@@ -27,6 +27,7 @@ const text = html => html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replac
 const slugify = s => text(s).toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const human = d => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const isDate = d => /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(d)) && new Date(d).toISOString().startsWith(d);
+const meta = file => Object.fromEntries((/^<!--([\s\S]*?)-->/.exec(fs.readFileSync(file, 'utf8'))?.[1] ?? '').split('\n').map(l => /^\s*(\w+):\s*(.+?)\s*$/.exec(l)).filter(Boolean).map(m => [m[1], m[2]]));
 const problems = [];
 
 const layout = fs.readFileSync(path.join(src, 'layout.html'), 'utf8');
@@ -78,6 +79,10 @@ fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(path.join(out, 'blog.css'), css);
 
+// The free tools (src/landing), for the blog page while it has no posts.
+const landing = path.join(root, 'src/landing');
+const tools = fs.readdirSync(landing).filter(f => f.endsWith('.html')).sort().map(f => ({ url: `/${f.slice(0, -5)}`, ...meta(path.join(landing, f)) }));
+
 const page = ({ title, desc, url, head, main }) => layout
   .replaceAll('%TITLE%', () => esc(title)).replaceAll('%DESC%', () => esc(desc)).replaceAll('%PATH%', () => url)
   .replaceAll('%VERSION%', version).replace('%HEAD%', () => head).replace('%MAIN%', () => main);
@@ -91,7 +96,8 @@ fs.writeFileSync(path.join(out, 'index.html'), page({
   main: `<main id="main" class="blog">
   <h1>Build with AI, without the nasty surprises</h1>
   <p class="lead">Plain guides for founders and small teams who build their product with AI.</p>
-  ${posts.length ? `<ul class="posts">${posts.map(p => `<li><a href="/blog/${p.slug}"><div class="when">${when(p)}<br>${p.minutes} min read</div><div><h2>${esc(p.title)}</h2><p>${esc(p.description)}</p></div></a></li>`).join('')}</ul>` : '<p class="none">The first posts are being written.</p>'}
+  ${posts.length ? `<ul class="posts">${posts.map(p => `<li><a href="/blog/${p.slug}"><div class="when">${when(p)}<br>${p.minutes} min read</div><div><h2>${esc(p.title)}</h2><p>${esc(p.description)}</p></div></a></li>`).join('')}</ul>` : `<p class="none">New guides are on the way. Until then, these free tools do the work for you.</p>
+  <ul class="posts tools">${tools.map(t => `<li><a href="${t.url}"><div class="when">Free tool</div><div><h2>${esc(t.name)}</h2><p>${esc(t.description)}</p></div></a></li>`).join('')}</ul>`}
 </main>`,
 }));
 
@@ -127,7 +133,6 @@ const latest = posts.map(p => p.updated ?? p.date).sort().at(-1);
 const urls = [['/'], ['/replay'], ...docs.map(d => [d]), ...(posts.length ? [['/blog', latest]] : []), ...posts.map(p => [`/blog/${p.slug}`, p.updated ?? p.date])];
 fs.writeFileSync(path.join(pub, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, d]) => `  <url><loc>${SITE}${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
 // llms.txt: a short guide to the site for AI tools (llmstxt.org). It lists the same pages as the sitemap.
-const meta = file => Object.fromEntries((/^<!--([\s\S]*?)-->/.exec(fs.readFileSync(file, 'utf8'))?.[1] ?? '').split('\n').map(l => /^\s*(\w+):\s*(.+?)\s*$/.exec(l)).filter(Boolean).map(m => [m[1], m[2]]));
 const line = (title, url, desc) => `- [${title}](${SITE}${url}): ${desc}`;
 const docLines = docs.map(d => { const m = meta(path.join(root, 'src/docs/pages', `${d === '/docs' ? 'index' : d.slice(6)}.html`)); return line(m.title, d, m.description); });
 fs.writeFileSync(path.join(pub, 'llms.txt'), `${fs.readFileSync(path.join(root, 'src/llms.txt'), 'utf8').trim()}
