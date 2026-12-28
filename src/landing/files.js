@@ -42,6 +42,25 @@
   // Counts what was clicked. Never the repository or the text.
   function count(name, data) { if (root.va) root.va('event', data ? { name: name, data: data } : { name: name }); }
 
+  function el(tag, text, cls) { var e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; }
+  // Grey bars where the rest of the file is, until there is an account. The text itself is not in the page.
+  function bars(into, lines) { for (var i = 0; i < Math.min(lines, 4); i++) { var b = into.appendChild(el('span', '', 'bar')); b.style.width = [72, 48, 60, 36][i] + '%'; } }
+  // How far the file is: [done, text] each. Only list what has really happened, or what is still to do.
+  function steps(into, list) {
+    into.textContent = '';
+    list.forEach(function (s) { var li = into.appendChild(el('li', '', s[0] ? 'did' : '')); li.appendChild(el('span', s[0] ? 'Done: ' : 'To do: ', 'hide')); li.appendChild(document.createTextNode(s[1])); });
+  }
+  // The buttons that go to the free account. keep(small) gives what has to be there on the way back; small means: without what can be read again.
+  function getting(tool, name, keep, sorry) {
+    [].forEach.call(document.querySelectorAll('[data-do=get]'), function (b) {
+      b.addEventListener('click', function () {
+        count(name + ': get my file');
+        if (!root.Account.ask(tool, JSON.stringify(keep())) && !root.Account.ask(tool, JSON.stringify(keep(true)))) sorry('Your browser won’t let us keep your file while you sign in. Turn off private browsing, or allow this site to store data, and try again.');
+      });
+    });
+  }
+  function lock(on) { [].forEach.call(document.querySelectorAll('[data-locked]'), function (e) { e.hidden = (e.dataset.locked === 'yes') !== on; }); }
+
   // The Copy, Download and, on phones, Send buttons. text() gives the file; done(what), if given, runs after any of them.
   function buttons(box, name, tool, text, done) {
     var c = box.querySelector('[data-do=copy]'), d = box.querySelector('[data-do=download]'), s = box.querySelector('[data-do=send]'), t;
@@ -54,5 +73,5 @@
     }
   }
 
-  root.Files = { api: api, file: file, tree: tree, json: json, why: why, buttons: buttons, count: count, enc: enc };
+  root.Files = { el: el, bars: bars, steps: steps, getting: getting, lock: lock, api: api, file: file, tree: tree, json: json, why: why, buttons: buttons, count: count, enc: enc };
 })(this);
