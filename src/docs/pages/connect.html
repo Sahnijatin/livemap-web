@@ -12,7 +12,7 @@ description: Add the LiveMap MCP server to claude.ai, Claude Code, Cursor, VS Co
   <li>This address, which every app below asks for:</li>
 </ul>
 <pre><code>https://app.livemap.in/api/mcp</code></pre>
-<p>You never paste a key or password. The first time the app connects, a LiveMap page opens in your browser. Sign in with GitHub if asked, check what the app will be able to do, and click <span class="ui">Allow</span>.</p>
+<p>You never paste a key or password. The first time the app connects, a LiveMap page opens in your browser. Sign in if asked, check what the app will be able to do, and click <span class="ui">Allow</span>.</p>
 <div class="callout tip"><span class="t">What is a connector?</span><p>A connector (also called an MCP server) is a way for an AI app to use another service. Once LiveMap is connected, you can ask your AI things like "what is my team working on in this repo?" and it looks it up in LiveMap.</p></div>
 
 <h2>claude.ai, Claude desktop and mobile</h2>
@@ -22,7 +22,7 @@ description: Add the LiveMap MCP server to claude.ai, Claude Code, Cursor, VS Co
   <li><p>Click <span class="ui">Add custom connector</span>.</p></li>
   <li><p>Name it <code>LiveMap</code> and paste the address <code>https://app.livemap.in/api/mcp</code>.</p></li>
   <li><p>If Claude asks how to sign in, choose to sign in now. If it asks about the OAuth client, choose <span class="ui">Register automatically</span>. Leave the other advanced settings empty.</p></li>
-  <li><p>Click <span class="ui">Add</span>. A LiveMap page opens. Sign in with GitHub if asked, then click <span class="ui">Allow</span>.</p></li>
+  <li><p>Click <span class="ui">Add</span>. A LiveMap page opens. Sign in if asked, then click <span class="ui">Allow</span>.</p></li>
   <li><p>In a chat, click the <span class="ui">+</span> button, open <span class="ui">Connectors</span> and make sure LiveMap is turned on.</p></li>
 </ol>
 <div class="callout"><span class="t">Free plan</span><p>The Free plan allows one custom connector. If you already have one, remove it or upgrade your Claude plan first.</p></div>
@@ -32,7 +32,7 @@ description: Add the LiveMap MCP server to claude.ai, Claude Code, Cursor, VS Co
 <ol class="steps">
   <li><p>An Owner goes to <span class="ui">Organization settings</span>, then <span class="ui">Connectors</span>, and clicks <span class="ui">Add</span>, then <span class="ui">Custom</span>. If asked, choose <span class="ui">Web</span>.</p></li>
   <li><p>Paste <code>https://app.livemap.in/api/mcp</code> and click <span class="ui">Add</span>. Choose <span class="ui">Register automatically</span> if asked about the OAuth client.</p></li>
-  <li><p>Each person then opens <span class="ui">Customize</span>, then <span class="ui">Connectors</span>, finds LiveMap with the <em>Custom</em> label and clicks <span class="ui">Connect</span>. They sign in with their own GitHub account, so each person sees only the repositories they can read.</p></li>
+  <li><p>Each person then opens <span class="ui">Customize</span>, then <span class="ui">Connectors</span>, finds LiveMap with the <em>Custom</em> label and clicks <span class="ui">Connect</span>. They use their own LiveMap account with GitHub connected, so each person sees only the repositories they can read.</p></li>
 </ol>
 
 <h2>Claude Code</h2>
