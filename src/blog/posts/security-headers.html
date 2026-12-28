@@ -1,0 +1,131 @@
+<!--
+title: Security headers: what they are and how to add them
+description: The six security headers every website should send, with settings to copy for Next.js, Vercel, Netlify and Nginx, and what we found on 52 Indian websites.
+date: 2026-12-28
+author: Jatin Sahni
+tool: breach-check
+answer: Security headers are short instructions your website sends with every page that tell the browser what to block. The six to set are Strict-Transport-Security, Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy and Permissions-Policy.
+offer: Type your address to see how many of the six your website sends, and what to fix first.
+button: Check my headers
+related: cross-site-scripting, your-connection-is-not-private
+-->
+<h2>What are security headers?</h2>
+<p>Security headers are lines of text your server adds to every answer it sends. Visitors never see them, but their browser follows them. They can stop another site from hiding yours in a frame, or stop a sneaked-in script from running.</p>
+<p>They don’t repair a hole in your code. They make many holes harder to use, and most of them take one short change to your settings.</p>
+
+<h2>Which security headers do you need?</h2>
+<p>Six cover most websites. These values follow the <a href="https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html">OWASP cheat sheet</a>, except for HSTS, where we start with a shorter and safer setting.</p>
+<div class="tbl"><table>
+<thead><tr><th>Header</th><th>What it stops</th><th>Start with</th></tr></thead>
+<tbody>
+<tr><td><strong>Strict-Transport-Security</strong> (HSTS)</td><td>Your site being opened without encryption</td><td><code>max-age=31536000</code></td></tr>
+<tr><td><strong>Content-Security-Policy</strong> (CSP)</td><td>Scripts you didn’t allow</td><td><code>frame-ancestors 'self'; base-uri 'self'</code></td></tr>
+<tr><td><strong>X-Frame-Options</strong></td><td>Clickjacking in old browsers</td><td><code>SAMEORIGIN</code></td></tr>
+<tr><td><strong>X-Content-Type-Options</strong></td><td>An uploaded file being run as a script</td><td><code>nosniff</code></td></tr>
+<tr><td><strong>Referrer-Policy</strong></td><td>Private page addresses reaching other sites</td><td><code>strict-origin-when-cross-origin</code></td></tr>
+<tr><td><strong>Permissions-Policy</strong></td><td>Use of the camera, microphone or location</td><td><code>camera=(), microphone=(), geolocation=()</code></td></tr>
+</tbody></table></div>
+
+<h2>How many Indian websites use security headers?</h2>
+<p>Fewer than you’d think. On 28 December 2026 we opened the front pages of 70 well-known Indian websites and apps, and 52 of them answered normally. Only 3 of the 52 sent all six headers, and 4 sent none.</p>
+<div class="tbl"><table>
+<thead><tr><th>Header</th><th>Websites that send it</th><th>Share</th></tr></thead>
+<tbody>
+<tr><td>Strict-Transport-Security</td><td>41 of 52</td><td>79%</td></tr>
+<tr><td>X-Content-Type-Options</td><td>36 of 52</td><td>69%</td></tr>
+<tr><td>X-Frame-Options</td><td>30 of 52</td><td>58%</td></tr>
+<tr><td>Content-Security-Policy</td><td>28 of 52</td><td>54%</td></tr>
+<tr><td>Referrer-Policy</td><td>15 of 52</td><td>29%</td></tr>
+<tr><td>Permissions-Policy</td><td>5 of 52</td><td>10%</td></tr>
+</tbody></table></div>
+<p>A Content-Security-Policy often does less than its name suggests. Of the 28 sites that send one, only 11 have a rule about scripts. In 9 of those 11 the rule includes <code>'unsafe-inline'</code> with nothing to cancel it, which lets a script written straight into the page run anyway.</p>
+<p class="note">How we counted: one normal visit to each front page from a server in the United States, following redirects, reading only the headers sent to every visitor. The list is our own pick of shopping, payments, travel, health, education and software brands, so it isn’t a sample of all Indian websites. Eighteen sites turned our server away or didn’t answer.</p>
+
+<h2>How do you add security headers?</h2>
+<p>Add them once, in your hosting settings or your server’s configuration, and they apply to every page. Pick yours below, publish, then check that they arrived.</p>
+<h3>Next.js</h3>
+<p>In <code>next.config.js</code>:</p>
+<pre><code>const securityHeaders = [
+  { key: 'Strict-Transport-Security', value: 'max-age=31536000' },
+  { key: 'Content-Security-Policy', value: "frame-ancestors 'self'; base-uri 'self'" },
+  { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+];
+
+module.exports = {
+  async headers() {
+    return [{ source: '/(.*)', headers: securityHeaders }];
+  },
+};</code></pre>
+<h3>Vercel, without Next.js</h3>
+<p>In <code>vercel.json</code>:</p>
+<pre><code>{
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Strict-Transport-Security", "value": "max-age=31536000" },
+        { "key": "Content-Security-Policy", "value": "frame-ancestors 'self'; base-uri 'self'" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+      ]
+    }
+  ]
+}</code></pre>
+<h3>Netlify or Cloudflare Pages</h3>
+<p>In a file called <code>_headers</code>, in the folder you publish:</p>
+<pre><code>/*
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()</code></pre>
+<h3>Nginx</h3>
+<p>Inside the <code>server</code> block for your site:</p>
+<pre><code>add_header Strict-Transport-Security "max-age=31536000" always;
+add_header Content-Security-Policy "frame-ancestors 'self'; base-uri 'self'" always;
+add_header X-Frame-Options "SAMEORIGIN" always;
+add_header X-Content-Type-Options "nosniff" always;
+add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;</code></pre>
+<div class="callout warn"><span class="t">Before you publish</span><p>Does your site use the camera, the microphone or the visitor’s location, or show itself inside another website? Then allow that in Permissions-Policy or <code>frame-ancestors</code> first, or it will stop working.</p></div>
+
+<h2>What is HSTS?</h2>
+<p>HSTS (HTTP Strict Transport Security) tells the browser to open your site only over HTTPS, even if someone types or clicks an <code>http://</code> address. The browser remembers it for the number of seconds in <code>max-age</code>. The value 31536000 is one year.</p>
+<p>Start without <code>includeSubDomains</code> and <code>preload</code>. The first also covers every subdomain, including an old one that may not have HTTPS. The second puts your domain on a list built into browsers, which is slow to undo.</p>
+
+<h2>What is clickjacking?</h2>
+<p>Clickjacking is a trick where another website loads yours in an invisible frame and gets people to click on it without knowing. They think they are closing an ad. They are really pressing “Delete account” on your site.</p>
+<p><code>frame-ancestors 'self'</code> in your Content-Security-Policy stops it. <code>X-Frame-Options</code> does the same for old browsers that don’t know the newer rule.</p>
+
+<h2>How do you set a Content-Security-Policy without breaking your site?</h2>
+<p>Send it in report-only mode first. The browser then lists what it would have blocked, but blocks nothing.</p>
+<ol class="steps">
+<li><strong>Start in report-only mode</strong><p>Send <code>Content-Security-Policy-Report-Only: script-src 'self'</code>.</p></li>
+<li><strong>Use your site as a customer would</strong><p>Sign in, pay, open the chat. Keep the browser’s console open and note each script it reports.</p></li>
+<li><strong>Allow what you need</strong><p>Add the address of each script you really use, such as your payment provider.</p></li>
+<li><strong>Turn it on</strong><p>Move the rule to <code>Content-Security-Policy</code>. Avoid <code>'unsafe-inline'</code> for scripts, because it lets in the attack you’re trying to stop. Next.js explains <a href="https://nextjs.org/docs/app/guides/content-security-policy">how to use a nonce</a> for its own scripts.</p></li>
+</ol>
+<p>This is the header that limits <a href="/blog/cross-site-scripting">cross-site scripting</a>, so it’s worth the extra hour.</p>
+
+<h2>How do you check your security headers?</h2>
+<p>Type your address into the box on this page, or ask for the headers yourself in a terminal:</p>
+<pre><code>curl -sI https://yourwebsite.com</code></pre>
+<p>You can also open your site in Chrome, press F12, choose <span class="ui">Network</span>, reload, and click the first row.</p>
+
+<h2 id="questions">Common questions about security headers</h2>
+<h3>Do I still need X-XSS-Protection?</h3>
+<p>No. OWASP says to leave it out or set it to 0. Modern browsers have dropped it, and a Content-Security-Policy does the job better.</p>
+<h3>Do security headers slow down a website?</h3>
+<p>No. Together the six add less than half a kilobyte to a page.</p>
+<h3>Do security headers help with SEO?</h3>
+<p>Not directly. Google uses HTTPS as a ranking signal, but it doesn’t list security headers as one. They protect your visitors, which is reason enough.</p>
+<h3>Can I add security headers without a developer?</h3>
+<p>Often, yes. If your site is on Vercel, Netlify or Cloudflare Pages, paste the matching block above into the file named there. If an AI tool built your app, paste the table from this page and ask it to add these headers for your hosting.</p>
+<h3>Is my website safe once all six are set?</h3>
+<p>Safer, not safe. Headers can’t stop your database from showing one customer’s orders to another. That kind of hole is in the code and needs its own check.</p>

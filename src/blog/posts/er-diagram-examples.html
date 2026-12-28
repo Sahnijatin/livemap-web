@@ -1,0 +1,315 @@
+<!--
+title: ER diagram in DBMS: symbols, cardinality and 5 examples with SQL
+description: What an ER diagram is, what each symbol means, and worked examples for a library, hospital, college, bank and online shopping system, with the SQL for each.
+date: 2026-12-28
+author: Jatin Sahni
+tool: er-diagram-generator
+answer: An ER diagram (entity relationship diagram) is a picture of a database that shows the things it stores, the facts about each one, and how they are linked. In a library, the entities are books, members and loans, and the links show which member borrowed which copy.
+offer: Paste your SQL and see your tables and links drawn as a diagram. Your SQL stays in your browser.
+button: Draw my ER diagram
+related: env-file, security-headers
+-->
+<h2>What is an ER diagram in DBMS?</h2>
+<p>In a DBMS (database management system), an ER diagram is the plan you draw before you create the tables. It answers three questions: what do we store, what do we know about each thing, and how are the things connected?</p>
+<p>Those are its three parts:</p>
+<ul>
+<li><strong>Entity:</strong> a thing you keep records of, such as a student. It becomes a table.</li>
+<li><strong>Attribute:</strong> a fact about it, such as a name. It becomes a column.</li>
+<li><strong>Relationship:</strong> how two things are linked, such as “enrols in”. It becomes a foreign key, or a table of its own.</li>
+</ul>
+<p>Peter Chen introduced the ER model in 1976. The full form of ER is entity relationship.</p>
+
+<h2>What do the symbols in an ER diagram mean?</h2>
+<p>In Chen notation, the one most colleges teach, a rectangle is an entity, an oval is an attribute and a diamond is a relationship. Double and dashed lines mark the special cases.</p>
+<div class="tbl"><table class="syms">
+<thead><tr><th>Symbol</th><th>Shape</th><th>Meaning</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><svg class="sym" viewBox="0 0 72 40" aria-hidden="true"><rect x="6" y="8" width="60" height="24"/></svg></td><td>Rectangle</td><td><strong>Entity</strong></td><td>A thing you keep records of, such as Student or Book</td></tr>
+<tr><td><svg class="sym" viewBox="0 0 72 40" aria-hidden="true"><rect x="6" y="6" width="60" height="28"/><rect x="10" y="10" width="52" height="20"/></svg></td><td>Double rectangle</td><td><strong>Weak entity</strong></td><td>A thing that can’t be told apart without another, such as a Room without its Hotel</td></tr>
+<tr><td><svg class="sym" viewBox="0 0 72 40" aria-hidden="true"><ellipse cx="36" cy="20" rx="30" ry="13"/></svg></td><td>Oval</td><td><strong>Attribute</strong></td><td>A fact about the entity, such as Name</td></tr>
+<tr><td><svg class="sym" viewBox="0 0 72 40" aria-hidden="true"><ellipse cx="36" cy="20" rx="30" ry="13"/><path d="M24 24h24"/></svg></td><td>Oval, name underlined</td><td><strong>Key attribute</strong></td><td>The fact that tells one record from another, such as Roll number</td></tr>
+<tr><td><svg class="sym" viewBox="0 0 72 40" aria-hidden="true"><ellipse cx="36" cy="20" rx="31" ry="15"/><ellipse cx="36" cy="20" rx="26" ry="11"/></svg></td><td>Double oval</td><td><strong>Multivalued attribute</strong></td><td>A fact with several values, such as Phone numbers</td></tr>
+<tr><td><svg class="sym" viewBox="0 0 72 40" aria-hidden="true"><ellipse cx="36" cy="20" rx="30" ry="13" stroke-dasharray="4 3"/></svg></td><td>Dashed oval</td><td><strong>Derived attribute</strong></td><td>A fact you can work out, such as Age from Date of birth</td></tr>
+<tr><td><svg class="sym" viewBox="0 0 72 40" aria-hidden="true"><path d="M36 5l30 15-30 15L6 20z"/></svg></td><td>Diamond</td><td><strong>Relationship</strong></td><td>How two entities are linked, such as Student enrols in Course</td></tr>
+<tr><td><svg class="sym" viewBox="0 0 72 40" aria-hidden="true"><path d="M36 3l33 17-33 17L3 20z"/><path d="M36 9l21 11-21 11-21-11z"/></svg></td><td>Double diamond</td><td><strong>Identifying relationship</strong></td><td>The link between a weak entity and the one it depends on</td></tr>
+</tbody></table></div>
+<p>Working developers mostly draw one box per table with the columns inside, and lines with a three-pronged end called a crow’s foot. The examples below use that style, because it matches the SQL you will write.</p>
+
+<h2>What is cardinality in an ER diagram?</h2>
+<p>Cardinality says how many records on one side can be linked to how many on the other. There are three kinds:</p>
+<div class="tbl"><table>
+<thead><tr><th>Cardinality</th><th>Example</th><th>How to build it</th></tr></thead>
+<tbody>
+<tr><td><strong>One to one (1:1)</strong></td><td>One appointment has one bill</td><td>A foreign key that must be unique</td></tr>
+<tr><td><strong>One to many (1:N)</strong></td><td>One department has many doctors</td><td>A foreign key on the “many” side</td></tr>
+<tr><td><strong>Many to many (M:N)</strong></td><td>Students take many courses, and courses have many students</td><td>A third table that holds both keys</td></tr>
+</tbody></table></div>
+
+<h2>ER diagram for a library management system</h2>
+<p>A library system needs seven tables: members, authors, books, book authors, copies, loans and fines. The part people often miss is <strong>copies</strong>. A library owns several copies of one book, and a member borrows a copy, not the title.</p>
+<div class="er" data-name="Library management system">
+<pre><code>create table members (
+  id int primary key,
+  name varchar(80) not null,
+  phone varchar(20)
+);
+
+create table authors (
+  id int primary key,
+  name varchar(80) not null
+);
+
+create table books (
+  id int primary key,
+  title varchar(200) not null,
+  isbn varchar(13) unique
+);
+
+create table book_authors (
+  book_id int not null references books(id),
+  author_id int not null references authors(id),
+  primary key (book_id, author_id)
+);
+
+create table copies (
+  id int primary key,
+  book_id int not null references books(id),
+  shelf varchar(20)
+);
+
+create table loans (
+  id int primary key,
+  copy_id int not null references copies(id),
+  member_id int not null references members(id),
+  borrowed_on date not null,
+  due_on date not null,
+  returned_on date
+);
+
+create table fines (
+  id int primary key,
+  loan_id int not null unique references loans(id),
+  amount numeric(8,2) not null,
+  paid boolean default false
+);</code></pre>
+</div>
+
+<h2>ER diagram for a hospital management system</h2>
+<p>A hospital system is built around the appointment, which links one patient to one doctor at one time. Prescriptions and the bill both belong to an appointment, not directly to the patient.</p>
+<div class="er" data-name="Hospital management system">
+<pre><code>create table departments (
+  id int primary key,
+  name varchar(80) not null
+);
+
+create table doctors (
+  id int primary key,
+  department_id int not null references departments(id),
+  name varchar(80) not null,
+  speciality varchar(80)
+);
+
+create table patients (
+  id int primary key,
+  name varchar(80) not null,
+  date_of_birth date,
+  phone varchar(20)
+);
+
+create table appointments (
+  id int primary key,
+  patient_id int not null references patients(id),
+  doctor_id int not null references doctors(id),
+  starts_at timestamp not null
+);
+
+create table prescriptions (
+  id int primary key,
+  appointment_id int not null references appointments(id),
+  notes text
+);
+
+create table medicines (
+  id int primary key,
+  name varchar(120) not null
+);
+
+create table prescription_items (
+  prescription_id int not null references prescriptions(id),
+  medicine_id int not null references medicines(id),
+  dose varchar(40) not null,
+  primary key (prescription_id, medicine_id)
+);
+
+create table bills (
+  id int primary key,
+  appointment_id int not null unique references appointments(id),
+  amount numeric(10,2) not null,
+  paid boolean default false
+);</code></pre>
+</div>
+
+<h2>ER diagram for a college management system</h2>
+<p>A college system has five tables: departments, teachers, students, courses and enrolments. Enrolments is the third table that a many-to-many link needs, and it’s also where the grade belongs, because a grade is about one student in one course.</p>
+<div class="er" data-name="College management system">
+<pre><code>create table departments (
+  id int primary key,
+  name varchar(80) not null
+);
+
+create table teachers (
+  id int primary key,
+  department_id int not null references departments(id),
+  name varchar(80) not null
+);
+
+create table students (
+  id int primary key,
+  department_id int not null references departments(id),
+  roll_no varchar(20) not null unique,
+  name varchar(80) not null
+);
+
+create table courses (
+  id int primary key,
+  teacher_id int references teachers(id),
+  title varchar(120) not null,
+  credits int not null
+);
+
+create table enrolments (
+  student_id int not null references students(id),
+  course_id int not null references courses(id),
+  grade varchar(2),
+  primary key (student_id, course_id)
+);</code></pre>
+</div>
+
+<h2>ER diagram for a bank management system</h2>
+<p>A bank system must allow joint accounts, so customers and accounts are many to many. The table <strong>account holders</strong> joins them. Each account belongs to one branch, and transactions and cards belong to an account.</p>
+<div class="er" data-name="Bank management system">
+<pre><code>create table branches (
+  id int primary key,
+  name varchar(80) not null,
+  ifsc char(11) not null unique
+);
+
+create table customers (
+  id int primary key,
+  name varchar(80) not null,
+  phone varchar(20) not null
+);
+
+create table accounts (
+  id int primary key,
+  branch_id int not null references branches(id),
+  account_no varchar(20) not null unique,
+  kind varchar(20) not null,
+  balance numeric(14,2) not null default 0
+);
+
+create table account_holders (
+  account_id int not null references accounts(id),
+  customer_id int not null references customers(id),
+  primary key (account_id, customer_id)
+);
+
+create table transactions (
+  id int primary key,
+  account_id int not null references accounts(id),
+  amount numeric(14,2) not null,
+  made_at timestamp not null
+);
+
+create table cards (
+  id int primary key,
+  account_id int not null references accounts(id),
+  last_four char(4) not null,
+  expires_on date not null
+);
+
+create table loans (
+  id int primary key,
+  customer_id int not null references customers(id),
+  branch_id int not null references branches(id),
+  amount numeric(14,2) not null,
+  rate numeric(5,2) not null
+);</code></pre>
+</div>
+
+<h2>ER diagram for an online shopping system</h2>
+<p>An online shop needs customers, addresses, categories, products, orders, order items and payments. Notice that <strong>order items</strong> keeps its own price. If you read the price from the product, old orders change when you change a price.</p>
+<div class="er" data-name="Online shopping system">
+<pre><code>create table customers (
+  id bigint primary key,
+  name text not null,
+  email text not null unique,
+  created_at timestamptz default now()
+);
+
+create table addresses (
+  id bigint primary key,
+  customer_id bigint not null references customers(id),
+  city text not null,
+  postal_code text
+);
+
+create table categories (
+  id bigint primary key,
+  name text not null
+);
+
+create table products (
+  id bigint primary key,
+  category_id bigint references categories(id),
+  name text not null,
+  price numeric(10,2) not null,
+  stock int not null default 0
+);
+
+create table orders (
+  id bigint primary key,
+  customer_id bigint not null references customers(id),
+  address_id bigint references addresses(id),
+  status text not null default 'new',
+  placed_at timestamptz default now()
+);
+
+create table order_items (
+  order_id bigint not null references orders(id),
+  product_id bigint not null references products(id),
+  quantity int not null,
+  price numeric(10,2) not null,
+  primary key (order_id, product_id)
+);
+
+create table payments (
+  id bigint primary key,
+  order_id bigint not null unique references orders(id),
+  amount numeric(10,2) not null,
+  paid_at timestamptz
+);</code></pre>
+</div>
+
+<h2>How do you draw an ER diagram?</h2>
+<p>Start with the nouns, then the links, then the facts. It works the same on paper and in a tool.</p>
+<ol class="steps">
+<li><strong>List the things</strong><p>Write one sentence about your system and mark its nouns. “A <em>member</em> borrows a <em>copy</em> of a <em>book</em>.”</p></li>
+<li><strong>Link them</strong><p>The verbs are your relationships. For each one ask “how many?” in both directions.</p></li>
+<li><strong>Add the facts</strong><p>Give each thing the attributes you need, and one that is unique, the primary key.</p></li>
+<li><strong>Split many-to-many links</strong><p>Put a table in the middle, such as enrolments.</p></li>
+<li><strong>Look for repeats</strong><p>If the same fact is in two places, keep it in one.</p></li>
+</ol>
+<p>Do you already have a database? Then skip the drawing. The <a href="/er-diagram-generator">ER diagram generator</a> made every diagram on this page from the SQL under it.</p>
+
+<h2 id="questions">Common questions about ER diagrams</h2>
+<h3>How do you show a foreign key in an ER diagram?</h3>
+<p>In crow’s foot style, write FK next to the column and draw a line to the table it points at. In Chen notation you don’t write foreign keys at all, because the diamond already shows the link.</p>
+<h3>What is the difference between an ER diagram and a schema?</h3>
+<p>An ER diagram is a picture that people read. A schema is the exact definition the database uses, with every column type and rule, usually written in SQL. You can make either one from the other.</p>
+<h3>What is a weak entity?</h3>
+<p>A weak entity can’t be told apart by its own facts. Room 101 exists in many hotels, so it needs the hotel’s key as well. It is drawn as a double rectangle.</p>
+<h3>Can I make an ER diagram from SQL?</h3>
+<p>Yes. A generator reads the CREATE TABLE statements and draws a box for each table and a line for each foreign key. Tables without foreign keys show up without lines.</p>
+<h3>Can AI draw an ER diagram for me?</h3>
+<p>Yes, but check it. Ask for the CREATE TABLE statements, not a picture, then draw the diagram from those. That way the picture matches what the database really does.</p>

@@ -1,0 +1,91 @@
+<!--
+title: Cross-site scripting (XSS): what it is, with examples and fixes
+description: Cross-site scripting (XSS) explained in plain words: the three types, an example we ran in a real browser, and how to stop it in React, Next.js and plain HTML.
+date: 2026-12-28
+author: Jatin Sahni
+tool: breach-check
+answer: Cross-site scripting (XSS) is a security hole that lets an attacker run their own JavaScript on your website, in your visitors’ browsers. It happens when a site shows text from a user without making it harmless first. You stop it by escaping that text and by setting a Content-Security-Policy.
+offer: See if your site has the headers and safe cookies that limit an XSS attack.
+button: Check my website
+related: security-headers, env-file
+-->
+<h2>What is cross-site scripting?</h2>
+<p>Cross-site scripting is an attack where someone gets their code to run on a website that isn’t theirs. The browser trusts the code because it came from your site, so the code can do whatever your own code can.</p>
+<p>Say your shop lets people leave reviews. A normal visitor types “Great kurta, fast delivery”. An attacker types a piece of code instead. If your site prints reviews exactly as typed, that code runs for everyone who opens the page.</p>
+<p><a href="https://community.owasp.org/attacks/xss/">OWASP</a>, the group behind the best-known list of web security risks, describes it as a kind of injection: harmful scripts put into a trusted website. In MITRE’s 2025 list of the 25 most dangerous software weaknesses, cross-site scripting is <a href="https://cwe.mitre.org/top25/archive/2025/2025_key_insights.html">number one</a>.</p>
+
+<h2>What is the full form of XSS?</h2>
+<p>XSS stands for cross-site scripting. It is written with an X because CSS was already taken by Cascading Style Sheets, the language that styles web pages.</p>
+
+<h2>What can an attacker do with XSS?</h2>
+<p>An attacker can do almost anything the visitor can do on your site while they are signed in. The most common results are:</p>
+<ul>
+<li><strong>Taking over an account</strong> by stealing the cookie that keeps the person signed in.</li>
+<li><strong>Acting as the visitor</strong>: changing an address, placing an order, sending a message.</li>
+<li><strong>Showing a fake sign-in or payment form</strong> on your real address.</li>
+<li><strong>Reaching your admin panel</strong>, when the code waits in a support message that your own team opens.</li>
+</ul>
+
+<h2>What are the types of XSS?</h2>
+<p>There are three main types: stored, reflected and DOM-based. They differ in where the attacker’s code sits before it runs.</p>
+<div class="tbl"><table>
+<thead><tr><th>Type</th><th>Where the code waits</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><strong>Stored XSS</strong></td><td>In your database</td><td>A review or profile name that runs for every visitor</td></tr>
+<tr><td><strong>Reflected XSS</strong></td><td>In a link</td><td>A search page that prints the search words back, opened from a link in an email</td></tr>
+<tr><td><strong>DOM-based XSS</strong></td><td>In the page’s own JavaScript</td><td>A script that reads the address bar and writes it into the page</td></tr>
+</tbody></table></div>
+<p>Stored XSS usually hurts most, because nobody has to click a special link.</p>
+
+<h2>What does an XSS attack look like?</h2>
+<p>It often looks like a broken picture. This line asks for an image that doesn’t exist, and gives the browser code to run when it fails:</p>
+<pre><code>&lt;img src=x onerror="alert('XSS')"&gt;</code></pre>
+<p>We tried three common test strings in Chromium 159 on 28 December 2026, putting each one into a page in three ways:</p>
+<div class="tbl"><table>
+<thead><tr><th>Test text</th><th>Printed by the server</th><th>Set with <code>innerHTML</code></th><th>Set with <code>textContent</code></th></tr></thead>
+<tbody>
+<tr><td><code>&lt;script&gt;</code></td><td><strong>Ran</strong></td><td>Did not run</td><td>Did not run</td></tr>
+<tr><td><code>&lt;img onerror&gt;</code></td><td><strong>Ran</strong></td><td><strong>Ran</strong></td><td>Did not run</td></tr>
+<tr><td><code>&lt;svg onload&gt;</code></td><td><strong>Ran</strong></td><td>Did not run</td><td>Did not run</td></tr>
+</tbody></table></div>
+<p>Two lessons. Testing only with a <code>&lt;script&gt;</code> tag can make a page look safe when it isn’t. And <code>textContent</code> stopped all three, because it treats everything as plain text.</p>
+
+<h2>How do you prevent cross-site scripting?</h2>
+<p>Show user text as text, never as HTML, and add a second layer for the day someone forgets. In order of importance:</p>
+<ol class="steps">
+<li><strong>Let your framework escape text</strong><p>React, Vue, Angular and Svelte do it by default. In plain JavaScript, use <code>textContent</code> in place of <code>innerHTML</code>.</p></li>
+<li><strong>Look for the ways around it</strong><p>Search your code for <code>dangerouslySetInnerHTML</code>, <code>v-html</code>, <code>{@html</code>, <code>innerHTML</code> and <code>|safe</code>. Each one switches the protection off.</p></li>
+<li><strong>Clean HTML you must keep</strong><p>If people can write formatted posts, run them through a library made for it, such as <a href="https://github.com/cure53/DOMPurify">DOMPurify</a>. Don’t write your own filter.</p></li>
+<li><strong>Check links people give you</strong><p>Allow only addresses that start with <code>https://</code> or <code>http://</code>. A link can also start with <code>javascript:</code>, and then a click runs code.</p></li>
+<li><strong>Send a Content-Security-Policy</strong><p>This header tells the browser which scripts may run. In our test, <code>script-src 'self'</code> stopped the image attack. Adding <code>'unsafe-inline'</code> let it through again.</p></li>
+<li><strong>Mark sign-in cookies HttpOnly</strong><p>JavaScript then can’t read them. In our test, <code>document.cookie</code> showed the ordinary cookie and not the HttpOnly one.</p></li>
+</ol>
+<p>Our guide to <a href="/blog/security-headers">security headers</a> has the settings for steps 5 and 6 to copy.</p>
+
+<h2>Is React safe from XSS?</h2>
+<p>Mostly. React escapes any text you put in curly braces, but <code>dangerouslySetInnerHTML</code> turns that off. We gave React 19.3 the same image attack both ways:</p>
+<pre><code>&lt;p&gt;{review}&lt;/p&gt;
+// becomes: &amp;lt;img src=x onerror=&amp;quot;alert(1)&amp;quot;&amp;gt;  shown as text, safe
+
+&lt;p dangerouslySetInnerHTML={{ __html: review }} /&gt;
+// becomes: &lt;img src=x onerror="alert(1)"&gt;  the code runs</code></pre>
+<p>React also blocked a <code>javascript:</code> link in the same test. Next.js uses React, so the same is true there.</p>
+
+<h2>Does AI-written code have XSS holes?</h2>
+<p>Often, unless you ask for the protection. Veracode tests AI models on coding tasks where a security mistake is possible. In its <a href="https://www.veracode.com/blog/2026-genai-code-security-report-ai-risk">July 2026 report</a>, the code was safe from cross-site scripting in only 15% of those tasks. For SQL injection it was 83%.</p>
+<p>So don’t assume. Ask your AI tool this, then check its answer against the list above:</p>
+<pre><code>Find every place where text from a user, a URL or the database is put into a page as HTML.
+For each one, tell me the file and line, and whether the text is escaped.
+Fix the ones that are not, without adding a filter you wrote yourself.</code></pre>
+
+<h2 id="questions">Common questions about XSS</h2>
+<h3>What is the difference between XSS and CSRF?</h3>
+<p>XSS runs the attacker’s code on your site. CSRF (cross-site request forgery) runs nothing on your site: another website makes the visitor’s browser send a request to yours, using the visitor’s own sign-in. XSS is usually worse, because it can also get around CSRF protection.</p>
+<h3>What is the difference between XSS and SQL injection?</h3>
+<p>XSS attacks your visitors through their browser. SQL injection attacks your database through your server. Both start the same way, with text from a user being treated as code.</p>
+<h3>Can HTTPS stop cross-site scripting?</h3>
+<p>No. HTTPS protects data on its way between the browser and your server. With XSS, the harmful code is already part of the page that your server sends.</p>
+<h3>Can a website checker find XSS?</h3>
+<p>A check from the outside can tell you if the second layer is there: a Content-Security-Policy and safe cookies. It takes a look at the code to find the hole itself. Breach Check does the first from your web address, and the second when you connect your GitHub repository.</p>
+<h3>Is it legal to test a website for XSS?</h3>
+<p>Test only your own website, or one whose owner has agreed in writing or runs a bug bounty. In India, getting into someone else’s computer system without permission can be punished under the IT Act, 2000.</p>
