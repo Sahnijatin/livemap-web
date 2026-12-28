@@ -1,0 +1,85 @@
+<!--
+title: What is a .env file, and how do you keep it off GitHub?
+description: What a .env file is, how to make and use one, and how to keep your API keys off GitHub, with what we found when we tested git and a Vite build.
+date: 2026-12-28
+author: Jatin Sahni
+tool: gitignore-generator
+answer: A .env file is a plain text file that holds your app’s settings and secrets, such as API keys and database passwords, one NAME=value per line. It stays on your computer or server. Add it to .gitignore before your first commit, because git keeps every version of a file you have committed.
+offer: Pick what you build with and get a .gitignore that keeps .env files, keys and other clutter out of GitHub.
+button: Make my .gitignore
+related: cross-site-scripting, security-headers
+-->
+<h2>What is a .env file?</h2>
+<p>A .env file (say “dot env”) keeps the values your app needs but your code shouldn’t contain. “Env” is short for environment: your laptop, your test server and your live site can each have their own values, while the code stays the same.</p>
+<pre><code># .env
+DATABASE_URL=postgres://user:password@localhost:5432/shop
+RAZORPAY_KEY_SECRET=your-secret-here
+SITE_NAME="Asha’s Kurtas"</code></pre>
+<p>Each line has a name, an equals sign and a value. Lines that start with <code>#</code> are notes. Use quotes if a value has spaces.</p>
+
+<h2>How do you create and use a .env file?</h2>
+<p>Make a file called exactly <code>.env</code> in the top folder of your project, next to <code>package.json</code> or <code>requirements.txt</code>. Then read the values in your code:</p>
+<div class="tbl"><table>
+<thead><tr><th>You use</th><th>How it is loaded</th><th>How to read a value</th></tr></thead>
+<tbody>
+<tr><td><strong>Next.js</strong></td><td>By itself</td><td><code>process.env.DATABASE_URL</code></td></tr>
+<tr><td><strong>Vite</strong></td><td>By itself</td><td><code>import.meta.env.VITE_SITE_NAME</code></td></tr>
+<tr><td><strong>Node.js</strong></td><td><code>node --env-file=.env app.js</code></td><td><code>process.env.DATABASE_URL</code></td></tr>
+<tr><td><strong>Python</strong></td><td>The <code>python-dotenv</code> package</td><td><code>os.getenv("DATABASE_URL")</code></td></tr>
+</tbody></table></div>
+<p>Restart your app after you change the file. Most tools read it only when they start.</p>
+
+<h2>Should you commit a .env file to GitHub?</h2>
+<p>No. Anyone who can see the repository can then use your keys, and in a public one that is everybody. GitGuardian counted <a href="https://blog.gitguardian.com/the-state-of-secrets-sprawl-2026/">28.65 million new secrets</a> in public GitHub commits in 2025, 34% more than the year before. Commits made with help from Claude Code leaked one 3.2% of the time, against 1.5% for all public commits.</p>
+<p>Commit a file called <code>.env.example</code> instead. It has the names without the values, so a teammate or an AI agent knows what to fill in:</p>
+<pre><code># .env.example
+DATABASE_URL=
+RAZORPAY_KEY_SECRET=
+SITE_NAME=</code></pre>
+
+<h2>How do you add .env to .gitignore?</h2>
+<p>Put these three lines in a file called <code>.gitignore</code> in the top folder of your project, before your first commit:</p>
+<pre><code>.env
+.env.*
+!.env.example</code></pre>
+<p>The last line keeps your example file in. To check that it works, run <code>git check-ignore -v .env</code>. If git prints the matching line, the file is ignored.</p>
+
+<h2>Why is .env still on GitHub after adding it to .gitignore?</h2>
+<p>Because .gitignore only stops new files. Git keeps following a file it already knows. We tried it in an empty repository:</p>
+<div class="tbl"><table>
+<thead><tr><th>What we did</th><th>Is .env in the latest version?</th><th>Is the key in the history?</th></tr></thead>
+<tbody>
+<tr><td>Committed .env by mistake</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Added .env to .gitignore and committed</td><td><strong>Still yes</strong></td><td>Yes</td></tr>
+<tr><td>Ran <code>git rm --cached .env</code> and committed</td><td>No</td><td><strong>Still yes</strong></td></tr>
+</tbody></table></div>
+<p>The last row catches people out. The file is gone from the page you see on GitHub, but the key can still be read in the older commit.</p>
+
+<h2>What should you do if you pushed your API key to GitHub?</h2>
+<p>Change the key first, before you touch git. Once the old key is dead, it doesn’t matter who has it. <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository">GitHub gives the same advice</a>.</p>
+<ol class="steps">
+<li><strong>Make a new key and cancel the old one</strong><p>Do it in the dashboard of the service, such as Razorpay, OpenAI or Supabase.</p></li>
+<li><strong>Look for use you don’t recognise</strong><p>Check that service’s logs and your bill.</p></li>
+<li><strong>Stop following the file</strong><p>Run <code>git rm --cached .env</code>, add <code>.env</code> to .gitignore, and commit. Your own copy stays on your computer.</p></li>
+<li><strong>Put the new key in your host’s settings</strong><p>Vercel, Netlify, Render and others have a page for environment variables.</p></li>
+</ol>
+<p>You can rewrite the history as well, but copies and forks that other people made keep the old key. That’s why changing it comes first.</p>
+
+<h2>Can visitors see the values in a .env file?</h2>
+<p>They can see any value your tool puts into the browser. In Vite those are names that start with <code>VITE_</code>, and in Next.js <a href="https://nextjs.org/docs/app/guides/environment-variables">names that start with <code>NEXT_PUBLIC_</code></a>.</p>
+<p>We built a small Vite app with one of each. The value of <code>VITE_API_KEY</code> was in the finished JavaScript, where anyone can read it. The value of <code>SECRET_KEY</code> was not.</p>
+<div class="callout warn"><span class="t">A common mistake with AI tools</span><p>When a key “doesn’t work” in the browser, an AI agent may fix it by adding <code>VITE_</code> or <code>NEXT_PUBLIC_</code> to its name. That publishes the key. Keep secret keys on the server, and call them from an API route.</p></div>
+
+<h2 id="questions">Common questions about .env files</h2>
+<h3>What is the difference between .env and .env.local?</h3>
+<p>In Next.js and Vite, <code>.env.local</code> is for values on your own computer, and it wins over <code>.env</code> when both have the same name. Keep both out of GitHub if they hold secrets.</p>
+<h3>Is a .env file encrypted?</h3>
+<p>No. It is plain text, so anyone who can open the file can read it. On a live server, use your host’s environment settings instead of uploading the file.</p>
+<h3>Can I send a .env file on WhatsApp or email?</h3>
+<p>Better not. The copy stays in the chat for years. Use a password manager that can share an item, or your host’s team settings.</p>
+<h3>Can Claude Code or Cursor read my .env file?</h3>
+<p>They can read files in your project unless you block it. Keep live keys out of the folder you work in, and use test keys there. In Claude Code you can also deny reading <code>.env</code> in the permission settings.</p>
+<h3>Does a private repository make it safe to commit .env?</h3>
+<p>Safer, but still a bad idea. Everyone you add can read it, now and later, and so can any app you connect. If the repository ever becomes public, so does its history.</p>
+<h3>Do I need a README too?</h3>
+<p>It helps. List the names from <code>.env.example</code> there, so people know what to fill in. The <a href="/readme-generator">README generator</a> has a place for them.</p>
