@@ -1,0 +1,97 @@
+<!--
+title: Claude skills: what they are, how to use them and which to try first
+description: Claude skills explained in plain words: how they work, how to add one to Claude or Claude Code, how to write your own, and 10 good ones for founders.
+date: 2026-12-28
+author: Jatin Sahni
+tool: claude-skills
+answer: A Claude skill is a folder with written instructions that teaches Claude how to do one kind of work your way. Claude reads it only when your request matches, so you don’t have to explain the same thing twice. Skills work in the Claude app, on the free plan too, and in Claude Code.
+offer: Look through 66 free skills by topic, then add the one you want to your project.
+button: Browse Claude skills
+related: env-file, cross-site-scripting
+-->
+<h2>What are Claude skills?</h2>
+<p>Skills are saved know-how for Claude. Each one is a folder with a file called <code>SKILL.md</code> inside. The file says when to use the skill and what to do, step by step. It can come with examples, templates and small scripts.</p>
+<p>Think of the note you would give a new employee: “This is how we write invoices here.” You write it once, and from then on Claude follows it whenever an invoice comes up.</p>
+
+<h2>How do Claude skills work?</h2>
+<p>Claude first sees only the short description of each skill. When your request matches one, it opens the full instructions and follows them. The rest stay closed, so having many skills doesn’t fill up the conversation.</p>
+<p>That makes the description the most important line in a skill. If it’s vague, Claude won’t know when to use it.</p>
+
+<h2>How do you use skills in Claude?</h2>
+<p>In the Claude app, turn on code execution, then turn on the skills you want. <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Anthropic’s guide</a> lists skills for the Free, Pro, Max, Ultra, Team and Enterprise plans.</p>
+<ol class="steps">
+<li><strong>Turn on code execution</strong><p>Go to <span class="ui">Settings</span>, then <span class="ui">Capabilities</span>, and turn on <span class="ui">Code execution and file creation</span>.</p></li>
+<li><strong>Turn on a skill</strong><p>Open your list of skills and switch on the ones you want. Anthropic’s own Excel, Word, PowerPoint and PDF skills come built in.</p></li>
+<li><strong>Just ask</strong><p>“Make a 5-slide deck from these sales numbers” is enough for Claude to pick the PowerPoint skill.</p></li>
+</ol>
+
+<h2>How do you add a skill to Claude Code?</h2>
+<p>Put the skill’s folder in <code>.claude/skills/</code> inside your project, or in <code>~/.claude/skills/</code> to have it in all your projects. The <a href="https://code.claude.com/docs/en/skills">Claude Code docs</a> list every option.</p>
+<p>For a skill that someone shared on GitHub, one command does it:</p>
+<pre><code>npx skills add anthropics/skills --skill frontend-design</code></pre>
+<p>To use it, describe your task as usual, or type a slash and the skill’s name, such as <code>/frontend-design</code>. If you commit the <code>.claude/skills/</code> folder, your whole team gets the same skills.</p>
+
+<h2>What are the best Claude skills for founders?</h2>
+<p>Start with the job that takes most of your week. These 10 are free. On 27 December 2026 we checked that each one is still where its maker keeps it.</p>
+<div class="tbl"><table>
+<thead><tr><th>Skill</th><th>Made by</th><th>What it helps with</th></tr></thead>
+<tbody>
+<tr><td><strong><a href="https://github.com/anthropics/skills/tree/main/skills/frontend-design">Frontend design</a></strong></td><td>Anthropic</td><td>Pages that look less like a template</td></tr>
+<tr><td><strong><a href="https://github.com/obra/superpowers/tree/main/skills/brainstorming">Brainstorming</a></strong></td><td>Jesse Vincent</td><td>Agreeing on what to build before any code is written</td></tr>
+<tr><td><strong><a href="https://github.com/obra/superpowers/tree/main/skills/verification-before-completion">Verification before completion</a></strong></td><td>Jesse Vincent</td><td>Making Claude run the checks before it says “done”</td></tr>
+<tr><td><strong><a href="https://github.com/anthropics/skills/tree/main/skills/webapp-testing">Web app testing</a></strong></td><td>Anthropic</td><td>Clicking through your app in a real browser</td></tr>
+<tr><td><strong>Security review</strong></td><td>Sentry</td><td>Finding common holes in your code</td></tr>
+<tr><td><strong>Supabase</strong></td><td>Supabase</td><td>Sign-in, storage and who can read each table</td></tr>
+<tr><td><strong>Stripe best practices</strong></td><td>Stripe</td><td>Payments, subscriptions and tax</td></tr>
+<tr><td><strong>SEO audit</strong></td><td>Corey Haines</td><td>Why a page doesn’t rank</td></tr>
+<tr><td><strong>Copywriting</strong></td><td>Corey Haines</td><td>Home, landing and pricing pages</td></tr>
+<tr><td><strong><a href="https://github.com/anthropics/skills/tree/main/skills/xlsx">Spreadsheets</a></strong></td><td>Anthropic</td><td>Excel and CSV files, formulas included</td></tr>
+</tbody></table></div>
+<p>All 10, and 56 more, are in our <a href="/claude-skills">Claude skills library</a>. You can search it by topic.</p>
+
+<h2>How do you make your own Claude skill?</h2>
+<p>Write one file. This is a complete skill for replying to customers. Save it as <code>.claude/skills/customer-reply/SKILL.md</code>:</p>
+<pre><code>---
+name: customer-reply
+description: Writes replies to customer emails and WhatsApp messages for our shop. Use when I paste a message from a customer.
+---
+
+# Customer reply
+
+1. Reply in the language the customer used. Hindi, English and Hinglish are all fine.
+2. Answer their question in the first sentence.
+3. If it is about a late order, say sorry once and ask for the order number if it is missing.
+4. Never promise a refund or a delivery date. Say our team will confirm it.
+5. Keep it under 80 words and sign off as "Team Asha's Kurtas".</code></pre>
+<p>Test it by pasting a real message. If Claude doesn’t pick up the skill, make the description more exact: say what it does and when to use it. Keep the file under 500 lines, and move long reference material to a second file in the same folder.</p>
+
+<h2>Are Claude skills safe?</h2>
+<p>Only as safe as the person who wrote them. A skill can tell Claude to run commands and can bring its own scripts, so treat it like a program you download. Of the 66 skills in our library, 19 include scripts.</p>
+<ul>
+<li>Prefer skills from makers you know, such as Anthropic, Vercel or Supabase.</li>
+<li>Read <code>SKILL.md</code> before you install it. It’s plain text.</li>
+<li>Look inside any script, above all for web addresses it sends data to.</li>
+<li>Keep your <a href="/blog/env-file">.env file</a> and live keys out of a project where you try new skills.</li>
+</ul>
+
+<h2>What is the difference between skills, CLAUDE.md and MCP?</h2>
+<p>A skill is know-how Claude uses when it’s needed, <code>CLAUDE.md</code> is what it should always know, and MCP connects it to other apps.</p>
+<div class="tbl"><table>
+<thead><tr><th></th><th>What it holds</th><th>When Claude uses it</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><strong>Skill</strong></td><td>How to do one kind of work</td><td>When the task matches</td><td>How we write release notes</td></tr>
+<tr><td><strong>CLAUDE.md</strong></td><td>Facts and rules about a project</td><td>In every session in that project</td><td>“We use pnpm, not npm”</td></tr>
+<tr><td><strong>MCP server</strong></td><td>A connection to an app or its data</td><td>When it needs that app</td><td>Read our Notion pages</td></tr>
+</tbody></table></div>
+
+<h2 id="questions">Common questions about Claude skills</h2>
+<h3>Are Claude skills free?</h3>
+<p>Yes. Skills themselves cost nothing, and Anthropic’s guide lists them for the Free plan. Using one still counts towards your plan’s normal usage limits.</p>
+<h3>Where are Claude skills stored?</h3>
+<p>In Claude Code they are folders: <code>.claude/skills/</code> in a project, or <code>~/.claude/skills/</code> for all your projects. In the Claude app they are in your account’s list of skills.</p>
+<h3>What is the difference between a skill and a prompt?</h3>
+<p>You paste a prompt each time. A skill is saved, and Claude opens it by itself when it fits. If you’ve pasted the same prompt three times, make it a skill.</p>
+<h3>Do Claude skills work in other AI tools?</h3>
+<p>Often. The format is an open standard called Agent Skills, and other coding tools can read it too. Parts made only for Claude Code may be ignored there.</p>
+<h3>How many skills should I add?</h3>
+<p>Start with two or three. When several skills cover the same job, Claude can pick the wrong one.</p>

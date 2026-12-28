@@ -1,0 +1,82 @@
+<!--
+title: “Your connection is not private”: what it means and how to fix it
+description: What the “Your connection is not private” warning means, what each error code says, and how to fix it as a visitor or as the owner of the website.
+date: 2026-12-28
+author: Jatin Sahni
+tool: breach-check
+answer: “Your connection is not private” means your browser could not confirm the website’s SSL certificate. As a visitor, check your phone or computer’s date and time, then try another network. If it is your own website, the certificate has usually expired or doesn’t cover the address.
+offer: Is it your website? Type its address to see if browsers trust the certificate, and the day it ends.
+button: Check my certificate
+related: security-headers, cross-site-scripting
+-->
+<h2>What does “Your connection is not private” mean?</h2>
+<p>It means the browser could not make sure it’s talking to the real website, so it stopped before sending anything. Every secure website shows an SSL certificate, which works like an ID card. The warning appears when that card has expired, carries another name, or comes from an issuer the browser doesn’t know.</p>
+<p>It doesn’t always mean an attack. But until you know the reason, don’t type a password, OTP or card number on that page.</p>
+
+<h2>What does the error code mean?</h2>
+<p>The small code under the message tells you the reason. In Chrome it starts with <code>NET::ERR_CERT</code>.</p>
+<div class="tbl"><table>
+<thead><tr><th>Code</th><th>What it means</th><th>Who can fix it</th></tr></thead>
+<tbody>
+<tr><td><code>NET::ERR_CERT_DATE_INVALID</code></td><td>The certificate has expired, or your device’s clock is wrong</td><td>You, if the clock is wrong. Otherwise the website’s owner</td></tr>
+<tr><td><code>NET::ERR_CERT_AUTHORITY_INVALID</code></td><td>The browser doesn’t trust who issued the certificate</td><td>Usually the owner. Sometimes your antivirus or office network causes it</td></tr>
+<tr><td><code>NET::ERR_CERT_COMMON_NAME_INVALID</code></td><td>The certificate is for a different address</td><td>The owner</td></tr>
+<tr><td><code>NET::ERR_CERT_REVOKED</code></td><td>The issuer cancelled the certificate</td><td>The owner</td></tr>
+</tbody></table></div>
+<p>Safari says “This Connection Is Not Private”, and Firefox says “Warning: Potential Security Risk Ahead”. The cause is the same.</p>
+
+<h2>How do you fix it as a visitor?</h2>
+<p>Start with the clock, because it’s the quickest thing to rule out. These steps are based on <a href="https://support.google.com/chrome/answer/95669">Google’s own help page</a>.</p>
+<ol class="steps">
+<li><strong>Check the date and time</strong><p>Set your phone or computer to automatic date and time, then reload the page.</p></li>
+<li><strong>Finish signing in to the Wi-Fi</strong><p>At an airport, café or hotel, open <code>http://example.com</code>. If a sign-in page appears, use it, then try again.</p></li>
+<li><strong>Try another network</strong><p>Switch from Wi-Fi to mobile data. If the site opens, the Wi-Fi was the problem.</p></li>
+<li><strong>Open a private window</strong><p>If the site works there, one of your browser extensions is causing it. Turn them off one at a time.</p></li>
+<li><strong>Update your browser and your device</strong><p>Old software doesn’t know newer certificate issuers.</p></li>
+<li><strong>Look at your antivirus</strong><p>Some antivirus programs read secure traffic, often under the name “HTTPS scanning”. Turn that off to test, then turn it back on.</p></li>
+</ol>
+<p>Does only one website show the warning while others open normally? Then the problem is most likely on their side. Tell them, and come back later.</p>
+
+<h2>How do you fix it on your own website?</h2>
+<p>Find out what is wrong with the certificate first, because each cause has a different fix.</p>
+<div class="tbl"><table>
+<thead><tr><th>Cause</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td><strong>It expired</strong></td><td>Renew it, then find out why it didn’t renew by itself</td></tr>
+<tr><td><strong>It covers only one address</strong></td><td>Get one for both <code>yoursite.com</code> and <code>www.yoursite.com</code>, and for each subdomain you use</td></tr>
+<tr><td><strong>You just moved your domain</strong></td><td>Check that your DNS points at the new host, then wait for it to issue a certificate. It often takes minutes, and can take a day</td></tr>
+<tr><td><strong>A part of it is missing</strong></td><td>Install the full chain file your issuer gave you, not only your own certificate. The site may open on a laptop and fail on some phones</td></tr>
+<tr><td><strong>You made it yourself</strong></td><td>Replace it with one from a public issuer. Let’s Encrypt is free</td></tr>
+</tbody></table></div>
+<p>We tested the last one: a home-made certificate on a local server, opened in Chromium 159, gave <code>ERR_CERT_AUTHORITY_INVALID</code>. It was well within its dates. Browsers trust only the issuers on their list.</p>
+<p>If you use Vercel, Netlify, Cloudflare or a similar host, the certificate is made and renewed for you. When it fails there, the cause is nearly always the DNS settings.</p>
+
+<h2>Why do SSL certificates expire so quickly now?</h2>
+<p>The rules changed. Since 15 March 2026 a new public certificate can last <a href="https://www.digicert.com/faq/tls-ssl-certificate-validity">200 days at most</a>, down from 398, and the limit keeps falling.</p>
+<div class="tbl"><table>
+<thead><tr><th>Issued from</th><th>Longest life</th></tr></thead>
+<tbody>
+<tr><td>Before 15 March 2026</td><td>398 days</td></tr>
+<tr><td>15 March 2026</td><td>200 days</td></tr>
+<tr><td>15 March 2027</td><td>100 days</td></tr>
+<tr><td>15 March 2029</td><td>47 days</td></tr>
+</tbody></table></div>
+<p>Let’s Encrypt moves sooner. Its normal certificates go from 90 days to <a href="https://letsencrypt.org/2025/12/02/from-90-to-45">64 days on 10 February 2027 and 45 days on 16 February 2028</a>. It also <a href="https://letsencrypt.org/2025/06/26/expiration-notification-service-has-ended">stopped sending reminder emails</a> in June 2025.</p>
+<p>So a yearly calendar reminder is no longer enough. Set up automatic renewal, and check the end date from time to time.</p>
+
+<h2>How do you check when an SSL certificate expires?</h2>
+<p>Type your address into the box on this page, or use a terminal:</p>
+<pre><code>echo | openssl s_client -connect yourwebsite.com:443 -servername yourwebsite.com 2>/dev/null | openssl x509 -noout -dates -issuer</code></pre>
+<p>The line that starts with <code>notAfter</code> is the day it ends. In Chrome, click the icon to the left of the address, then <span class="ui">Connection is secure</span>, then <span class="ui">Certificate is valid</span>.</p>
+
+<h2 id="questions">Common questions</h2>
+<h3>Is it safe to click “Proceed anyway”?</h3>
+<p>Only on a site you run yourself, such as a test server. On any other site, someone on the same network could read what you type. Never do it on a bank, shopping or email site.</p>
+<h3>Why do I see it on every website?</h3>
+<p>Then the problem is on your side. A wrong date is the most common cause, followed by Wi-Fi that wants you to sign in and antivirus that reads secure traffic.</p>
+<h3>Why does the warning appear only on my phone?</h3>
+<p>If the site opens on a laptop, the website may be missing a part of its certificate that some phones don’t fetch by themselves. A wrong date or very old software on the phone can also cause it.</p>
+<h3>Does an SSL certificate mean a website is safe?</h3>
+<p>No. It means the connection is private and the address is real. A fake shop can have a valid certificate too, so check the spelling of the address before you pay.</p>
+<h3>Do I need to pay for an SSL certificate?</h3>
+<p>Most websites don’t. Let’s Encrypt issues free ones, and most hosts include them. Free and paid certificates encrypt the connection equally well.</p>

@@ -165,6 +165,13 @@ updated: 2026-12-27
   $('code').addEventListener('click', function () { count('Breach Check: connect GitHub'); });
   $('up').addEventListener('click', function () { form.scrollIntoView({ block: 'center', behavior: smooth }); box.focus({ preventScroll: true }); });
 
+  // A guide in the blog asks for the address too, and leaves it in this tab for us: start with it.
+  try {
+    var from = sessionStorage.getItem('livemap:check');
+    sessionStorage.removeItem('livemap:check');
+    if (from) { box.value = from; button.click(); }
+  } catch (e) { /* they type it here */ }
+
   // The picture follows the light or dark switch.
   var pics = [].slice.call(document.querySelectorAll('.see [data-dark]')).map(function (el) { var a = el.tagName === 'SOURCE' ? 'srcset' : 'src'; return { el: el, a: a, light: el.getAttribute(a), dark: el.dataset.dark }; });
   function paint() { var d = document.documentElement.dataset.theme === 'dark'; pics.forEach(function (p) { p.el.setAttribute(p.a, d ? p.dark : p.light); }); }
