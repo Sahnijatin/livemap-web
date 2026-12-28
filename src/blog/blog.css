@@ -8,7 +8,8 @@
 .posts a:hover h2{color:var(--link)}
 .posts p{font-size:16px;line-height:1.6;color:var(--ink2);margin-top:8px;max-width:640px}
 .when{font-size:14px;line-height:1.7;color:var(--ink3)}
-.none{margin-top:44px;border-top:1px solid var(--line);padding-top:24px;color:var(--ink2);line-height:1.6}
+.none{margin-top:32px;color:var(--ink2);line-height:1.6}
+.none+.posts{margin-top:24px}
 .post{display:grid;grid-template-columns:minmax(0,720px) 220px;gap:72px;justify-content:center;max-width:1160px;margin:0 auto;padding:0 32px}
 .post .doc{padding-top:52px}
 .post .when{margin-top:18px}
