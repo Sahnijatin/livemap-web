@@ -48,24 +48,24 @@ updated: 2026-12-28
 .found strong{display:block;color:var(--ink);font-weight:600;font-size:16px;line-height:1.4}
 .found label span span{display:block;font-size:14.5px;line-height:1.5;color:var(--ink2)}
 .found label .for{color:var(--ink3)}
-.bar{position:fixed;z-index:20;left:50%;bottom:20px;transform:translateX(-50%);width:min(720px,calc(100vw - 32px));display:flex;align-items:center;gap:16px;padding:12px 12px 12px 22px;border-radius:20px;background:var(--surface);border:1px solid var(--line);box-shadow:0 12px 40px rgba(0,0,0,.18)}
-.bar div{flex:1;min-width:0}
-.doc .bar p,.bar p{margin:0;font-size:14px;line-height:1.4;color:var(--ink3)}
-.bar .n{color:var(--ink);font-weight:600;font-size:16px}
-.bar button.text{background:none;border:0;padding:0;font:inherit;color:var(--ink2);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.bar .btn{white-space:nowrap}
+.picks{position:fixed;z-index:20;left:50%;bottom:20px;transform:translateX(-50%);width:min(720px,calc(100vw - 32px));display:flex;align-items:center;gap:16px;padding:12px 12px 12px 22px;border-radius:20px;background:var(--surface);border:1px solid var(--line);box-shadow:0 12px 40px rgba(0,0,0,.18)}
+.picks div{flex:1;min-width:0}
+.doc .picks p,.picks p{margin:0;font-size:14px;line-height:1.4;color:var(--ink3)}
+.picks .n{color:var(--ink);font-weight:600;font-size:16px}
+.picks button.text{background:none;border:0;padding:0;font:inherit;color:var(--ink2);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.picks .btn{white-space:nowrap}
 body.picking .land{padding-bottom:200px}
 .land .read pre{white-space:pre-wrap;padding-right:84px}
 .more{margin-top:16px;height:44px}
 .land .none{margin-top:40px}
-.land [hidden],.bar[hidden]{display:none}
+.land [hidden],.picks[hidden]{display:none}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:32px}
 .doc .steps h3{margin:0;font-size:19px}
 .doc .steps p{margin-top:8px}
 .two .start{margin-top:32px;font-size:16px;padding:14px 24px}
 @media (max-width:1000px){.doc .topic ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){.steps{grid-template-columns:minmax(0,1fr);gap:24px}}
-@media (max-width:640px){.found{padding:24px 18px}.doc .found>ul{grid-template-columns:minmax(0,1fr)}.bar{flex-direction:column;align-items:stretch;gap:10px;bottom:12px;padding:14px 16px}.bar .btn{height:48px}.doc .topic ul{grid-template-columns:minmax(0,1fr);gap:12px}.topic{margin-top:44px}.doc .skill{padding:20px 18px}.chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px;padding:2px 20px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{height:44px;flex:none}
+@media (max-width:640px){.found{padding:24px 18px}.doc .found>ul{grid-template-columns:minmax(0,1fr)}.picks{flex-direction:column;align-items:stretch;gap:10px;bottom:12px;padding:14px 16px}.picks .btn{height:48px}.doc .topic ul{grid-template-columns:minmax(0,1fr);gap:12px}.topic{margin-top:44px}.doc .skill{padding:20px 18px}.chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px;padding:2px 20px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{height:44px;flex:none}
 .skill .btn{height:44px}.skill summary{min-height:32px;line-height:32px}.more,.two .start{width:100%}}
 </style>
 <main id="main" class="doc land">
@@ -1402,7 +1402,7 @@ body.picking .land{padding-bottom:200px}
     <p class="fine">LiveMap is not part of Anthropic, and the makers listed here don’t endorse it. Claude is Anthropic’s trademark. Updated <time datetime="%UPDATED%">%UPDATED_HUMAN%</time>.</p>
   </article>
 </main>
-<section class="bar" id="bar" aria-label="Your picks" hidden>
+<section class="picks" id="bar" aria-label="Your picks" hidden>
   <div><p class="n" id="n" role="status"></p><p id="step"></p></div>
   <a class="btn solid" id="go" href="https://app.livemap.in/add-skill">Sign up free to use them</a>
 </section>
