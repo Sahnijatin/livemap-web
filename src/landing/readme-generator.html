@@ -1,0 +1,212 @@
+<!--
+title: Free README Generator for GitHub Projects and Profiles
+description: Make a README.md for your project or your GitHub profile. Type a public GitHub address and most of it is filled in for you. Copy or download, no sign-up.
+name: README generator
+category: DeveloperApplication
+updated: 2026-12-27
+-->
+<link rel="stylesheet" href="/landing/files.css?v=%VERSION%">
+<main id="main" class="doc land files">
+  <section class="hero">
+    <h1>Free README generator for GitHub</h1>
+    <p class="lead">Type your GitHub address and we fill in most of it: how to install, how to start it and what it’s built with. Add the rest in your own words.</p>
+  </section>
+
+  <form id="fill" class="fill" novalidate>
+    <div class="picks" id="kind" role="radiogroup" aria-label="What is the README for?">
+      <label class="pick"><input type="radio" name="kind" value="project" checked><span>For a project</span></label>
+      <label class="pick"><input type="radio" name="kind" value="profile"><span>For my GitHub profile</span></label>
+    </div>
+    <div class="field">
+      <label for="repo" id="ask"></label>
+      <div class="ask">
+        <input id="repo" type="text" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="300">
+        <button class="btn line" type="submit">Fill it in</button>
+      </div>
+    </div>
+    <p class="fine">Public pages only. Your browser asks GitHub directly, and what you type stays in your browser.</p>
+    <div id="message" class="message" role="status" hidden></div>
+  </form>
+
+  <section class="maker" aria-label="Write your README">
+    <div>
+      <noscript><p>The generator needs JavaScript.</p></noscript>
+      <form id="project" class="fields" novalidate>
+        <div class="field"><label for="p-name">Project name</label><input id="p-name" type="text" placeholder="Chai Counter"></div>
+        <div class="field"><label for="p-what">What is it, in one sentence?</label><input id="p-what" type="text" placeholder="Counts how many cups your team drinks"></div>
+        <div class="field"><label for="p-features">What can people do with it?</label><p class="hint" id="h1">One per line</p><textarea id="p-features" aria-describedby="h1" placeholder="Add a cup with one tap&#10;See who drinks the most"></textarea></div>
+        <div class="pair">
+          <div class="field"><label for="p-live">Live address</label><input id="p-live" type="text" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="chaicounter.in"></div>
+          <div class="field"><label for="p-shot">Screenshot address</label><input id="p-shot" type="text" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="https://…/screenshot.png"></div>
+        </div>
+        <div class="field"><label for="p-clone">Repository address</label><input id="p-clone" type="text" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="https://github.com/you/chai-counter.git"></div>
+        <div class="field"><label for="p-needs">What do you need first?</label><input id="p-needs" type="text" placeholder="Node.js, pnpm"></div>
+        <div class="pair">
+          <div class="field"><label for="p-install">Commands to install</label><textarea id="p-install" class="code" autocapitalize="none" spellcheck="false" placeholder="npm install"></textarea></div>
+          <div class="field"><label for="p-run">Commands to start</label><textarea id="p-run" class="code" autocapitalize="none" spellcheck="false" placeholder="npm run dev"></textarea></div>
+        </div>
+        <div class="field"><label for="p-env">Settings it needs</label><p class="hint" id="h2">Names only, one per line. Anything after = is left out.</p><textarea id="p-env" class="code" aria-describedby="h2" autocapitalize="none" spellcheck="false" placeholder="DATABASE_URL"></textarea></div>
+        <div class="pair">
+          <div class="field"><label for="p-built">Built with</label><input id="p-built" type="text" placeholder="Next.js, Supabase"></div>
+          <div class="field"><label for="p-license">License</label><input id="p-license" type="text" placeholder="MIT"></div>
+        </div>
+      </form>
+      <form id="profile" class="fields" novalidate hidden>
+        <div class="field"><label for="u-name">Your name</label><input id="u-name" type="text" autocomplete="name" placeholder="Asha"></div>
+        <div class="field"><label for="u-what">What do you do, in one sentence?</label><input id="u-what" type="text" placeholder="I build small tools for shop owners"></div>
+        <div class="field"><label for="u-now">What are you up to?</label><p class="hint" id="h3">One per line</p><textarea id="u-now" aria-describedby="h3" placeholder="Building a billing app&#10;Open to freelance work"></textarea></div>
+        <div class="field"><label for="u-projects">Things you’ve made</label><p class="hint" id="h4">One address per line, then a few words about it</p><textarea id="u-projects" aria-describedby="h4" autocapitalize="none" spellcheck="false" placeholder="https://github.com/you/chai-counter Counts cups of chai"></textarea></div>
+        <div class="field"><label for="u-skills">What you work with</label><input id="u-skills" type="text" placeholder="TypeScript, React, Supabase"></div>
+        <div class="pair">
+          <div class="field"><label for="u-site">Website</label><input id="u-site" type="text" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="yourname.dev"></div>
+          <div class="field"><label for="u-linkedin">LinkedIn</label><input id="u-linkedin" type="text" autocapitalize="none" spellcheck="false" placeholder="your-name"></div>
+        </div>
+        <div class="pair">
+          <div class="field"><label for="u-x">X</label><input id="u-x" type="text" autocapitalize="none" spellcheck="false" placeholder="@yourname"></div>
+          <div class="field"><label for="u-email">Email</label><p class="hint" id="h5">Anyone will be able to see it</p><input id="u-email" type="text" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" aria-describedby="h5"></div>
+        </div>
+      </form>
+    </div>
+    <div class="out">
+      <div class="sheet">
+        <div class="top">
+          <div class="views" id="view" role="radiogroup" aria-label="Show the README as">
+            <label class="pick"><input type="radio" name="view" value="page" checked><span>Preview</span></label>
+            <label class="pick"><input type="radio" name="view" value="text"><span>Markdown</span></label>
+          </div>
+        </div>
+        <div id="page" class="page" tabindex="0" aria-label="Preview of your README"></div>
+        <pre id="text" tabindex="0" aria-label="Your README.md in Markdown" hidden></pre>
+      </div>
+      <div class="acts">
+        <button class="btn line" type="button" data-do="download">Download</button>
+        <button class="btn line" type="button" data-do="send" hidden>Send</button>
+        <button class="btn solid" type="button" data-do="copy">Copy</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="next">
+    <div>
+      <h2>Your README is for people. Your AI needs one too.</h2>
+      <p>LiveMap reads your repository and writes a short project brief for Claude Code, Cursor and Codex: what it’s built with, where things are and which files matter. One click opens a pull request that adds it as <code>AGENTS.md</code>.</p>
+    </div>
+    <div class="go">
+      <a class="btn solid" id="open" href="https://app.livemap.in">Make my AI brief free</a>
+      <p class="fine">Sign in with GitHub. No card.</p>
+    </div>
+  </section>
+
+  <article class="read">
+    <h2 id="what">What should a README include?</h2>
+    <p>Enough for a stranger to know what it is and get it running. In this order:</p>
+    <ol>
+      <li><strong>The name and one plain sentence.</strong> What it does and for whom, not what it’s built with.</li>
+      <li><strong>A link or a picture.</strong> Most people decide here.</li>
+      <li><strong>What you can do with it.</strong> Three to five lines.</li>
+      <li><strong>How to run it.</strong> Commands someone can paste, and the names of the settings it needs.</li>
+      <li><strong>The license.</strong> Without one, others have no clear permission to use your code.</li>
+    </ol>
+    <p>Leave out empty headings. This generator skips any part you don’t fill in.</p>
+
+    <h2 id="add">How do I add a README to GitHub?</h2>
+    <p>Save it as <code>README.md</code> in the top folder of your project and commit it. GitHub shows it on the repository’s front page. In the browser, choose <strong>Add file</strong>, then <strong>Create new file</strong>, type <code>README.md</code> as the name and paste. If you already have a README, copy over only the parts you want.</p>
+
+    <h2 id="profile-readme">How do I make a GitHub profile README?</h2>
+    <ol>
+      <li>Make a new public repository with exactly the same name as your GitHub username.</li>
+      <li>Add a file called <code>README.md</code> to it, and paste what you made here.</li>
+      <li>Open your GitHub profile. It’s at the top.</li>
+    </ol>
+    <p>Pick <strong>For my GitHub profile</strong> above, type your username, and your name, bio and most starred projects are filled in.</p>
+
+    <h2 id="ai">Can’t I ask an AI to write it?</h2>
+    <p>You can, and it’s good at describing code. Check two things: the commands, because a made-up one is worse than none, and the features, because it may list ones you never built. Here, the commands come from the files in your repository, and nothing is written by AI.</p>
+
+    <h2 id="secrets">Is it safe to list my settings?</h2>
+    <p>The names, yes. The values, never. If you paste your whole <code>.env</code> here, only the names go into the README, and nothing leaves your browser. Keep the file itself out of GitHub with the <a href="/gitignore-generator">.gitignore generator</a>.</p>
+    <p class="fine">Updated <time datetime="%UPDATED%">%UPDATED_HUMAN%</time></p>
+  </article>
+</main>
+<script src="/landing/files.js?v=%VERSION%"></script>
+<script src="/landing/gitignore.js?v=%VERSION%"></script>
+<script src="/landing/readme.js?v=%VERSION%"></script>
+<script>
+(function () {
+  var R = Readme, F = Files, TOOL = 'README generator';
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('fill'), box = $('repo'), button = form.querySelector('button'), message = $('message'), kind = 'project', envFile = '.env', text = '';
+  function say(t, bad) { message.textContent = t; message.className = 'message' + (bad ? ' bad' : ''); message.hidden = !t; }
+  function fields() { return [].slice.call($(kind).querySelectorAll('input,textarea')); }
+  function key(f) { return f.id.slice(2); }
+
+  // Draws the preview from a tree, as text. Nothing typed is ever read as HTML.
+  function put(into, parts) {
+    (typeof parts === 'string' ? [parts] : parts).forEach(function (p) {
+      if (typeof p === 'string') { into.appendChild(document.createTextNode(p)); return; }
+      var e = document.createElement(p[0] === 'pic' ? 'span' : p[0]);
+      if (p[0] === 'pic') { e.className = 'pic'; e.textContent = p[1]; } else put(e, p[1]);
+      if (p[0] === 'a') { e.href = p[2].href; e.target = '_blank'; e.rel = 'noopener noreferrer'; }
+      into.appendChild(e);
+    });
+  }
+  function draw() {
+    var d = { envFile: envFile }, any = false;
+    fields().forEach(function (f) { d[key(f)] = f.value; if (f.value.trim()) any = true; });
+    // Until something is typed, the examples in the boxes show what it will look like.
+    if (!any) fields().forEach(function (f) { d[key(f)] = /…/.test(f.placeholder) ? '' : f.placeholder; });
+    text = R[kind](d);
+    $('page').textContent = ''; put($('page'), R.blocks(text));
+    $('text').textContent = text;
+  }
+  function choose(k) {
+    kind = k;
+    $('project').hidden = k !== 'project'; $('profile').hidden = k !== 'profile';
+    $('ask').textContent = k === 'project' ? 'Your repository on GitHub' : 'Your GitHub username';
+    box.placeholder = k === 'project' ? 'github.com/you/your-app' : 'yourname';
+    box.value = ''; box.removeAttribute('aria-invalid'); delete button.dataset.sure; button.textContent = 'Fill it in'; say(''); draw();
+  }
+
+  $('kind').addEventListener('change', function (e) { choose(e.target.value); });
+  $('view').addEventListener('change', function (e) { $('page').hidden = e.target.value !== 'page'; $('text').hidden = e.target.value !== 'text'; });
+  ['project', 'profile'].forEach(function (k) { $(k).addEventListener('input', draw); $(k).addEventListener('submit', function (e) { e.preventDefault(); }); });
+
+  function fill(d) { fields().forEach(function (f) { f.value = d[key(f)] || ''; }); envFile = d.envFile || '.env'; draw(); }
+  function readRepo(r) {
+    return Promise.all([F.api('repos/' + F.enc(r.owner + '/' + r.name)), F.tree(r)]).then(function (a) {
+      var files = a[1].files, env = ['.env.example', '.env.sample', '.env.template', '.env.local.example'].filter(function (f) { return files.indexOf(f) >= 0; })[0];
+      return Promise.all([files.indexOf('package.json') >= 0 ? F.file(r, 'package.json') : null, env ? F.file(r, env) : null]).then(function (x) {
+        fill(R.fromRepo(a[0], files, F.json(x[0]), x[1] ? { text: x[1] } : null));
+        say('Filled in from GitHub. Check the commands, then add what people can do with it.' + (files.some(function (f) { return /^readme\.md$/i.test(f); }) ? ' You already have a README, so copy over only the parts you want.' : ''));
+      });
+    });
+  }
+  function readUser(u) {
+    return Promise.all([F.api('users/' + F.enc(u)), F.api('users/' + F.enc(u) + '/repos?per_page=100&sort=pushed')]).then(function (a) {
+      fill(R.fromUser(a[0], a[1])); say('Filled in from your GitHub profile. Change anything that isn’t you.');
+    });
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (button.disabled) return;
+    var k = kind, what = k === 'project' ? Gitignore.repo(box.value) : R.user(box.value);
+    box.removeAttribute('aria-invalid');
+    if (!what) { say(k === 'project' ? 'Type it as github.com/you/your-app.' : 'Type your GitHub username, such as yourname.', true); box.setAttribute('aria-invalid', 'true'); box.focus(); return; }
+    var typed = fields().some(function (f) { return f.value.trim(); });
+    if (typed && !button.dataset.sure) { button.dataset.sure = '1'; button.textContent = 'Replace what’s there'; say('This replaces what’s in the boxes below. Press again to go ahead.'); return; }
+    delete button.dataset.sure;
+    button.disabled = true; button.textContent = 'Reading…'; say('');
+    [].forEach.call($('kind').querySelectorAll('input'), function (i) { i.disabled = true; });
+    (k === 'project' ? readRepo(what) : readUser(what)).then(function () { F.count(TOOL, { result: 'read a ' + (k === 'project' ? 'repo' : 'profile') }); })
+      .catch(function (x) { say(F.why(x, k === 'project' ? 'repository' : 'profile'), true); })
+      .then(function () { button.disabled = false; button.textContent = 'Fill it in'; [].forEach.call($('kind').querySelectorAll('input'), function (i) { i.disabled = false; }); });
+  });
+  box.addEventListener('input', function () { if (button.dataset.sure) { delete button.dataset.sure; button.textContent = 'Fill it in'; say(''); } });
+
+  F.buttons(document.querySelector('.acts'), 'README.md', TOOL, function () { return text; });
+  $('open').addEventListener('click', function () { F.count(TOOL + ': open LiveMap'); });
+
+  if (location.hash === '#profile') document.querySelector('#kind [value=profile]').checked = true;
+  choose(document.querySelector('#kind input:checked').value);
+})();
+</script>

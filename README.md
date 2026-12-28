@@ -25,6 +25,8 @@ The blog at livemap.in/blog is in `src/blog/`: one file per post in `posts/`, na
 
 `src/signed-up.html` counts sign-ups (the `sign_up` event). The web app (livemap-cloud, `web/src/signUp.ts`) opens it in a hidden frame once per new account, so Google's code never runs in the web app.
 
-Landing pages are in `src/landing/`, one file each, built by `build/landing.mjs` after the blog: `src/landing/<name>.html` becomes livemap.in/<name>.
+Landing pages are in `src/landing/`, one file each, built by `build/landing.mjs` after the blog: `src/landing/breach-check.html` becomes livemap.in/breach-check. That page posts the typed address to `https://app.livemap.in/api/breach/site` (livemap-cloud, `src/hosted/siteReport.ts`), which answers livemap.in with the counts only. The report needs an account. When what it reads or keeps changes, update `src/docs/pages/privacy.html` and `src/legal/privacy.html`.
+
+`src/landing/gitignore-generator.html` and `readme-generator.html` are free tools that run in the visitor's browser. The writing is in `gitignore.js` and `readme.js`, and `files.js` reads public repositories from GitHub, copies and downloads. After changing any of them, run `node --test build/landing.test.mjs`: it checks the ignore rules against git itself.
 
 livemap.in/claude-skills lists skills from `src/landing/claude-skills.json`, with our own words for each. After a change to that list, run `node build/skills.mjs check`: it downloads every repository in the list, stops if a skill is gone, dates the check and writes the list into the page. `node build/skills.mjs` alone only writes the page. "Add to project" opens app.livemap.in/add-skill (livemap-cloud, `web/src/addSkill.tsx`), which takes skills from repositories of up to 20 MB.
