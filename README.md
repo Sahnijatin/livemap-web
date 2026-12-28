@@ -25,6 +25,8 @@ The blog at livemap.in/blog is in `src/blog/`: one file per post in `posts/`, na
 
 `src/signed-up.html` counts sign-ups (the `sign_up` event). The web app (livemap-cloud, `web/src/signUp.ts`) opens it in a hidden frame once per new account, so Google's code never runs in the web app.
 
-Landing pages are in `src/landing/`, one file each, built by `build/landing.mjs` after the blog: `src/landing/<name>.html` becomes livemap.in/<name>.
+Landing pages are in `src/landing/`, one file each, built by `build/landing.mjs` after the blog: `src/landing/breach-check.html` becomes livemap.in/breach-check. That page posts the typed address to `https://app.livemap.in/api/breach/site` (livemap-cloud, `src/hosted/siteReport.ts`), which answers livemap.in with the counts only. The report needs an account. When what it reads or keeps changes, update `src/docs/pages/privacy.html` and `src/legal/privacy.html`.
 
-livemap.in/er-diagram-generator runs in the visitor's browser and sends nothing: `src/landing/er-diagram/` holds the SQL and Prisma reader (`schema.js`), the layout, the drawing and the page's own script. Run its tests with `node --test test/*.test.mjs`. Don't add anything that uploads or logs what people paste, because the page says it stays on their device.
+`src/landing/gitignore-generator.html` and `readme-generator.html` are free tools that run in the visitor's browser. The writing is in `gitignore.js` and `readme.js`, and `files.js` reads public repositories from GitHub, copies and downloads. After changing any of them, run `node --test build/landing.test.mjs`: it checks the ignore rules against git itself.
+
+`src/landing/er-diagram-generator.html` draws a diagram from pasted SQL or a Prisma schema. `src/landing/er-diagram/` holds the reader (`schema.js`), the layout, the drawing and the page's own script. Anyone can look at the examples; opening their own diagram, or saving any, needs a free account (`account.js`). Run its tests with `node --test build/er-diagram.test.mjs`. Don't add anything that uploads or logs what people paste, because the page says it never leaves their browser.

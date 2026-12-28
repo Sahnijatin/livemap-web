@@ -13,6 +13,10 @@ let card = new Map(), placed = { pos: new Map(), via: [], down: false };
 let moved = new Map();      // cards the visitor dragged: they stay put while the SQL changes
 let view = { x: 0, y: 0, z: 1 };
 let keysOnly = false, picked = null, example = 0;
+// Anyone can look at the examples. Opening their own diagram, or saving any, needs a free account (../account.js).
+const TOOL = 'er-diagram-generator';
+const member = () => !!window.Account?.ready();
+let locked = false, asked = false, tooBig = false; // asked: they pressed Save on the example
 
 // Counts what was used. Never what was typed.
 const count = (name, data) => window.va?.('event', data ? { name, data } : { name });
@@ -24,7 +28,7 @@ const measure = (s, size, weight) => { ctx.font = `${weight} ${size}px Inter, sy
 
 const MIN = 0.05, MAX = 2.5;
 const fitOf = p => {
-  const b = box(card, p.pos), w = pane.clientWidth, h = pane.clientHeight - 52; // the buttons sit at the bottom
+  const b = box(card, p.pos), w = pane.clientWidth, h = pane.clientHeight - (locked ? $('gate').firstElementChild.offsetHeight + 28 : 52); // the buttons, or the account step, sit at the bottom
   const z = Math.min(1.1, w / (b.w || 1), h / (b.h || 1));
   return { z, x: (w - b.w * z) / 2 - b.x * z, y: (h - b.h * z) / 2 - b.y * z };
 };
@@ -42,7 +46,12 @@ function layOut() {
 /** A dragged card's lines run straight to it instead of through their old lanes. */
 function loosen() { placed.via = schema.links.map((l, i) => (moved.has(l.from) || moved.has(l.to) ? undefined : placed.via[i])); }
 
-function paint() { svg.innerHTML = draw(schema, card, placed, theme()); look(); light(); }
+/** Before the account step the names are plain bars: the real shape of the diagram, without its words. */
+const bars = s => s.replace(/<text x="([-\d.]+)" y="([-\d.]+)" font-size="(\d+)"([^>]*)>([^<]*)<\/text>/g, (_, x, y, size, rest, words) => {
+  const w = Math.max(12, words.length * size * 0.52);
+  return `<rect x="${rest.includes('"middle"') ? x - w / 2 : rest.includes('"end"') ? x - w : x}" y="${y - size * 0.7}" width="${w}" height="${size * 0.6}" rx="3" opacity=".22"${rest.match(/ fill="[^"]*"/)?.[0] ?? ''}/>`;
+});
+function paint() { const s = draw(schema, card, placed, theme()); svg.innerHTML = locked ? bars(s) : s; look(); light(); }
 function look() { svg.setAttribute('transform', `translate(${view.x} ${view.y}) scale(${view.z})`); }
 function fit() { view = fitOf(placed); look(); }
 function zoom(by, x = pane.clientWidth / 2, y = pane.clientHeight / 2) {
@@ -68,7 +77,7 @@ function report() {
   const missing = schema.tables.filter(t => t.missing).map(t => t.name);
   const some = schema.kind !== 'none';
   pane.classList.toggle('empty', !some);
-  document.querySelectorAll('[data-needs]').forEach(b => { b.disabled = !some; });
+  gate(some);
   if (!some) {
     const t = text.value.trim();
     said.textContent = !t ? 'Paste your SQL to see its diagram.'
@@ -79,12 +88,40 @@ function report() {
   said.textContent = [`${many(schema.tables.length - missing.length, 'table')}, ${many(schema.links.length, 'link')}.`,
     missing.length ? `${missing.slice(0, 3).join(', ')}${missing.length > 3 ? ` and ${missing.length - 3} more` : ''} ${missing.length === 1 ? 'is' : 'are'} linked to but not in your ${schema.kind === 'prisma' ? 'schema' : 'SQL'}, so ${missing.length === 1 ? 'it has' : 'they have'} a dashed edge.` : '',
     ...schema.notes.slice(0, 2)].filter(Boolean).join(' ');
-  pane.setAttribute('aria-label', `Diagram of ${many(schema.tables.length, 'table')}: ${schema.tables.slice(0, 30).map(t => t.name).join(', ')}`);
+  pane.setAttribute('aria-label', locked ? 'Your diagram, without its names until you sign in' : `Diagram of ${many(schema.tables.length, 'table')}: ${schema.tables.slice(0, 30).map(t => t.name).join(', ')}`);
 }
+
+/** The free account step, over a diagram without its words. */
+function gate(some) {
+  const own = example < 0, shut = some && !member() && (own || asked);
+  locked = shut && own;
+  tool.classList.toggle('locked', locked);
+  pane.inert = locked;
+  $('later').hidden = own;
+  $('gate').hidden = !shut;
+  document.querySelectorAll('[data-needs], #grow').forEach(b => { b.disabled = !some || locked; });
+  if (!shut) return;
+  $('gate-title').textContent = own ? 'Your diagram is ready' : 'Save it with a free account';
+  $('gate-says').textContent = tooBig ? 'This SQL is too big to keep while you sign in. Sign in first, then add it again.'
+    : own ? `We found ${many(schema.tables.filter(t => !t.missing).length, 'table')} and ${many(schema.links.length, 'link')}. Sign in to see how they fit together.`
+      : 'You can then save this diagram, and open the ones you make from your own SQL.';
+}
+/** True for a member. Anyone else is asked to make an account first. */
+function allowed() {
+  if (member()) return true;
+  asked = true; gate(true); $('gate-title').focus();
+  return false;
+}
+$('later').addEventListener('click', () => { asked = false; gate(true); $('png').focus(); });
+$('join').addEventListener('click', () => {
+  count('ER diagram: sign up');
+  if (!window.Account) { location.assign('https://app.livemap.in'); return; }
+  if (window.Account.ask(TOOL, tooBig ? '' : text.value) === false) { tooBig = true; gate(true); }
+});
 
 function read(refit = true) {
   schema = readSchema(text.value);
-  layOut(); report(); paint();
+  report(); layOut(); paint();
   $('tidy').hidden = !moved.size;
   if (refit) fit();
 }
@@ -95,11 +132,12 @@ let wait = 0, counted = false;
 function save() { try { example < 0 && text.value.trim() ? sessionStorage.setItem(KEEP, text.value) : sessionStorage.removeItem(KEEP); } catch { /* too long, or storage is off */ } }
 function mark() { document.querySelectorAll('#examples button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === example))); }
 function put(value, from) {
-  text.value = value; text.scrollTop = 0; example = from; moved = new Map(); picked = null;
+  text.value = value; text.scrollTop = 0; example = from; moved = new Map(); picked = null; asked = tooBig = false;
   mark(); save(); read();
 }
 text.addEventListener('input', () => {
   if (example >= 0) { example = -1; mark(); }
+  tooBig = false;
   clearTimeout(wait);
   wait = setTimeout(() => {
     save(); read();
@@ -247,6 +285,7 @@ const flash = (b, words) => { const was = b.dataset.was ??= b.textContent; b.tex
 const picture = async () => file(schema, card, placed, { credit: CREDIT, css: await fontCss() });
 
 $('png').addEventListener('click', async e => {
+  if (!allowed()) return;
   const b = e.currentTarget, { svg: s, w, h } = await picture();
   const img = new Image(w, h);
   const url = URL.createObjectURL(new Blob([s], { type: 'image/svg+xml' }));
@@ -262,8 +301,9 @@ $('png').addEventListener('click', async e => {
     download(blob, 'er-diagram.png'); count('ER diagram: save', { as: 'png' });
   } catch { flash(b, 'Try SVG instead'); } finally { URL.revokeObjectURL(url); }
 });
-$('save-svg').addEventListener('click', async () => { download(new Blob([(await picture()).svg], { type: 'image/svg+xml' }), 'er-diagram.svg'); count('ER diagram: save', { as: 'svg' }); });
+$('save-svg').addEventListener('click', async () => { if (!allowed()) return; download(new Blob([(await picture()).svg], { type: 'image/svg+xml' }), 'er-diagram.svg'); count('ER diagram: save', { as: 'svg' }); });
 $('mermaid').addEventListener('click', async e => {
+  if (!allowed()) return;
   const b = e.currentTarget;
   try { await navigator.clipboard.writeText(toMermaid(schema)); flash(b, 'Copied'); count('ER diagram: save', { as: 'mermaid' }); }
   catch { flash(b, 'Couldn’t copy'); }
@@ -274,6 +314,10 @@ document.querySelectorAll('[data-connect]').forEach(a => a.addEventListener('cli
 
 let kept = '';
 try { kept = sessionStorage.getItem(KEEP) ?? ''; } catch { /* storage is off */ }
-if (kept) put(kept, -1); else put(EXAMPLES[0][1], 0);
+// Back from signing in: what they came with, drawn.
+const back = window.Account?.back() ?? null;
+const start = back || kept || EXAMPLES[0][1];
+put(start, EXAMPLES.findIndex(e => e[1] === start));
+if (back !== null) { tool.scrollIntoView({ block: 'start' }); count('ER diagram: signed in'); }
 // Card widths depend on the font.
 Promise.all(['400 13px Inter', '600 14px Inter'].map(f => document.fonts.load(f))).then(() => read());

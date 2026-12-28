@@ -1,9 +1,9 @@
 <!--
 title: ER Diagram Generator: Free, from SQL or Prisma
-description: Paste your SQL or Prisma schema and get its ER diagram in a second. Free, no sign-up, and your schema stays in your browser. Save as PNG, SVG or Mermaid.
+description: Paste your SQL or Prisma schema and get its ER diagram in a second. Free with a LiveMap account, and your SQL never leaves your browser. Save it as PNG or SVG.
 name: ER Diagram Generator
 category: DeveloperApplication
-updated: 2026-12-27
+updated: 2026-12-28
 -->
 <link rel="stylesheet" href="/landing/er-diagram/page.css?v=%VERSION%">
 <link rel="modulepreload" href="/landing/er-diagram/schema.js">
@@ -13,7 +13,7 @@ updated: 2026-12-27
 <main id="main" class="doc land er">
   <section class="hero">
     <h1>ER diagram generator</h1>
-    <p class="lead">Paste your database’s SQL and get its diagram. It’s free, there’s no sign-up, and your SQL never leaves your browser.</p>
+    <p class="lead">Paste your database’s SQL and get its diagram. It’s free with a LiveMap account, and your SQL never leaves your browser.</p>
   </section>
 
   <section id="tool" class="tool" aria-label="ER diagram generator">
@@ -27,6 +27,13 @@ updated: 2026-12-27
       <div class="row"><button type="button" class="main" id="png" data-needs>Save PNG</button><button type="button" id="save-svg" data-needs>Save SVG</button><button type="button" id="mermaid" data-needs>Copy Mermaid</button><span class="grow"></span><button type="button" id="keys" aria-pressed="false" data-needs>Keys only</button><button type="button" id="grow">Full screen</button></div>
       <div class="stage"><div class="pane" id="pane" tabindex="0" role="img" aria-label="Diagram"><svg aria-hidden="true"><g id="svg"></g></svg></div>
         <div class="zoom"><button type="button" id="tidy" hidden>Tidy up</button><button type="button" id="out" aria-label="Zoom out">−</button><button type="button" id="fit">Fit</button><button type="button" id="in" aria-label="Zoom in">+</button></div>
+        <div class="gate" id="gate" role="group" aria-labelledby="gate-title" hidden><div>
+          <h2 id="gate-title" tabindex="-1"></h2>
+          <p id="gate-says"></p>
+          <button type="button" class="main" id="join">Continue with GitHub</button>
+          <button type="button" id="later" hidden>Not now</button>
+          <p class="fine">A free LiveMap account. No card. Your SQL stays in this browser.</p>
+        </div></div>
       </div>
       <p class="said" id="said" role="status"></p>
     </div>
@@ -79,8 +86,10 @@ updated: 2026-12-27
     </table></div>
 
     <h2 id="questions">Common questions</h2>
+    <h3>Is it free?</h3>
+    <p>Yes. You need a LiveMap account to see and save your own diagrams. It’s free, uses your GitHub sign-in and needs no card. After that, draw as many as you like.</p>
     <h3>Is my SQL sent anywhere?</h3>
-    <p>No. The page reads and draws it on your device, so it also works with the internet switched off once it has loaded. We count that a diagram was made, never what is in it.</p>
+    <p>No. The page reads and draws it on your device, and signing in doesn’t send it to us either. Your browser keeps it for up to an hour, so it’s still there when you come back from GitHub. We count that a diagram was made, never what is in it.</p>
     <h3>Which databases work?</h3>
     <p>PostgreSQL, Supabase, MySQL, MariaDB, SQLite and SQL Server, plus Prisma schemas. Migrations work too: it follows tables and columns that are added, renamed or dropped along the way.</p>
     <h3>How many tables can it draw?</h3>
@@ -92,4 +101,5 @@ updated: 2026-12-27
     <p class="fine">Updated <time datetime="%UPDATED%">%UPDATED_HUMAN%</time></p>
   </article>
 </main>
+<script src="/landing/account.js?v=%VERSION%"></script>
 <script type="module" src="/landing/er-diagram/page.js"></script>
