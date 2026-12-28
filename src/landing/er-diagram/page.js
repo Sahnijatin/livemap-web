@@ -314,10 +314,10 @@ document.querySelectorAll('[data-connect]').forEach(a => a.addEventListener('cli
 
 let kept = '';
 try { kept = sessionStorage.getItem(KEEP) ?? ''; } catch { /* storage is off */ }
-// Back from signing in: what they came with, drawn.
-const back = window.Account?.back() ?? null;
+// Back from the account step, signed in or not: what they came with, drawn.
+const back = window.Account?.back(TOOL) ?? null;
 const start = back || kept || EXAMPLES[0][1];
 put(start, EXAMPLES.findIndex(e => e[1] === start));
-if (back !== null) { tool.scrollIntoView({ block: 'start' }); count('ER diagram: signed in'); }
+if (back !== null) { tool.scrollIntoView({ block: 'start' }); if (member()) count('ER diagram: signed in'); }
 // Card widths depend on the font.
 Promise.all(['400 13px Inter', '600 14px Inter'].map(f => document.fonts.load(f))).then(() => read());
