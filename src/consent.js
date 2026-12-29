@@ -15,12 +15,15 @@
   function load() {
     if (loaded) return;
     loaded = true;
+    // livemap.in/hi is the link in personal messages. Remembered here so signed-up.html can count a sign-up that came from it.
+    if (location.pathname === '/hi') try { localStorage.setItem('lm-from', JSON.stringify({ link: 'hi', at: Date.now() })); } catch (e) {}
     window.gtag('js', new Date());
     var s = document.createElement('script');
     s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5LN5WVMG';
     document.head.appendChild(s);
   }
   function forget() {
+    try { localStorage.removeItem('lm-from'); } catch (e) {}
     document.cookie.split('; ').forEach(function (c) {
       var name = c.split('=')[0];
       if (!/^_g(a|id|at|cl)/.test(name)) return;
