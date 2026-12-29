@@ -29,6 +29,10 @@
   ],
   "rewrites": [
     {
+      "source": "/hi",
+      "destination": "/breach-check"
+    },
+    {
       "source": "/missing/:place([a-z0-9-]+)",
       "destination": "/missing"
     }

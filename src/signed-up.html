@@ -11,5 +11,19 @@
      next to the visit that led to it. Google's script runs here and never in the web app, where people's repositories are.
      Nothing about the person is passed in. If they said no to cookies, nothing is sent. -->
 <script>if(window.self!==window.top)window.gtag('event','sign_up',{method:'GitHub'});</script>
+<!-- Someone who opened livemap.in/hi in this browser in the last 30 days (src/consent.js) is also counted in Vercel Web Analytics. -->
+<script>
+(function () {
+  if (window.self === window.top) return;
+  var from = null;
+  try { from = JSON.parse(localStorage.getItem('lm-from')); localStorage.removeItem('lm-from'); } catch (e) {}
+  if (!from || from.link !== 'hi' || !(Date.now() - from.at < 30 * 24 * 3600000)) return;
+  window.va = function () { (window.vaq = window.vaq || []).push(arguments); };
+  window.va('event', { name: 'Sign-up from /hi' });
+  var s = document.createElement('script');
+  s.src = '/_vercel/insights/script.js';
+  document.head.appendChild(s);
+})();
+</script>
 </body>
 </html>
